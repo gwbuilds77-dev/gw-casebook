@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Validate NoHype case JSON files and optionally build data/cases.json.
+
+Uses only the Python standard library so CI and local preview require zero installs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlparse
+
+ALLOWED_CATEGORIES = ("教育", "程式與開發", "AI 新聞", "其他")
+
+REQUIRED_TEXT_FIELDS = (
+    "id",
+    "date",
+    "category",
+    "title",
+    "claim_summary",
+    "evidence_quote_and_data",
+    "dumb_approach",
+    "smart_takeaway",
+    "limitations_and_risks",
+)
+
+OPTIONAL_TEXT_FIELDS = (
+    "source_url",
+    "video_url",
+    "source_label",
+    "verified_date",
+)
+
+OPTIONAL_LIST_FIELDS = ("tools", "tags")
+
+ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example"}
+
+ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+FILENAME_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9][a-z0-9-]*)\.json$")
+ISO_DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def is_valid_iso_date(value: str) -> bool:
+    if not ISO_DATE_PATTERN.match(value):
+        return False
+    try:
+        dt.date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def is_valid_http_url(value: str) -> bool:
+    parsed = urlparse(value)
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc) and not any(ch.isspace() for ch in value)
+
+
+def validate_string_list(value: Any, field: str, path: Path, errors: list[str]) -> list[str]:
+    if not isinstance(value, list):
+        errors.append(f"{path}: '{field}' 必須是字串陣列。")
+        return []
+    cleaned: list[str] = []
+    for idx, item in enumerate(value):
+        if not isinstance(item, str) or not item.strip():
+            errors.append(f"{path}: '{field}[{idx}]' 必須是非空字串。")
+            continue
+        cleaned.append(item.strip())
+    return cleaned
+
+
+def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
+    errors: list[str] = []
+
+    match = FILENAME_PATTERN.match(path.name)
+    if not match:
+        errors.append(f"{path}: 檔名格式必須為 YYYY-MM-DD-slug.json（slug 僅限小寫英數與連字號）。")
+        return None, errors
+    file_date, _file_slug = match.groups()
+
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        errors.append(f"{path}: JSON 解析失敗（第 {exc.lineno} 行，第 {exc.colno} 欄）：{exc.msg}")
+        return None, errors
+    except OSError as exc:
+        errors.append(f"{path}: 無法讀取檔案：{exc}")
+        return None, errors
+
+    if not isinstance(raw, dict):
+        errors.append(f"{path}: 根節點必須是 JSON 物件。")
+        return None, errors
+
+    unknown_keys = sorted(set(raw.keys()) - ALLOWED_FIELDS)
+    if unknown_keys:
+        errors.append(f"{path}: 包含未定義欄位：{', '.join(unknown_keys)}")
+
+    is_example = raw.get("is_example", False)
+    if not isinstance(is_example, bool):
+        errors.append(f"{path}: 'is_example' 若有填寫，必須是布林值（true 或 false）。")
+        is_example = False
+
+    normalized: dict[str, Any] = {"is_example": is_example}
+
+    for field in REQUIRED_TEXT_FIELDS:
+        value = raw.get(field)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"{path}: 必填欄位 '{field}' 缺少或為空字串。")
+            normalized[field] = ""
+        else:
+            normalized[field] = value.strip()
+
+    if normalized["id"] and not ID_PATTERN.match(normalized["id"]):
+        errors.append(f"{path}: 'id' 僅允許小寫英文字母、數字與連字號（實際：{normalized['id']!r}）。")
+
+    if normalized["date"]:
+        if not is_valid_iso_date(normalized["date"]):
+            errors.append(f"{path}: 'date' 必須是有效的 YYYY-MM-DD 日期（實際：{normalized['date']!r}）。")
+        elif normalized["date"] != file_date:
+            errors.append(
+                f"{path}: 檔名日期 '{file_date}' 與欄位 date '{normalized['date']}' 不一致。"
+            )
+
+    if normalized["category"] and normalized["category"] not in ALLOWED_CATEGORIES:
+        allowed = "、".join(ALLOWED_CATEGORIES)
+        errors.append(f"{path}: 'category' 僅允許：{allowed}（實際：{normalized['category']!r}）。")
+
+    # source_url rule: required unless is_example is strictly True.
+    source_url_raw = raw.get("source_url")
+    if source_url_raw is None:
+        source_url = ""
+    elif isinstance(source_url_raw, str):
+        source_url = source_url_raw.strip()
+    else:
+        errors.append(f"{path}: 'source_url' 必須是字串。")
+        source_url = ""
+
+    if not source_url:
+        if not is_example:
+            errors.append(f"{path}: 非範例案例（is_example 未設為 true）必須填寫 'source_url'。")
+    elif not is_valid_http_url(source_url):
+        errors.append(f"{path}: 'source_url' 必須是有效的 http:// 或 https:// 網址（實際：{source_url!r}）。")
+    normalized["source_url"] = source_url
+
+    # video_url optional; if provided must be valid http/https URL.
+    video_url_raw = raw.get("video_url")
+    if video_url_raw is None:
+        video_url = ""
+    elif isinstance(video_url_raw, str):
+        video_url = video_url_raw.strip()
+    else:
+        errors.append(f"{path}: 'video_url' 必須是字串。")
+        video_url = ""
+
+    if video_url and not is_valid_http_url(video_url):
+        errors.append(f"{path}: 'video_url' 必須是有效的 http:// 或 https:// 網址（實際：{video_url!r}）。")
+    normalized["video_url"] = video_url
+
+    # source_label optional text.
+    source_label_raw = raw.get("source_label")
+    if source_label_raw is None:
+        normalized["source_label"] = ""
+    elif isinstance(source_label_raw, str):
+        normalized["source_label"] = source_label_raw.strip()
+    else:
+        errors.append(f"{path}: 'source_label' 必須是字串。")
+        normalized["source_label"] = ""
+
+    # verified_date optional ISO date.
+    verified_date_raw = raw.get("verified_date")
+    if verified_date_raw is None:
+        normalized["verified_date"] = ""
+    elif isinstance(verified_date_raw, str):
+        verified_date = verified_date_raw.strip()
+        if verified_date and not is_valid_iso_date(verified_date):
+            errors.append(
+                f"{path}: 'verified_date' 必須是有效的 YYYY-MM-DD 日期（實際：{verified_date!r}）。"
+            )
+        normalized["verified_date"] = verified_date
+    else:
+        errors.append(f"{path}: 'verified_date' 必須是字串。")
+        normalized["verified_date"] = ""
+
+    # Optional list fields.
+    for field in OPTIONAL_LIST_FIELDS:
+        if field in raw and raw[field] is not None:
+            normalized[field] = validate_string_list(raw[field], field, path, errors)
+        else:
+            normalized[field] = []
+
+    if errors:
+        return None, errors
+    return normalized, []
+
+
+def run(cases_dir: Path, output_path: Path, build: bool) -> int:
+    if not cases_dir.exists():
+        print(f"錯誤：找不到案例目錄 {cases_dir}", file=sys.stderr)
+        return 1
+
+    files = sorted(cases_dir.glob("*.json"))
+    all_errors: list[str] = []
+    cases: list[dict[str, Any]] = []
+    seen_ids: dict[str, Path] = {}
+
+    for path in files:
+        record, file_errors = validate_case_file(path)
+        all_errors.extend(file_errors)
+        if record is None:
+            continue
+        case_id = record["id"]
+        if case_id in seen_ids:
+            all_errors.append(f"{path}: id '{case_id}' 與 {seen_ids[case_id]} 重複。")
+            continue
+        seen_ids[case_id] = path
+        cases.append(record)
+
+    if all_errors:
+        print(f"驗證失敗，共 {len(all_errors)} 個錯誤：", file=sys.stderr)
+        for err in all_errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    # Sort newest first, then id ascending for deterministic output.
+    cases.sort(key=lambda item: (item["date"], item["id"]), reverse=False)
+    cases.sort(key=lambda item: item["date"], reverse=True)
+
+    print(f"驗證通過：共 {len(cases)} 筆案例。")
+
+    if build:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "count": len(cases),
+            "cases": cases,
+        }
+        output_path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"已產生索引檔：{output_path}")
+
+    return 0
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="驗證 NoHype 案例 JSON 並可選輸出精簡索引。")
+    parser.add_argument(
+        "--build",
+        action="store_true",
+        help="驗證通過後彙整輸出 data/cases.json。",
+    )
+    parser.add_argument(
+        "--cases-dir",
+        type=Path,
+        default=Path("data/cases"),
+        help="案例 JSON 目錄（預設：data/cases）。",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/cases.json"),
+        help="彙整輸出路徑（預設：data/cases.json）。",
+    )
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = parse_args()
+    raise SystemExit(run(args.cases_dir, args.output, args.build))

@@ -1,0 +1,17 @@
+{
+  "id": "example-coding-video-button",
+  "date": "2026-12-21",
+  "category": "程式與開發",
+  "title": "【範例格式】程式與開發類案例（含「觀看拆解」按鈕條件顯示示意）",
+  "source_label": "範例格式（video_url 使用 RFC 2606 保留網址）",
+  "video_url": "https://example.com/nohype-video-format-demo",
+  "verified_date": "2026-12-21",
+  "is_example": true,
+  "tools": ["（例：編輯器／CLI 名稱）", "（例：模型名稱）"],
+  "tags": ["範例格式", "開發流程", "影片按鈕示意"],
+  "claim_summary": "此筆僅用來示範當 video_url 有值時，卡片與詳情彈窗才會顯示「觀看拆解」按鈕；非真實開發案例，也不包含實測數據。",
+  "evidence_quote_and_data": "格式提示：正式案例請附上可重現的 GitHub Repo、Demo 連結、截圖來源或作者公開的耗時／測試紀錄，避免只有「一鍵做好」卻無從驗證的敘述。",
+  "dumb_approach": "常見誤區範例：把整個專案需求一次丟進對話框、不寫驗收標準就直接貼上程式碼，遇到錯誤只反覆說「還是壞的，幫我修好」。",
+  "smart_takeaway": "更好做法範例：把實作拆成可驗證的小步驟，先請工具提出資料結構與測試方法，再逐段審查差異，並記錄最後是哪些關鍵提示真正省下時間。",
+  "limitations_and_risks": "風險與限制範例：標註維護成本、資安與權限風險，以及範例在哪些規模下會失效。注意：本筆 video_url 僅指向 example.com 保留網域以測試 UI 按鈕顯示，非真實影片。"
+}
