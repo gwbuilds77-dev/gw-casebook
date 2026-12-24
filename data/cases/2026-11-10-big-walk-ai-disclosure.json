@@ -1,0 +1,83 @@
+{
+  "id": "big-walk-ai-disclosure",
+  "date": "2026-11-10",
+  "category": "程式與開發",
+  "title": "Unity 工程師說做不到，LLM 用 10 行程式碼解掉——代價是 19 位評審拒絕投票",
+  "claim_summary": "《Untitled Goose Game》團隊 House House 坦承《Big Walk》開發後段用 LLM 查技術問題與修 bug，估計與 AI 有關的程式碼「遠低於 0.1%」，其他環節未用生成式 AI；但 2027 IGF 共 19 位評審聯名表示拒投任何用過生成式 AI 的遊戲，團隊被迫公開說明並道歉。",
+  "evidence_quote_and_data": "原文：\"we'd estimate that well under 0.1% of Big Walk's code had anything to do with this usage, and generative AI was not used in any other context when making the game.\"；\"This made our game run 50% slower for around 20 seconds at sunrise and sunset.\"；\"we were able to speak directly to an engineer at Unity, who asked around and ultimately concluded that what we wanted wasn't possible. Finally, we posed the question to an LLM chatbot... This fix represented about 10 lines of code inside URP.\"；\"Big Walk was developed without an internal AI usage policy in place, and we consider that lack of policy a failure.\"佐證：https://www.nintendolife.com/news/2026/11/big-walk-devs-issue-statement-over-ai-usage 數據為作者自報，未經第三方獨立驗證。",
+  "dumb_approach": "以為「只問 chatbot 查文件、不算用 AI」，開發前不立內部 AI 政策、揭露只寫在獎項投稿裡，結果被評審聲明逼到公開道歉；或反過來把「用過 AI」一刀切成全有全無，0.1% 的查文件和整款 AI 生成同罪。",
+  "smart_takeaway": "開發前先立 AI 使用政策並主動揭露用量比例與用途（查第三方程式碼問題、片段改寫），附具體案例（10 行、慢 50%）讓外界判斷；問 AI 前先自己查、問原廠，AI 給的解法大幅改寫後才採用。",
+  "limitations_and_risks": "0.1% 為團隊估計、自報，未經第三方驗證；未指明用哪家 LLM；Steam 不要求揭露程式碼／chatbot 用量，揭露義務在平台與獎項間不一致；團隊自承揭露可能助長 AI 正常化。FAQ 無日期，以揭露公開／報導日 2026-11-10 計。",
+  "source_url": "https://bigwalk.game/faq/ai/",
+  "source_label": "House House 官方 FAQ（自報）",
+  "verified_date": "2026-12-25",
+  "tools": [
+    "LLM chatbot",
+    "Unity URP"
+  ],
+  "tags": [
+    "AI 揭露",
+    "獨立遊戲",
+    "IGF",
+    "程式碼輔助",
+    "開發政策"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "10 行程式碼，換來一場道歉"
+    },
+    {
+      "type": "paragraph",
+      "text": "《Big Walk》是澳洲團隊 House House 的新作——就是做《Untitled Goose Game》那群人。遊戲 2026 年 8 月上市，一週內賣破 100 萬套。11 月，團隊在官方 FAQ 新增了一頁，標題直白得不像公關稿：「Was AI used to make Big Walk?」"
+    },
+    {
+      "type": "paragraph",
+      "text": "答案是：用了，但很少。開發後段，團隊「sparingly」用 LLM 查困難的技術問題和 bug，偶爾把回覆片段當起點改寫進遊戲。他們估計，與 AI 有關的程式碼「well under 0.1%」，美術、音樂、設計等其他環節完全沒用生成式 AI。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/big-walk-ai-disclosure/big-walk-screenshot-1.webp",
+      "alt": "Big Walk 遊戲畫面截圖",
+      "caption": "《Big Walk》：一週賣破 100 萬套的合作冒險遊戲。",
+      "credit": "House House／Steam",
+      "credit_url": "https://store.steampowered.com/app/1478500/Big_Walk/"
+    },
+    {
+      "type": "heading",
+      "text": "連 Unity 工程師都說做不到"
+    },
+    {
+      "type": "paragraph",
+      "text": "他們舉了一個具體例子。遊戲需要依距離剔除陰影投射物，但 Unity 的 URP 只能依相機「前方」距離剔除，玩家背後的物件會以無限距離渲染，結果日出日落時遊戲慢了 50%，每次約 20 秒。"
+    },
+    {
+      "type": "paragraph",
+      "text": "團隊自己查了很久、讀了 URP 原始碼，找不到辦法；直接問到 Unity 的工程師，對方問了一圈，結論是「做不到」。最後他們把問題丟給 LLM chatbot，繞了幾次死路後得到一個可行方向，大幅改寫後真的修好了——整個修復約 10 行程式碼。這是 AI 輔助開發最合理的樣子：先自己查、問原廠，最後才問 AI，答案還要自己改。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/big-walk-ai-disclosure/big-walk-screenshot-2.webp",
+      "alt": "Big Walk 日落場景截圖",
+      "caption": "日出日落時陰影剔除失效，遊戲慢 50% 約 20 秒——就是那 10 行修好的問題。",
+      "credit": "House House／Steam",
+      "credit_url": "https://store.steampowered.com/app/1478500/Big_Walk/"
+    },
+    {
+      "type": "heading",
+      "text": "為什麼還是要道歉？"
+    },
+    {
+      "type": "paragraph",
+      "text": "因為 2027 年獨立遊戲節 IGF 的 19 位評審聯名聲明：拒投任何「in any capacity」用過生成式 AI 的遊戲。House House 原本只在 IGF 投稿時附上揭露（投稿建議項目），Steam 上沒寫，因為平台不要求揭露程式碼或 chatbot 用量。事情變成公共議題後，他們才把說明公開。"
+    },
+    {
+      "type": "paragraph",
+      "text": "FAQ 的語氣很不尋常：這不是背書，他們擔心自願揭露反而助長 AI 正常化；他們支持限制生成式 AI 傷害的人，並為用量可能不符合對方標準道歉。最後一句最關鍵：這款遊戲開發時沒有內部 AI 使用政策，「we consider that lack of policy a failure」。"
+    },
+    {
+      "type": "paragraph",
+      "text": "0.1% 是自報估計，沒人能驗證。但這篇真正值得記的不是比例，而是順序：政策沒先立，揭露就只能事後補；補得再誠實，也要先道歉。下一款遊戲開工前把 AI 用在哪、揭露到哪寫清楚，成本遠低於上市後寫一頁 FAQ。"
+    }
+  ]
+}
