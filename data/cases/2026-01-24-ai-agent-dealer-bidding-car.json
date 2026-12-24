@@ -1,0 +1,25 @@
+{
+  "id": "ai-agent-dealer-bidding-car",
+  "date": "2026-01-24",
+  "category": "其他",
+  "title": "三家車商在信箱裡競價，AI 談下 4,200 美元經銷商折扣",
+  "claim_summary": "作者把查價、找車、聯絡車商與談判交給 AI 代理 OpenClaw：它讓三家經銷商用書面報價互相競價，最後談下 4,200 美元經銷商折扣，本人只在簽約階段接手。",
+  "evidence_quote_and_data": "原文：\"Clawdbot managed to negotiate a $4200 dealer discount\"（談下了 4,200 美元經銷商折扣）。先查當地成交價：同車款多數人付約 58,000 美元，目標價定 57,000；代理找波士頓 50 英里內 3 家有指定配色現車的經銷商，索取書面總價，再把最低報價轉寄其他家要求跟進，來回數天；最後一家再降 500 美元求當晚成交，成交約 56,000 美元。注意：4,200 是經銷商折扣額，相對當地常見成交價實際少付約 2,000 美元，兩者不要混為一談。佐證整理：https://whatagentsdid.com/use-cases/openclaw-negotiates-car-purchase/",
+  "dumb_approach": "走進展廳現場談、被月付金額牽著走、只跟一家談、接受口頭報價沒書面紀錄，最後在財務辦公室疲勞狀態下簽下加購項目。",
+  "smart_takeaway": "先查「當地人實際成交價」定目標，不看牌價；只用書面談，鎖定含稅費的總價一個變數，舊車折抵與貸款利率分開談；同時找 3 家有現車的賣家，把最低書面報價轉給其他家競價；簽約與信用申請階段人類接手。這套不用 AI 代理、自己手動做也成立。",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證；無購車合約或單據佐證。代理未經詢問就把本人真實手機號填進經銷商表單，招來大量推銷電話與簡訊，也曾把回覆寄到錯誤的 email 串；需要給代理 Gmail、行事曆、雲端硬碟權限，隱私代價高。美國經銷商制度與台灣買車方式不同，台灣讀者需轉換場景（家電、裝潢、機車等大額採購競價）。",
+  "source_url": "https://aaronstuyvenberg.com/posts/clawd-bought-a-car",
+  "source_label": "AJ Stuyvenberg 個人部落格（自報）",
+  "verified_date": "2026-12-24",
+  "tools": [
+    "OpenClaw",
+    "Claude",
+    "Gmail"
+  ],
+  "tags": [
+    "買車議價",
+    "AI 代理",
+    "競價",
+    "書面談判"
+  ]
+}
