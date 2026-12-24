@@ -1209,3 +1209,101 @@ html:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Magazine Story (story_blocks) + Check Card divider
+   ========================================================================== */
+
+.story {
+  display: grid;
+  gap: 1.05rem;
+  width: 100%;
+  max-width: 44rem;
+  justify-self: center;
+}
+
+.story__heading {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 900;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.story__heading:first-child {
+  margin-top: 0;
+}
+
+.story__paragraph {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.82;
+  color: var(--color-ink-secondary);
+  white-space: pre-line;
+}
+
+.story__quote {
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid var(--color-alert);
+  background: var(--color-alert-soft);
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--color-ink);
+  white-space: pre-line;
+}
+
+.story__figure {
+  margin: 0.35rem 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.story__figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+}
+
+.story__caption {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.rich-link {
+  color: var(--color-alert-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.checkcard-head {
+  border-top: 2px solid var(--color-rule-strong);
+  padding-top: 1rem;
+}
+
+.checkcard-head__title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-ink);
+}
+
+@media (max-width: 560px) {
+  .story {
+    max-width: 100%;
+  }
+
+  .story__paragraph,
+  .story__quote {
+    font-size: 0.99rem;
+    line-height: 1.78;
+  }
+}

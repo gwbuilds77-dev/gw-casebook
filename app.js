@@ -35,6 +35,9 @@ const els = {
   dialogVerified: document.getElementById("dialog-verified"),
   dialogTitle: document.getElementById("dialog-title"),
   dialogTaxonomy: document.getElementById("dialog-taxonomy"),
+  dialogStory: document.getElementById("dialog-story"),
+  dialogClaimSection: document.getElementById("dialog-claim-section"),
+  dialogCheckcardHead: document.getElementById("dialog-checkcard-head"),
   dialogClaim: document.getElementById("dialog-claim"),
   dialogEvidence: document.getElementById("dialog-evidence"),
   dialogDumb: document.getElementById("dialog-dumb"),
@@ -85,6 +88,9 @@ function normalizeForSearch(record) {
     record.smart_takeaway,
     record.limitations_and_risks,
     record.source_label,
+    ...(Array.isArray(record.story_blocks)
+      ? record.story_blocks.map((block) => block.text || block.caption || "")
+      : []),
     ...(Array.isArray(record.tools) ? record.tools : []),
     ...(Array.isArray(record.tags) ? record.tags : []),
   ];
@@ -246,6 +252,100 @@ function setActiveCategory(category) {
   renderCases();
 }
 
+const URL_PATTERN = /(https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&()*+,;=%]+)/g;
+const TRAILING_PUNCTUATION = /[\u3002\u3001\uff0c\uff09\u3011\u300d\u300f.,;:!?]+$/;
+
+/** Append text to an element, turning http(s) URLs into safe clickable links. */
+function appendRichText(element, text) {
+  const value = typeof text === "string" ? text : "";
+  let lastIndex = 0;
+  for (const match of value.matchAll(URL_PATTERN)) {
+    let url = match[0];
+    const trailing = url.match(TRAILING_PUNCTUATION);
+    if (trailing) url = url.slice(0, -trailing[0].length);
+    if (!url) continue;
+    if (match.index > lastIndex) {
+      element.appendChild(document.createTextNode(value.slice(lastIndex, match.index)));
+    }
+    const link = document.createElement("a");
+    link.href = url;
+    link.textContent = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "rich-link";
+    element.appendChild(link);
+    lastIndex = match.index + url.length;
+  }
+  if (lastIndex < value.length) {
+    element.appendChild(document.createTextNode(value.slice(lastIndex)));
+  }
+}
+
+function setRichText(element, text) {
+  element.replaceChildren();
+  appendRichText(element, text);
+}
+
+const STORY_IMAGE_SRC_PATTERN = /^assets\/cases\/[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9._-]*\.webp$/;
+
+function renderStory(record) {
+  els.dialogStory.replaceChildren();
+  const blocks = Array.isArray(record.story_blocks) ? record.story_blocks : [];
+  for (const block of blocks) {
+    if (!block || typeof block !== "object") continue;
+    if (block.type === "heading" && typeof block.text === "string") {
+      const heading = document.createElement("h3");
+      heading.className = "story__heading";
+      heading.textContent = block.text;
+      els.dialogStory.appendChild(heading);
+    } else if (block.type === "paragraph" && typeof block.text === "string") {
+      const paragraph = document.createElement("p");
+      paragraph.className = "story__paragraph";
+      appendRichText(paragraph, block.text);
+      els.dialogStory.appendChild(paragraph);
+    } else if (block.type === "quote" && typeof block.text === "string") {
+      const quote = document.createElement("blockquote");
+      quote.className = "story__quote";
+      appendRichText(quote, block.text);
+      els.dialogStory.appendChild(quote);
+    } else if (block.type === "image") {
+      const creditUrl = safeHttpUrl(block.credit_url);
+      if (
+        typeof block.src !== "string" ||
+        !STORY_IMAGE_SRC_PATTERN.test(block.src) ||
+        block.src.includes("..") ||
+        !creditUrl
+      ) {
+        continue;
+      }
+      const figure = document.createElement("figure");
+      figure.className = "story__figure";
+      const img = document.createElement("img");
+      img.src = block.src;
+      img.alt = typeof block.alt === "string" ? block.alt : "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      figure.appendChild(img);
+      const figcaption = document.createElement("figcaption");
+      figcaption.className = "story__caption";
+      if (typeof block.caption === "string" && block.caption) {
+        figcaption.appendChild(document.createTextNode(`${block.caption} `));
+      }
+      const creditLink = document.createElement("a");
+      creditLink.href = creditUrl;
+      creditLink.textContent = `來源：${typeof block.credit === "string" ? block.credit : ""}`;
+      creditLink.target = "_blank";
+      creditLink.rel = "noopener noreferrer";
+      creditLink.className = "rich-link";
+      figcaption.appendChild(creditLink);
+      figure.appendChild(figcaption);
+      els.dialogStory.appendChild(figure);
+    }
+  }
+  return els.dialogStory.childElementCount > 0;
+}
+
+
 function populateDialog(record) {
   els.dialogCategory.textContent = record.category;
   els.dialogExampleBadge.hidden = !record.is_example;
@@ -261,11 +361,15 @@ function populateDialog(record) {
   }
 
   els.dialogTitle.textContent = record.title;
+  const hasStory = renderStory(record);
+  els.dialogStory.hidden = !hasStory;
+  els.dialogClaimSection.hidden = hasStory;
+  els.dialogCheckcardHead.hidden = !hasStory;
   els.dialogClaim.textContent = record.claim_summary;
-  els.dialogEvidence.textContent = record.evidence_quote_and_data;
-  els.dialogDumb.textContent = record.dumb_approach;
-  els.dialogSmart.textContent = record.smart_takeaway;
-  els.dialogRisk.textContent = record.limitations_and_risks;
+  setRichText(els.dialogEvidence, record.evidence_quote_and_data);
+  setRichText(els.dialogDumb, record.dumb_approach);
+  setRichText(els.dialogSmart, record.smart_takeaway);
+  setRichText(els.dialogRisk, record.limitations_and_risks);
 
   const tools = Array.isArray(record.tools) ? record.tools : [];
   const tags = Array.isArray(record.tags) ? record.tags : [];

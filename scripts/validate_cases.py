@@ -38,7 +38,12 @@ OPTIONAL_TEXT_FIELDS = (
 
 OPTIONAL_LIST_FIELDS = ("tools", "tags")
 
-ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example"}
+ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks"}
+
+STORY_TEXT_TYPES = ("heading", "paragraph", "quote")
+STORY_IMAGE_FIELDS = ("src", "alt", "caption", "credit", "credit_url")
+IMAGE_SRC_PATTERN = re.compile(r"^assets/cases/([a-z0-9][a-z0-9-]*)/([a-z0-9][a-z0-9._-]*\.webp)$")
+MAX_IMAGE_BYTES = 300 * 1024
 
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 FILENAME_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9][a-z0-9-]*)\.json$")
@@ -71,6 +76,74 @@ def validate_string_list(value: Any, field: str, path: Path, errors: list[str]) 
             continue
         cleaned.append(item.strip())
     return cleaned
+
+
+def validate_story_blocks(value: Any, case_id: str, cases_dir: Path, path: Path, errors: list[str]) -> list[dict[str, Any]]:
+    """Validate optional magazine story blocks; returns normalized blocks."""
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        errors.append(f"{path}: 'story_blocks' 必須是陣列。")
+        return []
+    # Repo root is two levels above data/cases; fall back to cwd for custom dirs.
+    resolved = cases_dir.resolve()
+    repo_root = resolved.parent.parent if resolved.parent.name == "data" else Path.cwd()
+    normalized_blocks: list[dict[str, Any]] = []
+    for idx, block in enumerate(value):
+        label = f"story_blocks[{idx}]"
+        if not isinstance(block, dict):
+            errors.append(f"{path}: '{label}' 必須是物件。")
+            continue
+        block_type = block.get("type")
+        if block_type in STORY_TEXT_TYPES:
+            unknown = sorted(set(block.keys()) - {"type", "text"})
+            if unknown:
+                errors.append(f"{path}: '{label}' 包含未定義欄位：{', '.join(unknown)}")
+            text = block.get("text")
+            if not isinstance(text, str) or not text.strip():
+                errors.append(f"{path}: '{label}.text' 必須是非空字串。")
+                continue
+            normalized_blocks.append({"type": block_type, "text": text.strip()})
+        elif block_type == "image":
+            unknown = sorted(set(block.keys()) - {"type", *STORY_IMAGE_FIELDS})
+            if unknown:
+                errors.append(f"{path}: '{label}' 包含未定義欄位：{', '.join(unknown)}")
+            cleaned: dict[str, Any] = {"type": "image"}
+            valid = True
+            for field in STORY_IMAGE_FIELDS:
+                field_value = block.get(field)
+                if not isinstance(field_value, str) or not field_value.strip():
+                    errors.append(f"{path}: '{label}.{field}' 必須是非空字串。")
+                    valid = False
+                else:
+                    cleaned[field] = field_value.strip()
+            if not valid:
+                continue
+            src = cleaned["src"]
+            match = IMAGE_SRC_PATTERN.match(src)
+            if not match or ".." in src:
+                errors.append(
+                    f"{path}: '{label}.src' 必須是 assets/cases/<id>/<檔名>.webp 相對路徑"
+                    f"（禁 ..、禁 / 開頭、禁外部 URL、禁 .gif）（實際：{src!r}）。"
+                )
+                continue
+            if match.group(1) != case_id:
+                errors.append(f"{path}: '{label}.src' 的資料夾必須與案例 id '{case_id}' 一致。")
+                continue
+            if not is_valid_http_url(cleaned["credit_url"]):
+                errors.append(f"{path}: '{label}.credit_url' 必須是有效的 http:// 或 https:// 網址。")
+                continue
+            image_path = repo_root / src
+            if not image_path.is_file():
+                errors.append(f"{path}: '{label}.src' 指向的圖片不存在：{src}")
+                continue
+            if image_path.stat().st_size > MAX_IMAGE_BYTES:
+                errors.append(f"{path}: '{label}.src' 圖片超過 300 KB 上限：{src}")
+                continue
+            normalized_blocks.append(cleaned)
+        else:
+            errors.append(f"{path}: '{label}.type' 未定義（實際：{block_type!r}），僅允許 heading、paragraph、quote、image。")
+    return normalized_blocks
 
 
 def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
@@ -191,6 +264,10 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
             normalized[field] = validate_string_list(raw[field], field, path, errors)
         else:
             normalized[field] = []
+
+    normalized["story_blocks"] = validate_story_blocks(
+        raw.get("story_blocks"), normalized["id"], path.parent, path, errors
+    )
 
     if errors:
         return None, errors
