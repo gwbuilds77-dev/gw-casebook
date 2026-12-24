@@ -1,0 +1,91 @@
+{
+  "id": "harvard-ai-tutor",
+  "date": "2025-06-03",
+  "category": "教育",
+  "title": "在家跟 AI 學 49 分鐘，進步是課堂 60 分鐘的兩倍多",
+  "claim_summary": "哈佛最大物理課 194 名學生交叉隨機試驗：同一教材，一週在課堂主動學習、一週在家用客製 AI 家教。AI 組學習增益中位數是課堂組兩倍多，花的時間還更少（中位數 49 分鐘 vs 課堂 60 分鐘）。關鍵不在模型，在設計：AI 家教被工程化成照教學研究最佳實務運作，而不是放任聊天。",
+  "evidence_quote_and_data": "原文：\"We find that students learn significantly more in less time when using the AI tutor, compared with the in-class active learning.\"；\"The median learning gains for students, relative to the pre-test baseline (M = 2.75, N = 316), in the AI-tutored group were over double those for students in the in-class active learning group.\"（後測中位數 AI 組 4.5、課堂組 3.5，p < 10⁻⁸）；\"The median time on task for students in the AI group was 49 minutes.\"（70% 學生不到 60 分鐘）效應量線性迴歸 0.63、分位數迴歸 0.73–1.3 個標準差；83% 學生認為 AI 解釋不輸甚至優於人類教師。",
+  "dumb_approach": "把通用聊天機器人直接丟給學生當家教，以為能回答問題就等於能教。原文直言這類工具是設計來 helpful、不是 promote learning，無引導使用讓學生不經批判思考就完成作業——正是站內 PNAS 那篇練習漲 48%、考試跌 17% 的同一個坑。",
+  "smart_takeaway": "先把教學法工程化再上 AI：系統提示寫入主動學習、認知負荷管理、成長心態；多步驟題目用平台強制依序鷹架（光靠提示詞靠不住，AI 會跳步）；每題預先寫好逐步詳解餵給模型防幻覺；保留 AI 獨有優勢——即時個人化回饋與自訂步調。課堂時間留給高階解題與專題。",
+  "limitations_and_risks": "單一課程、單一學校、兩個物理主題（表面張力、流體流動），且是首次接觸新教材階段，作者明言不預設在複雜綜合與高階批判思考情境也贏；成效可能依賴高品質教學影片、GPT-4 等級模型、專家逐題寫的提示與鷹架平台，前置成本不低，不是開個聊天視窗就複製得了。非自報（同儕審查 RCT）。",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/",
+  "source_label": "Scientific Reports 同儕審查論文（PMC 全文）",
+  "verified_date": "2026-12-25",
+  "tools": [
+    "GPT-4",
+    "客製 AI 家教平台"
+  ],
+  "tags": [
+    "AI 家教",
+    "隨機對照試驗",
+    "主動學習",
+    "哈佛",
+    "教學設計"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "對手不是爛講課，是哈佛最好的課堂"
+    },
+    {
+      "type": "paragraph",
+      "text": "先講清楚這場比賽的對手有多強。哈佛 Physical Sciences 2 是全校最大的物理課，教法不是老師在台上念投影片，而是研究證實有效的主動學習：學生分組解題、助教巡場、教師針對卡關處回饋。學期末調查，89% 學生認為這門課的主動學習程度高於他們在哈佛上過的其他 STEM 課程。"
+    },
+    {
+      "type": "paragraph",
+      "text": "2023 年秋季，研究團隊在這門課做了一個交叉隨機試驗：194 名學生，連續兩週學兩個主題（表面張力、流體流動），一週在課堂學，另一週在家用客製 AI 家教學，順序隨機對調。每堂課前後都有測驗，教材完全相同。"
+    },
+    {
+      "type": "paragraph",
+      "text": "結果不太客氣。後測中位數，AI 組 4.5 分，課堂組 3.5 分；相對前測基準 2.75，AI 組的學習增益中位數是課堂組的兩倍多。而且 AI 組花的時間更少：中位數 49 分鐘，課堂是實打實的 60 分鐘，70% 的學生在一小時內完成。論文的結論句寫得很白："
+    },
+    {
+      "type": "quote",
+      "text": "「We find that students learn significantly more in less time when using the AI tutor, compared with the in-class active learning.」（我們發現，使用 AI 家教時，學生用更少的時間學得顯著更多。）"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/harvard-ai-tutor/learning-gains-fig1.webp",
+      "alt": "學習增益對比圖：AI 組與課堂組後測及前測基準線",
+      "caption": "論文 Fig. 1：AI 組學習增益中位數是課堂組兩倍多。",
+      "credit": "Scientific Reports／PMC（CC BY-NC-ND）",
+      "credit_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/"
+    },
+    {
+      "type": "heading",
+      "text": "贏的不是模型，是被綁住的模型"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇最值得記的不是「AI 贏了」，而是它怎麼被綁住的。團隊把七項教學研究最佳實務工程化進系統：促進主動學習、管理認知負荷、培養成長心態、鷹架式拆解、確保資訊正確、即時針對性回饋、自訂步調。"
+    },
+    {
+      "type": "paragraph",
+      "text": "實作上有兩個細節很誠實。第一，光靠系統提示詞管不住多步驟題目，AI 會跳步或扯到不相干的段落，所以平台直接強制學生依序走完每一小步。第二，為了防幻覺，每題的逐步詳解是事先寫好餵給模型的，不讓 GPT-4 自己即興算。結果 83% 學生認為 AI 的解釋不輸、甚至優於課堂上的人類教師。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/harvard-ai-tutor/time-on-task-fig2.webp",
+      "alt": "AI 組花費時間分布圖，虛線為課堂 60 分鐘",
+      "caption": "論文 Fig. 2：AI 組中位數 49 分鐘，70% 學生在一小時內完成。",
+      "credit": "Scientific Reports／PMC（CC BY-NC-ND）",
+      "credit_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者也點出 AI 真正的優勢在哪：即時個人化回饋和自訂步調，這兩件事在典型教室裡「difficult to achieve and impossible to maintain」。覺得課堂太快的 3.8% 學生，用 AI 時全都花了超過中位數的時間；覺得太慢的 2.2%，全都花得更少——步調第一次真的屬於學生自己。"
+    },
+    {
+      "type": "heading",
+      "text": "但這不是「老師可以下班了」"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者自己踩了煞車。這是首次接觸新教材的階段，測的是理解、應用、分析層次；他們明言不預設在需要複雜綜合與高階批判思考的情境，AI 家教還能贏。成效也可能依賴一整包條件：高品質教學影片、GPT-4 等級的模型、專家逐題寫的提示、鷹架平台。"
+    },
+    {
+      "type": "paragraph",
+      "text": "他們建議的分工是翻轉教室式：AI 先把所有人帶到同一個起跑線，寶貴的課堂時間留給高階解題、專題與小組合作——那些需要人在現場盯的東西。這跟「把 ChatGPT 丟給學生自己問」是兩回事。差別不在工具，在有沒有人先把教學法做進去。"
+    }
+  ]
+}
