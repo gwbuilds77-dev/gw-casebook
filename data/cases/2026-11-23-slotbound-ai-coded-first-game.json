@@ -24,5 +24,63 @@
     "一人開發",
     "自動化測試",
     "demo 驗證"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "一年、兩個 Codex 帳號、一個人"
+    },
+    {
+      "type": "paragraph",
+      "text": "Min Kim，28 歲，韓國人，沒做過遊戲。2025 年 10 月 17 日他開始做《Slotbound》——一款把老虎機和自走棋綁在一起的 roguelite：轉動 3x3 的拉霸格子召喚單位，組自己的軍隊，守住一波波敵人。開發成本低得不像話：兩個 Codex 帳號、每個約 3 萬韓元月費，加上素材包和 Steam 上架費。真正貴的是時間——他全職做了一年，生活費靠軍旅時期的儲蓄，中間還賣過家具和衣服撐房租。"
+    },
+    {
+      "type": "quote",
+      "text": "「virtually all of the code was written by AI」（幾乎全部程式碼是 AI 寫的）"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/slotbound-ai-coded-first-game/gameplay-slot-battle.webp",
+      "alt": "Slotbound 遊戲畫面：左側 3x3 老虎機格子，右側像素風戰場上軍隊與敵人交戰",
+      "caption": "左邊轉老虎機、右邊自動開打——《Slotbound》的核心樂趣就這一件事。",
+      "credit": "Steam 商店頁（Optima Arch）",
+      "credit_url": "https://store.steampowered.com/app/4459590/Slotbound/"
+    },
+    {
+      "type": "paragraph",
+      "text": "他對自己角色的描述很清楚：決定要做什麼、親自玩來驗證、抓錯誤。早期並不順利——AI 修好一個問題、弄壞另一個，有時還會謊報「完成了」。他的解法不是換更強的模型，而是把驗收做成制度：每次修改跑全遊戲的自動化測試、用截圖逐像素檢查畫面有沒有跑掉、給 AI 一份規則清單避免重犯同樣的錯。程式是 AI 寫的，但「有沒有真的修好」這件事，從頭到尾是人在判。"
+    },
+    {
+      "type": "heading",
+      "text": "先讓陌生人證明好玩"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/slotbound-ai-coded-first-game/item-choice-cards.webp",
+      "alt": "Slotbound 道具選擇畫面：三張捲軸卡片分別是貪婪之珠、倒轉時鐘與搗蛋鬼的魔方",
+      "caption": "道具與核心用來操縱老虎機的機率——運氣可以被設計，這是遊戲策略感的來源。",
+      "credit": "Steam 商店頁（Optima Arch）",
+      "credit_url": "https://store.steampowered.com/app/4459590/Slotbound/"
+    },
+    {
+      "type": "paragraph",
+      "text": "開工約 8 個月後，他先放出免費 demo，而不是悶頭把內容做滿。第 11 個月，願望清單破 10 萬——這是他上架前最重要的一個數字，因為它不是自己覺得好玩，是陌生人用行動投的票。他的取捨也圍繞同一個原則：只守「轉老虎機組軍隊」這一個核心樂趣，任何會稀釋它的點子直接砍掉，不因為 AI 做得快就什麼都加。"
+    },
+    {
+      "type": "paragraph",
+      "text": "正式上架後，首週賣出逾 20 萬套，毛收入 1,332,409 美元——這是他分享的 Steam 數據，未經第三方驗證，而且是未扣 Valve 抽成、退款與稅的毛額，不是實拿。旁證是 SteamDB 的公開紀錄：同時上線峰值 32,770 人，規模對得上：https://steamdb.info/franchise/Optima+Arch/。"
+    },
+    {
+      "type": "heading",
+      "text": "賣得好之後，帳單才開始來"
+    },
+    {
+      "type": "paragraph",
+      "text": "上線 10 天內他出了 10 次以上更新：特定 CPU 崩潰、防毒軟體擋執行檔、排行榜作弊、中國區排行榜打不開。市面上還出現了仿冒遊戲，AI 美術的揭露也引來玩家爭議。客服、平衡、後續維護，全部壓在一個人身上。"
+    },
+    {
+      "type": "paragraph",
+      "text": "所以這篇真正值得學的，不是「AI 寫了全部程式碼」這句話，而是他把工作切成兩半：產出交給 AI，判斷留給自己——問題描述得夠準、demo 先驗證好玩、自動化測試守住品質。也要記得另一半真相：這是一年全職、賣家具撐過來的倖存者案例，不是週末專案的奇蹟。"
+    }
   ]
 }
