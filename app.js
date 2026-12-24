@@ -89,7 +89,9 @@ function normalizeForSearch(record) {
     record.limitations_and_risks,
     record.source_label,
     ...(Array.isArray(record.story_blocks)
-      ? record.story_blocks.map((block) => block.text || block.caption || "")
+      ? record.story_blocks.map((block) =>
+          stripInlineMarks(block.text || block.caption || ""),
+        )
       : []),
     ...(Array.isArray(record.tools) ? record.tools : []),
     ...(Array.isArray(record.tags) ? record.tags : []),
@@ -281,6 +283,41 @@ function appendRichText(element, text) {
   }
 }
 
+
+/** Strip story paragraph inline marks (**bold**, ==mark==) for search text. */
+function stripInlineMarks(text) {
+  return typeof text === "string"
+    ? text.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/==([^=]+)==/g, "$1")
+    : "";
+}
+
+const INLINE_MARK_PATTERN = /(\*\*|==)(.+?)\1/g;
+
+/**
+ * Append a story paragraph, supporting **bold** and ==mark==.
+ * No nesting: marked content is plain text (URLs still linkify).
+ * Unclosed/empty marks fall back to literal text.
+ */
+function appendStoryParagraph(element, text) {
+  const value = typeof text === "string" ? text : "";
+  let lastIndex = 0;
+  for (const match of value.matchAll(INLINE_MARK_PATTERN)) {
+    const inner = match[2];
+    if (!inner.trim() || inner.includes("**") || inner.includes("==")) continue;
+    if (match.index > lastIndex) {
+      appendRichText(element, value.slice(lastIndex, match.index));
+    }
+    const marked = document.createElement(match[1] === "**" ? "strong" : "mark");
+    marked.className = match[1] === "**" ? "story__strong" : "story__mark";
+    appendRichText(marked, inner);
+    element.appendChild(marked);
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < value.length) {
+    appendRichText(element, value.slice(lastIndex));
+  }
+}
+
 function setRichText(element, text) {
   element.replaceChildren();
   appendRichText(element, text);
@@ -301,7 +338,7 @@ function renderStory(record) {
     } else if (block.type === "paragraph" && typeof block.text === "string") {
       const paragraph = document.createElement("p");
       paragraph.className = "story__paragraph";
-      appendRichText(paragraph, block.text);
+      appendStoryParagraph(paragraph, block.text);
       els.dialogStory.appendChild(paragraph);
     } else if (block.type === "quote" && typeof block.text === "string") {
       const quote = document.createElement("blockquote");
