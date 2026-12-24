@@ -164,9 +164,9 @@ function createCaseCard(record) {
 
   const dates = document.createElement("div");
   dates.className = "case-card__dates";
-  dates.appendChild(createMetaDate("原文日期", record.date));
+  dates.appendChild(createMetaDate("原文", record.date));
   if (record.verified_date) {
-    dates.appendChild(createMetaDate("查核日期", record.verified_date));
+    dates.appendChild(createMetaDate("查核", record.verified_date));
   }
   meta.appendChild(dates);
 
@@ -397,10 +397,10 @@ function populateDialog(record) {
   els.dialogCategory.textContent = record.category;
   els.dialogExampleBadge.hidden = !record.is_example;
   els.dialogDate.dateTime = record.date;
-  els.dialogDate.textContent = `原文日期：${record.date}`;
+  els.dialogDate.textContent = `原文：${record.date}`;
 
   if (record.verified_date) {
-    els.dialogVerified.textContent = `查核日期：${record.verified_date}`;
+    els.dialogVerified.textContent = `查核：${record.verified_date}`;
     els.dialogVerified.hidden = false;
   } else {
     els.dialogVerified.textContent = "";
