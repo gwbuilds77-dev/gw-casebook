@@ -1,0 +1,95 @@
+{
+  "id": "xqc-vibe-coding-clone",
+  "date": "2026-12-21",
+  "category": "程式與開發",
+  "title": "一年手作的遊戲，xQc 用 AI 二十分鐘複製給幾十萬人看",
+  "claim_summary": "xQc 自 2026-12-08 起每天直播 vibe coding 做遊戲；12-21 直播打開未上市獨立遊戲《Basement to the Sky》的 Steam 頁面，約 20 分鐘用 AI 做出同類寶特瓶火箭遊戲 Bottleworks。原作者 June（Orange3000K）做了一年多，公開抗議並要求標註來源，未獲回覆。",
+  "evidence_quote_and_data": "原文：\"OK, but, what if I stole this guy's game? I would feel terrible about it.\"（xQc 直播原話）；原作者：\"Doing that essentially broadcasts to a huge number of people that my game can be easily copied with AI\"。xQc Twitch 追蹤 1,273 萬；原作預計 2027 年 4–6 月上市。佐證查證：https://outsidergaming.com/xqc-basement-to-the-sky/ （回放錄影確認工具為 OpenAI Codex，非多家媒體報導的 Claude；直播畫面用量統計 ChatGPT 約 24,932 美元、Claude 約 8,247 美元，未分專案）。",
+  "dumb_approach": "以為「不發布就沒事」，把別人的未上市作品當直播素材當場複製；或反過來，以為放免費 demo 只有行銷好處、沒有複製風險。",
+  "smart_takeaway": "複製概念前先取得原作者同意或至少公開標註來源；獨立開發者放 demo 前評估複製風險，核心玩法揭露程度要取捨，上市時程與願望清單基本盤先建立。查核時連工具歸屬都要對照原始畫面，媒體轉述會錯。",
+  "limitations_and_risks": "xQc 表示不會發布 Bottleworks，無證據顯示他把原作美術／程式碼餵給 AI，遊戲點子本身不受著作權保護；願望清單僅「小幅上升」為作者自述。xQc 隔天仍繼續擴充該複製品（新地點、燃料實驗室、登月任務）。",
+  "source_url": "https://store.steampowered.com/news/group/9869/view/431946223142832116",
+  "source_label": "IGN 報導（訪問原作者）",
+  "verified_date": "2026-12-24",
+  "tools": [
+    "OpenAI Codex",
+    "Claude"
+  ],
+  "tags": [
+    "vibe coding",
+    "直播",
+    "獨立遊戲",
+    "複製爭議",
+    "demo 風險"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "「如果我把這傢伙的遊戲偷走呢？」"
+    },
+    {
+      "type": "paragraph",
+      "text": "xQc（Félix Lengyel，Twitch 1,273 萬追蹤）從 12 月 8 日開始，每天直播 vibe coding：不寫程式，用講的叫 AI 做遊戲。12 月 21 日的直播裡，他打開一款未上市獨立遊戲《Basement to the Sky》的 Steam 頁面——這款遊戲他 5 月就玩過免費 demo——然後對聊天室說："
+    },
+    {
+      "type": "quote",
+      "text": "「OK, but, what if I stole this guy's game? I would feel terrible about it.」（好，但如果我把這傢伙的遊戲偷走呢？我會覺得很糟。）"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/xqc-vibe-coding-clone/xqc-stream-steam-page.webp",
+      "alt": "xQc 直播畫面：左上本人、左側聊天室、主畫面是 Basement to the Sky 的 Steam 頁面",
+      "caption": "2026-12-21 直播現場：xQc、聊天室，和原作的 Steam 頁面同框。",
+      "credit": "IGN 報導配圖（xQc 直播截圖）",
+      "credit_url": "https://store.steampowered.com/news/group/9869/view/431946223142832116"
+    },
+    {
+      "type": "paragraph",
+      "text": "聊天室刷「do it」，他就進了 AI 編輯器。大約 20 分鐘後，一款同樣在工作檯上組寶特瓶火箭、發射升空的遊戲跑起來了，AI 把它取名為 Bottleworks。隔天他說不會發布它，但同一場直播又繼續加了新地點、燃料實驗室和登月任務。"
+    },
+    {
+      "type": "heading",
+      "text": "另一邊，是一年的人生"
+    },
+    {
+      "type": "paragraph",
+      "text": "原作者 June（Orange3000K），25 歲，2024 年 9 月休學做遊戲，《Basement to the Sky》做了一年多，預計 2027 年 4 到 6 月上市。他在 Reddit 公開寫道自己「really disappointed and stressed out」，並寄信、傳訊息給 xQc，只要求至少提一下原作、給個 shoutout——到 IGN 截稿時沒有回音。他真正怕的不是 xQc 發布（他也認為不太可能），而是示範效應："
+    },
+    {
+      "type": "quote",
+      "text": "「Doing that essentially broadcasts to a huge number of people that my game can be easily copied with AI」（這等於向一大群人廣播：我的遊戲很容易就能用 AI 複製）"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/xqc-vibe-coding-clone/basement-to-the-sky-original.webp",
+      "alt": "Basement to the Sky 原作畫面：工作檯上的寶特瓶火箭與紙板尾翼",
+      "caption": "原作《Basement to the Sky》：一年多手作的寶特瓶火箭。",
+      "credit": "Orange3000K／Steam，經 Outsider Gaming",
+      "credit_url": "https://outsidergaming.com/xqc-basement-to-the-sky/"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/xqc-vibe-coding-clone/bottleworks-xqc-version.webp",
+      "alt": "xQc 的 Bottleworks 畫面：工作檯上的寶特瓶火箭與飛行分析面板",
+      "caption": "複製品 Bottleworks：約 20 分鐘生成的工作檯與寶特瓶火箭。",
+      "credit": "xQc／Twitch，經 Outsider Gaming",
+      "credit_url": "https://outsidergaming.com/xqc-basement-to-the-sky/"
+    },
+    {
+      "type": "paragraph",
+      "text": "只要觀眾裡有一個人把複製品先上架 Steam，他一年多的作品就可能在上市前被自己的影子攔截。xQc 的回應是：他沒把原作的檔案或美術餵給 AI，是用自己的話描述概念；他還反咬原作抄《Kerbal Space Program》。原作者承認遊戲後段的引擎火箭受 KSP 啟發、也公開說過，但相似之處僅止於此。"
+    },
+    {
+      "type": "heading",
+      "text": "連工具都報錯，查核有多難"
+    },
+    {
+      "type": "paragraph",
+      "text": "這件事還有個 NoHype 式的尾巴：IGN、Kotaku 等多家媒體都寫 xQc 用的是 Claude，Outsider Gaming 回放直播錄影後發現，畫面上的其實是 OpenAI 的 Codex——AI 的回覆還寫著「I used 11 parallel Codex agents because Opus 5.6 was unavailable」。直播畫面上甚至掛著用量統計：ChatGPT 約 24,932 美元、Claude 約 8,247 美元（未分專案，ChatGPT 那筆含贈送額度）。"
+    },
+    {
+      "type": "paragraph",
+      "text": "法律上，遊戲「點子」不受著作權保護，美術、文字、程式碼才是——沒有證據顯示 xQc 餵了原作素材給 AI。所以這篇的結論不是「他犯法」，而是成本結構變了：過去複製一款遊戲要幾個月，現在 20 分鐘、當著幾十萬人。對獨立開發者來說，demo 從行銷工具變成風險來源，已經有人因此考慮上市前不公開。這是 vibe coding 熱潮底下，真正值得記下來的一課。"
+    }
+  ]
+}
