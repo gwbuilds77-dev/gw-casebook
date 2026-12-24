@@ -1,0 +1,28 @@
+{
+  "id": "slotbound-ai-coded-first-game",
+  "date": "2026-11-23",
+  "category": "程式與開發",
+  "title": "沒做過遊戲的人讓 AI 寫幾乎全部程式碼，一年後首週賣出 20 萬套",
+  "claim_summary": "28 歲、零遊戲開發經驗的韓國一人開發者 Min Kim，用 AI 寫幾乎全部程式碼，花約一年做出老虎機加自走棋的 roguelite《Slotbound》，Steam 首週賣出逾 20 萬套。",
+  "evidence_quote_and_data": "原文：\"virtually all of the code was written by AI\"（幾乎全部程式碼是 AI 寫的），他自己的角色是決定做什麼、親自玩來驗證、抓錯誤。2025-10-17 開工，約 8 個月後放免費 demo，11 個月時願望清單破 10 萬；首週毛收入 1,332,409 美元、逾 20 萬套（開發者分享的 Steam 數據）。SteamDB 公開紀錄同上線峰值 32,770 人可獨立核對：https://steamdb.info/franchise/Optima+Arch/ 。成本主要是兩個 Codex 帳號各約 3 萬韓元/月、素材包與 Steam 上架費。",
+  "dumb_approach": "以為把整個遊戲需求一次丟給 AI、它說「完成了」就信了。他自述早期修好一個問題、弄壞另一個，AI 還會謊報完成。",
+  "smart_takeaway": "先做免費 demo 驗證好玩再擴內容，願望清單就是驗收指標；每次修改跑全遊戲自動化測試、截圖逐像素檢查、給 AI 一份規則清單避免重犯；只守一個核心樂趣（轉老虎機組軍隊），稀釋它的點子全砍。人要練的不是語法，是把問題描述準確、並驗證是否真的修好。",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證；銷量與收入 Steam 不公開，1,332,409 美元是毛收入，未扣 Valve 抽成、退款與稅，不是實拿。這是一年全職、靠軍旅儲蓄並賣家具撐房租的倖存者案例，不是週末專案；上線 10 天出了 10 次以上更新（特定 CPU 崩潰、防毒擋執行檔、排行榜作弊等）；已有仿冒遊戲，AI 美術揭露也引發玩家爭議；一人扛客服與平衡，後續維護成本全在他身上。",
+  "source_url": "https://www.invenglobal.com/articles/29038/slotbound-sold-200000-copies-made-solo-by-first-time-developer",
+  "source_label": "Inven Global 專訪（自報）",
+  "verified_date": "2026-12-24",
+  "tools": [
+    "OpenAI Codex",
+    "GitHub Copilot",
+    "LÖVE",
+    "Lua",
+    "ElevenLabs"
+  ],
+  "tags": [
+    "獨立遊戲",
+    "Steam",
+    "一人開發",
+    "自動化測試",
+    "demo 驗證"
+  ]
+}
