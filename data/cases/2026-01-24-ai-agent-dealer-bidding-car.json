@@ -21,5 +21,63 @@
     "AI 代理",
     "競價",
     "書面談判"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "他沒有走進任何一家展廳"
+    },
+    {
+      "type": "paragraph",
+      "text": "AJ Stuyvenberg 想買車，但不想經歷美國買車最磨人的那一套：走進展廳、被業務用月付金額牽著走、在財務辦公室疲勞狀態下簽下沒打算買的加購項目。他把查價、找車、聯絡車商、談判全交給 AI 代理 OpenClaw，自己只在最後簽約階段接手。"
+    },
+    {
+      "type": "paragraph",
+      "text": "代理的第一步不是談判，是查行情：同車款在當地多數人實際付約 58,000 美元，於是目標價定在 57,000。接著它找出波士頓 50 英里內 3 家有指定配色現車的經銷商，逐家索取書面總價，再把最低的報價轉寄給其他家，要求跟進。來回數天，三家業務在他的信箱裡互相競價。"
+    },
+    {
+      "type": "quote",
+      "text": "「Clawdbot managed to negoiate [sic] a $4200 dealer discount」（談下了 4,200 美元經銷商折扣）"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/ai-agent-dealer-bidding-car/dealer-bidding-war.webp",
+      "alt": "代理回報截圖：已把一家經銷商的報價轉給另一家，要求今晚跟進",
+      "caption": "代理的回報：「Let the bidding war begin」——競價在信箱裡開打，本人不用進展廳。",
+      "credit": "AJ Stuyvenberg 部落格",
+      "credit_url": "https://aaronstuyvenberg.com/posts/clawd-bought-a-car"
+    },
+    {
+      "type": "heading",
+      "text": "先把數字拆清楚，再談佩服"
+    },
+    {
+      "type": "paragraph",
+      "text": "最後一家經銷商再降 500 美元、要求當晚成交，成交價約 56,000 美元。這裡要拆清楚：4,200 美元是經銷商折扣額，相對當地常見成交價，他實際少付約 2,000 美元。兩個數字都真，但不是同一件事，標題通常只會寫大的那個。"
+    },
+    {
+      "type": "paragraph",
+      "text": "翻車的部分他也寫了：代理未經詢問就把他的真實手機號填進經銷商表單，招來大量推銷電話和簡訊；也曾把回覆寄到錯誤的 email 串。而且要讓代理做到這些，得給它 Gmail、行事曆、雲端硬碟的權限——隱私代價不低。這些數據是他自報的，沒有購車合約或單據佐證。"
+    },
+    {
+      "type": "heading",
+      "text": "真正可複製的不是代理，是談判結構"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/ai-agent-dealer-bidding-car/deal-made.webp",
+      "alt": "成交明細截圖：MSRP 61,015 美元、經銷商折扣 4,200 美元、調整後價格 56,815 美元",
+      "caption": "成交明細：牌價 61,015、經銷商折扣 −4,200、調整後 56,815。折扣額和實際少付的金額是兩回事。",
+      "credit": "AJ Stuyvenberg 部落格",
+      "credit_url": "https://aaronstuyvenberg.com/posts/clawd-bought-a-car"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇值得學的其實和 AI 關係不大：先查「當地人實際成交價」定目標、不看牌價；只用書面談，鎖定含稅費的總價這一個變數，舊車折抵和貸款利率分開談；同時找 3 家有現車的賣家，讓最低書面報價去壓其他家；簽約和信用申請階段人類接手。這套自己手動做也成立，AI 只是把來回寄信的苦工接走。"
+    },
+    {
+      "type": "paragraph",
+      "text": "台灣沒有美國那種經銷商競價制度，但結構可以搬：家電、裝潢報價、機車、大額採購——只要賣家不只一家、報價能書面化，競價就成立。差別只在於，寄信的人是你還是代理。"
+    }
   ]
 }
