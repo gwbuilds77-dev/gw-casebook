@@ -545,11 +545,7 @@ async function init() {
       _searchText: normalizeForSearch(record),
     }));
 
-    const exampleCount = state.cases.filter((item) => item.is_example).length;
-    els.totalCountMeta.textContent =
-      exampleCount === state.cases.length && state.cases.length > 0
-        ? `目前 ${state.cases.length} 筆範例格式`
-        : `收錄 ${state.cases.length} 筆案例`;
+    els.totalCountMeta.textContent = `收錄 ${state.cases.length} 筆案例`;
 
     if (payload.generated_at) {
       els.indexUpdatedAt.textContent = `索引產生於 ${payload.generated_at.slice(0, 10)}`;
