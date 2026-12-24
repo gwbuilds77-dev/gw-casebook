@@ -22,6 +22,7 @@
   --color-alert-deep: #8f1a16;
   --color-alert-soft: #f9ecea;
   --color-alert-border: #e4b6b2;
+  --color-mark: #f3e2c7;
 
   /* Typography */
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", Georgia, serif;
@@ -56,6 +57,7 @@
   --color-alert-deep: #f07b76;
   --color-alert-soft: #311c1b;
   --color-alert-border: #63312e;
+  --color-mark: #4a3a1f;
 }
 */
 
@@ -581,12 +583,12 @@ html:has(dialog[open]) {
 }
 
 .meta-chip {
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--color-ink-muted);
-  border: 1px solid var(--color-rule);
+  border: none;
   border-radius: 3px;
-  padding: 0.08rem 0.45rem;
-  background: var(--color-paper);
+  padding: 0.08rem 0.15rem;
+  background: transparent;
   white-space: nowrap;
   max-width: 100%;
   overflow: hidden;
@@ -594,8 +596,26 @@ html:has(dialog[open]) {
 }
 
 .meta-chip--tool {
-  color: var(--color-ink-secondary);
-  border-color: var(--color-control-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  border: 1px solid var(--color-control-border);
+  padding: 0.1rem 0.5rem;
+  background: var(--color-surface);
+}
+
+.story__strong {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.story__mark {
+  background: var(--color-mark);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0.02em 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .case-card__footer {
