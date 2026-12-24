@@ -17,6 +17,7 @@
   --color-ink-muted: #5c564e;
   --color-rule: #d8d1c4;
   --color-rule-strong: #161513;
+  --color-control-border: #847c70;
   --color-alert: #b4231d;
   --color-alert-deep: #8f1a16;
   --color-alert-soft: #f9ecea;
@@ -30,6 +31,7 @@
   /* Layout */
   --container-max: 70rem;
   --container-pad: clamp(1rem, 3vw, 2rem);
+  --sticky-offset: 5.5rem;
   --radius-sm: 4px;
   --radius-md: 8px;
   --shadow-card-hover: 0 10px 26px rgba(22, 21, 19, 0.06);
@@ -49,6 +51,7 @@
   --color-ink-muted: #aaa295;
   --color-rule: #3a3630;
   --color-rule-strong: #f3efe7;
+  --color-control-border: #7d7569;
   --color-alert: #e05a54;
   --color-alert-deep: #f07b76;
   --color-alert-soft: #311c1b;
@@ -66,8 +69,15 @@ html {
   font-size: 16px;
   background-color: var(--color-paper);
   color: var(--color-ink);
+  scroll-padding-top: var(--sticky-offset);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Unified visible keyboard focus indicator across all controls */
+:where(a, button, input, [role="button"]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }
 
 body {
@@ -198,6 +208,7 @@ html:has(dialog[open]) {
   font-size: clamp(0.98rem, 1.5vw, 1.08rem);
   line-height: 1.65;
   color: var(--color-ink-secondary);
+  text-wrap: pretty;
 }
 
 .masthead__principles {
@@ -330,9 +341,9 @@ html:has(dialog[open]) {
 
 .search-box__input {
   width: 100%;
-  height: 2.45rem;
-  padding: 0.45rem 2.2rem 0.45rem 2.25rem;
-  border: 1px solid var(--color-rule);
+  height: 2.5rem;
+  padding: 0.45rem 2.25rem 0.45rem 2.25rem;
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -440,6 +451,7 @@ html:has(dialog[open]) {
 
 .cases-section {
   padding-block: 1.5rem 2.75rem;
+  scroll-margin-top: var(--sticky-offset);
 }
 
 .results-bar {
@@ -478,6 +490,7 @@ html:has(dialog[open]) {
   border: 1px solid var(--color-rule);
   border-top: 2px solid var(--color-ink);
   border-radius: var(--radius-sm);
+  scroll-margin-top: var(--sticky-offset);
   cursor: pointer;
   transition:
     transform var(--transition-fast),
@@ -489,6 +502,10 @@ html:has(dialog[open]) {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
   border-color: var(--color-ink);
+}
+
+.case-card:active {
+  transform: translateY(0);
 }
 
 .case-card:focus-visible {
@@ -512,6 +529,10 @@ html:has(dialog[open]) {
   background: var(--color-paper-deep);
   border: 1px solid var(--color-rule);
   border-radius: 3px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .example-badge {
@@ -523,6 +544,10 @@ html:has(dialog[open]) {
   border: 1px solid var(--color-alert-border);
   padding: 0.12rem 0.48rem;
   border-radius: 3px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta-date {
@@ -538,6 +563,7 @@ html:has(dialog[open]) {
   font-weight: 700;
   line-height: 1.42;
   color: var(--color-ink);
+  text-wrap: balance;
 }
 
 .case-card__summary {
@@ -545,6 +571,7 @@ html:has(dialog[open]) {
   font-size: 0.94rem;
   line-height: 1.65;
   color: var(--color-ink-secondary);
+  text-wrap: pretty;
 }
 
 .case-card__chips {
@@ -560,11 +587,15 @@ html:has(dialog[open]) {
   border-radius: 3px;
   padding: 0.08rem 0.45rem;
   background: var(--color-paper);
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .meta-chip--tool {
   color: var(--color-ink-secondary);
-  border-color: var(--color-ink-muted);
+  border-color: var(--color-control-border);
 }
 
 .case-card__footer {
@@ -637,6 +668,7 @@ html:has(dialog[open]) {
   margin: 0 0 0.5rem;
   font-family: var(--font-serif);
   font-size: 1.4rem;
+  text-wrap: balance;
 }
 
 .empty-state__desc {
@@ -729,6 +761,7 @@ html:has(dialog[open]) {
   font-family: var(--font-serif);
   font-size: clamp(1.25rem, 2.2vw, 1.55rem);
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .newsletter-card__desc {
@@ -899,6 +932,7 @@ html:has(dialog[open]) {
   font-weight: 900;
   line-height: 1.36;
   color: var(--color-ink);
+  text-wrap: balance;
 }
 
 .taxonomy-row {
@@ -1077,6 +1111,10 @@ html:has(dialog[open]) {
 }
 
 @media (max-width: 560px) {
+  :root {
+    --sticky-offset: 9.75rem;
+  }
+
   .controls-bar__inner {
     flex-direction: column;
     align-items: stretch;
@@ -1143,6 +1181,23 @@ html:has(dialog[open]) {
 
   .dialog-actions > * {
     flex: 1 1 auto;
+  }
+}
+
+@media (pointer: coarse) {
+  .category-tab,
+  .dialog-close-btn,
+  .notice-banner__dismiss,
+  .btn-outline,
+  .btn-primary,
+  .btn-link,
+  .video-pill {
+    min-height: 2.5rem;
+  }
+
+  .search-box__clear {
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
 
