@@ -124,6 +124,14 @@ function updateCategoryCounts() {
   }
 }
 
+function createMetaDate(label, value) {
+  const el = document.createElement("time");
+  el.className = "mono meta-date-line";
+  el.dateTime = value;
+  el.textContent = `${label}：${value}`;
+  return el;
+}
+
 function createChip(text, isTool = false) {
   const chip = document.createElement("span");
   chip.className = isTool ? "meta-chip meta-chip--tool" : "meta-chip";
@@ -154,11 +162,13 @@ function createCaseCard(record) {
     meta.appendChild(badge);
   }
 
-  const dateEl = document.createElement("time");
-  dateEl.className = "mono meta-date";
-  dateEl.dateTime = record.date;
-  dateEl.textContent = record.date;
-  meta.appendChild(dateEl);
+  const dates = document.createElement("div");
+  dates.className = "case-card__dates";
+  dates.appendChild(createMetaDate("原文日期", record.date));
+  if (record.verified_date) {
+    dates.appendChild(createMetaDate("查核日期", record.verified_date));
+  }
+  meta.appendChild(dates);
 
   const title = document.createElement("h2");
   title.className = "case-card__title";
@@ -387,10 +397,10 @@ function populateDialog(record) {
   els.dialogCategory.textContent = record.category;
   els.dialogExampleBadge.hidden = !record.is_example;
   els.dialogDate.dateTime = record.date;
-  els.dialogDate.textContent = `日期 ${record.date}`;
+  els.dialogDate.textContent = `原文日期：${record.date}`;
 
   if (record.verified_date) {
-    els.dialogVerified.textContent = `稽核 ${record.verified_date}`;
+    els.dialogVerified.textContent = `查核日期：${record.verified_date}`;
     els.dialogVerified.hidden = false;
   } else {
     els.dialogVerified.textContent = "";

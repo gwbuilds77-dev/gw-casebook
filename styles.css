@@ -518,8 +518,24 @@ html:has(dialog[open]) {
 .case-card__meta {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.45rem 0.65rem;
+}
+
+.case-card__dates {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.08rem;
+  text-align: right;
+}
+
+.meta-date-line {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
 }
 
 .category-label {
@@ -910,11 +926,14 @@ html:has(dialog[open]) {
 
 .case-dialog__meta-line .meta-date {
   margin-left: 0;
+  font-size: 0.76rem;
+  white-space: nowrap;
 }
 
 .meta-verified {
   font-size: 0.76rem;
   color: var(--color-ink-muted);
+  white-space: nowrap;
 }
 
 .dialog-close-btn {
