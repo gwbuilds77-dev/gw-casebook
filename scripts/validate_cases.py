@@ -34,6 +34,7 @@ OPTIONAL_TEXT_FIELDS = (
     "video_url",
     "source_label",
     "verified_date",
+    "published_at",
 )
 
 OPTIONAL_LIST_FIELDS = ("tools", "tags")
@@ -258,6 +259,27 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
         errors.append(f"{path}: 'verified_date' 必須是字串。")
         normalized["verified_date"] = ""
 
+    # published_at optional ISO 8601 datetime with timezone offset.
+    published_at_raw = raw.get("published_at")
+    if published_at_raw is None:
+        normalized["published_at"] = ""
+    elif isinstance(published_at_raw, str):
+        published_at = published_at_raw.strip()
+        if published_at:
+            try:
+                parsed = dt.datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    raise ValueError("missing timezone offset")
+            except ValueError:
+                errors.append(
+                    f"{path}: 'published_at' 必須是含時區的 ISO 8601 時間"
+                    f"（如 2026-12-25T17:05:00+08:00，實際：{published_at!r}）。"
+                )
+        normalized["published_at"] = published_at
+    else:
+        errors.append(f"{path}: 'published_at' 必須是字串。")
+        normalized["published_at"] = ""
+
     # Optional list fields.
     for field in OPTIONAL_LIST_FIELDS:
         if field in raw and raw[field] is not None:
@@ -302,12 +324,24 @@ def run(cases_dir: Path, output_path: Path, build: bool) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    # Sort by verified_date (查核日期) newest first so newly published cases
-    # surface on top; fall back to date when verified_date is missing.
-    # Tiebreak: date newest first, then id ascending for deterministic output.
+    # Sort order (GW 2026-12-25): 發布日期 (verified_date) newest first,
+    # then 發布時間 (published_at) newest first, then 內文日期 (date)
+    # newest first, then id ascending for deterministic output.
+    # Missing verified_date falls back to date; missing published_at counts
+    # as the start of that day (sorts last within the same verified_date).
+    def published_ts(item: dict[str, Any]) -> float:
+        value = item.get("published_at") or ""
+        if not value:
+            return float("-inf")
+        return dt.datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
     cases.sort(key=lambda item: item["id"])
     cases.sort(
-        key=lambda item: (item.get("verified_date") or item["date"], item["date"]),
+        key=lambda item: (
+            item.get("verified_date") or item["date"],
+            published_ts(item),
+            item["date"],
+        ),
         reverse=True,
     )
 
