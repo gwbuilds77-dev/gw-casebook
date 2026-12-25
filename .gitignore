@@ -1,5 +1,6 @@
 # Generated at build/deploy time by: python3 scripts/validate_cases.py --build
 data/cases.json
+assets/feed.xml
 
 # OS / Editor / Python artifacts
 .DS_Store

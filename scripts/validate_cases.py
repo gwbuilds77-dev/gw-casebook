@@ -83,6 +83,28 @@ def validate_string_list(value: Any, field: str, path: Path, errors: list[str]) 
     return cleaned
 
 
+def webp_size(data: bytes) -> tuple[int, int] | None:
+    """Read the WebP canvas for layout, without decoding pixels or requiring Pillow."""
+    if len(data) < 20 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    if int.from_bytes(data[4:8], "little") + 8 != len(data):
+        return None
+    kind = data[12:16]
+    size = int.from_bytes(data[16:20], "little")
+    if size > len(data) - 20:
+        return None
+    if kind == b"VP8 " and size >= 10 and data[23:26] == bytes.fromhex("9d012a"):
+        width = int.from_bytes(data[26:28], "little") & 0x3FFF
+        height = int.from_bytes(data[28:30], "little") & 0x3FFF
+        return (width, height) if width and height else None
+    if kind == b"VP8L" and size >= 5 and data[20] == 0x2F:
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if kind == b"VP8X" and size == 10:
+        return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1
+    return None
+
+
 def validate_story_blocks(value: Any, case_id: str, cases_dir: Path, path: Path, errors: list[str]) -> list[dict[str, Any]]:
     """Validate optional magazine story blocks; returns normalized blocks."""
     if value is None:
@@ -145,6 +167,14 @@ def validate_story_blocks(value: Any, case_id: str, cases_dir: Path, path: Path,
             if image_path.stat().st_size > MAX_IMAGE_BYTES:
                 errors.append(f"{path}: '{label}.src' 圖片超過 300 KB 上限：{src}")
                 continue
+            dimensions = webp_size(image_path.read_bytes())
+            if not dimensions:
+                errors.append(f"{path}: 無法讀取 WebP 圖片尺寸：{src}")
+                continue
+            if dimensions[0] > 1200:
+                errors.append(f"{path}: 圖片寬度超過 1200 像素：{src}")
+                continue
+            cleaned["width"], cleaned["height"] = dimensions
             normalized_blocks.append(cleaned)
         else:
             errors.append(f"{path}: '{label}.type' 未定義（實際：{block_type!r}），僅允許 heading、paragraph、quote、image。")

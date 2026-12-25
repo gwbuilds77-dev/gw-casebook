@@ -63,6 +63,8 @@ const state = {
   activeCategory: "全部",
   query: "",
   activeCaseId: null,
+  checkOnly: false,
+  storyScroll: 0,
   copyResetTimer: null,
 };
 
@@ -103,7 +105,9 @@ const els = {
   dialogSmart: document.getElementById("dialog-smart"),
   dialogRisk: document.getElementById("dialog-risk"),
   dialogSourceLink: document.getElementById("dialog-source-link"),
-  dialogSourceText: document.getElementById("dialog-source-text"),
+  readerSource: document.getElementById("reader-source-label"),
+  dialogView: document.getElementById("dialog-view"),
+  retryLoad: document.getElementById("retry-load"),
   dialogSourcePlaceholder: document.getElementById("dialog-source-placeholder"),
   dialogCopyLink: document.getElementById("dialog-copy-link"),
   dialogCopyText: document.getElementById("dialog-copy-text"),
@@ -127,15 +131,25 @@ function safeHttpUrl(value) {
   }
 }
 
-function setQueryCaseParam(caseId) {
+// Share only the requested case, never the visitor's search or tracking parameters.
+function caseHref(id, checkOnly = false) {
   const url = new URL(window.location.href);
-  if (caseId) {
-    url.searchParams.set("case", caseId);
-  } else {
-    url.searchParams.delete("case");
-  }
-  const next = `${url.pathname}${url.search}${url.hash}`;
-  window.history.replaceState({}, "", next);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("case", id);
+  if (checkOnly) url.searchParams.set("view", "check");
+  return url.href;
+}
+
+function clearCaseUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("case");
+  if (url.searchParams.get("view") === "check") url.searchParams.delete("view");
+  history.replaceState(null, "", url);
+}
+
+function foldSearch(value) {
+  return value.normalize("NFKC").toLowerCase().replace(/[‐‑–—−]/g, "-");
 }
 
 function normalizeForSearch(record) {
@@ -149,6 +163,7 @@ function normalizeForSearch(record) {
     record.smart_takeaway,
     record.limitations_and_risks,
     record.source_label,
+    record.source_url,
     ...(Array.isArray(record.story_blocks)
       ? record.story_blocks.map((block) =>
           stripInlineMarks(block.text || block.caption || ""),
@@ -157,18 +172,17 @@ function normalizeForSearch(record) {
     ...(Array.isArray(record.tools) ? record.tools : []),
     ...(Array.isArray(record.tags) ? record.tags : []),
   ];
-  return parts.join(" ").toLowerCase();
+  // Keep field boundaries so two neighboring fields cannot form a false match.
+  return parts.filter(Boolean).map((part) => foldSearch(part).replace(/\s+/g, "")).join(" ");
 }
 
 function getFilteredCases() {
-  const keyword = state.query.trim().toLowerCase();
-  return state.cases.filter((item) => {
-    if (state.activeCategory !== "全部" && item.category !== state.activeCategory) {
-      return false;
-    }
-    if (!keyword) return true;
-    return item._searchText.includes(keyword);
-  });
+  const terms = foldSearch(state.query).trim().split(/\s+/)
+    .map((term) => term.replace(/^#(?=.)/, ""));
+  return state.cases.filter((item) =>
+    (state.activeCategory === "全部" || item.category === state.activeCategory) &&
+    terms.every((term) => item._searchText.includes(term)),
+  );
 }
 
 function updateCategoryCounts() {
@@ -214,9 +228,6 @@ function createCaseCard(record, index) {
   const card = document.createElement("article");
   card.className = "case-card";
   card.style.setProperty("--enter-index", String(Math.min(index, 7)));
-  card.tabIndex = 0;
-  card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `開啟案例詳情：${record.title}`);
   card.dataset.caseId = record.id;
 
   const meta = document.createElement("div");
@@ -243,7 +254,11 @@ function createCaseCard(record, index) {
 
   const title = document.createElement("h2");
   title.className = "case-card__title";
-  title.textContent = record.title;
+  const articleLink = document.createElement("a");
+  articleLink.href = caseHref(record.id);
+  articleLink.textContent = record.title;
+  articleLink.setAttribute("aria-haspopup", "dialog");
+  title.appendChild(articleLink);
 
   const summary = document.createElement("p");
   summary.className = "case-card__summary";
@@ -273,6 +288,13 @@ function createCaseCard(record, index) {
   readTrigger.appendChild(document.createTextNode("查看完整拆解"));
   readTrigger.appendChild(createLucideIcon("arrow-right", "lucide--sm", "icon-arrow"));
   footer.appendChild(readTrigger);
+  const checkLink = document.createElement("a");
+  checkLink.className = "case-card__check";
+  checkLink.href = caseHref(record.id, true);
+  checkLink.setAttribute("aria-label", `只看查核卡：${record.title}`);
+  checkLink.setAttribute("aria-haspopup", "dialog");
+  checkLink.append(createLucideIcon("shield-check"), "查核卡");
+  footer.appendChild(checkLink);
 
   const videoUrl = safeHttpUrl(record.video_url);
   if (videoUrl) {
@@ -284,20 +306,25 @@ function createCaseCard(record, index) {
     videoLink.appendChild(createLucideIcon("play-circle", "lucide--sm"));
     videoLink.appendChild(document.createTextNode("觀看拆解"));
     videoLink.appendChild(createLucideIcon("arrow-up-right", "lucide--xs", "icon-ext"));
-    videoLink.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
     footer.appendChild(videoLink);
   }
 
   card.appendChild(footer);
 
-  card.addEventListener("click", () => openCaseModal(record.id));
-  card.addEventListener("keydown", (event) => {
-    if (event.target !== card) return;
-    if (event.key === "Enter" || event.key === " ") {
+  // Preserve text selection, video links and native open-in-new-tab gestures.
+  card.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        (link && link !== articleLink && link !== checkLink) ||
+        (!link && !window.getSelection()?.isCollapsed)) return;
+    event.preventDefault();
+    (link || articleLink).focus({ preventScroll: true });
+    openCaseModal(record.id, { checkOnly: link === checkLink });
+  });
+  articleLink.addEventListener("keydown", (event) => {
+    if (event.key === " ") {
       event.preventDefault();
-      openCaseModal(record.id);
+      articleLink.click();
     }
   });
 
@@ -307,6 +334,7 @@ function createCaseCard(record, index) {
 function renderCases() {
   const filtered = getFilteredCases();
   els.casesGrid.replaceChildren();
+  els.casesGrid.classList.toggle("is-searching", Boolean(state.query.trim()));
 
   if (filtered.length === 0) {
     els.casesGrid.hidden = true;
@@ -440,6 +468,10 @@ function renderStory(record) {
       const figure = document.createElement("figure");
       figure.className = "story__figure";
       const img = document.createElement("img");
+      if (block.width && block.height) {
+        img.width = block.width;
+        img.height = block.height;
+      }
       img.src = block.src;
       img.alt = typeof block.alt === "string" ? block.alt : "";
       img.loading = "lazy";
@@ -461,7 +493,6 @@ function renderStory(record) {
       els.dialogStory.appendChild(figure);
     }
   }
-  return els.dialogStory.childElementCount > 0;
 }
 
 function updateReadingProgress() {
@@ -477,7 +508,7 @@ function resetCopyButton() {
     state.copyResetTimer = null;
   }
   els.dialogCopyLink.classList.remove("is-copied");
-  els.dialogCopyText.textContent = "複製分享連結";
+  els.dialogCopyText.textContent = state.checkOnly ? "複製查核卡連結" : "複製文章連結";
 }
 
 function populateDialog(record) {
@@ -494,8 +525,9 @@ function populateDialog(record) {
   }
 
   els.dialogTitle.textContent = record.title;
-  const hasStory = renderStory(record);
-  els.dialogStory.hidden = !hasStory;
+  const hasStory = Boolean(record.story_blocks?.length);
+  els.dialogStory.replaceChildren();
+  els.dialogView.hidden = !hasStory;
   els.dialogClaimSection.hidden = hasStory;
   els.dialogCheckcardHead.hidden = !hasStory;
   els.dialogClaim.textContent = record.claim_summary;
@@ -520,27 +552,17 @@ function populateDialog(record) {
   }
 
   const sourceUrl = safeHttpUrl(record.source_url);
+  els.readerSource.hidden = !record.source_label;
+  els.readerSource.textContent = record.source_label ? `來源：${record.source_label}` : "";
   if (sourceUrl) {
     els.dialogSourceLink.href = sourceUrl;
-    els.dialogSourceText.replaceChildren();
-    if (record.source_label) {
-      els.dialogSourceText.appendChild(document.createTextNode("原始來源"));
-      const detail = document.createElement("span");
-      detail.className = "source-label-detail";
-      detail.textContent = `：${record.source_label}`;
-      els.dialogSourceText.appendChild(detail);
-      els.dialogSourceLink.setAttribute("aria-label", `原始來源：${record.source_label}（開新分頁）`);
-    } else {
-      els.dialogSourceText.textContent = "前往原始來源";
-      els.dialogSourceLink.removeAttribute("aria-label");
-    }
+    els.dialogSourceLink.setAttribute("aria-label",
+      `查看來源：${record.source_label || new URL(sourceUrl).hostname}（開新分頁）`);
     els.dialogSourceLink.hidden = false;
     els.dialogSourcePlaceholder.hidden = true;
   } else {
     els.dialogSourceLink.hidden = true;
-    els.dialogSourcePlaceholder.textContent = record.source_label
-      ? `${record.source_label}`
-      : "範例格式（尚未填入真實來源網址）";
+    els.dialogSourcePlaceholder.textContent = "範例格式（無來源連結）";
     els.dialogSourcePlaceholder.hidden = false;
   }
 
@@ -553,7 +575,6 @@ function populateDialog(record) {
   }
 
   els.dialogDemoNote.hidden = !record.is_example;
-  resetCopyButton();
 }
 
 function showMissingCaseBanner(requestedId) {
@@ -565,39 +586,63 @@ function hideMissingCaseBanner() {
   els.missingCaseBanner.hidden = true;
 }
 
-function openCaseModal(caseId, { syncUrl = true } = {}) {
+const homeTitle = document.title;
+
+function setReaderView(record, checkOnly) {
+  state.checkOnly = checkOnly;
+  const showStory = !checkOnly && !els.dialogView.hidden;
+  // A direct check-card link should not download the story images.
+  if (showStory && !els.dialogStory.childElementCount) renderStory(record);
+  els.dialogStory.hidden = !showStory;
+  els.dialogTaxonomy.hidden = checkOnly || !els.dialogTaxonomy.childElementCount;
+  els.dialogView.textContent = checkOnly ? "讀完整故事" : "只看查核卡";
+  document.title = `${checkOnly ? "查核卡｜" : ""}${record.title} · GW Casebook`;
+  resetCopyButton();
+  els.dialogBody.scrollTop = checkOnly ? 0 : state.storyScroll;
+  window.requestAnimationFrame(updateReadingProgress);
+}
+
+function openCaseModal(caseId, { checkOnly = false, syncUrl = true } = {}) {
   const record = state.cases.find((item) => item.id === caseId);
   if (!record) {
     showMissingCaseBanner(caseId);
     return;
   }
-
   hideMissingCaseBanner();
   state.activeCaseId = record.id;
+  state.storyScroll = 0;
   populateDialog(record);
-
   if (syncUrl) {
-    setQueryCaseParam(record.id);
+    history.pushState({ fromCaseList: true }, "", caseHref(caseId, checkOnly));
   }
-
-  if (!els.dialog.open) {
-    els.dialog.showModal();
-  }
-
-  els.dialogBody.scrollTop = 0;
-  window.requestAnimationFrame(updateReadingProgress);
+  if (!els.dialog.open) els.dialog.showModal();
+  setReaderView(record, checkOnly);
 }
 
 function closeCaseModal() {
-  if (els.dialog.open) {
-    els.dialog.close();
-  }
+  if (els.dialog.open) els.dialog.close();
 }
 
 function handleDialogClose() {
+  if (els.dialog.open) return;
   state.activeCaseId = null;
+  document.title = homeTitle;
   resetCopyButton();
-  setQueryCaseParam(null);
+  // A Back navigation already removed the case. Never send a direct visitor away.
+  if (!new URLSearchParams(location.search).has("case")) return;
+  if (history.state?.fromCaseList) history.back();
+  else clearCaseUrl();
+}
+
+function syncReaderFromUrl() {
+  const params = new URLSearchParams(location.search);
+  const id = params.get("case");
+  if (id) {
+    openCaseModal(id, { checkOnly: params.get("view") === "check", syncUrl: false });
+  } else {
+    hideMissingCaseBanner();
+    closeCaseModal();
+  }
 }
 
 function syncSearchState() {
@@ -636,10 +681,18 @@ function bindEvents() {
 
   els.missingCaseDismiss.addEventListener("click", () => {
     hideMissingCaseBanner();
-    setQueryCaseParam(null);
+    clearCaseUrl();
   });
 
   els.dialogCloseBtn.addEventListener("click", closeCaseModal);
+  els.dialogView.addEventListener("click", () => {
+    const record = state.cases.find((item) => item.id === state.activeCaseId);
+    if (!record) return;
+    if (!state.checkOnly) state.storyScroll = els.dialogBody.scrollTop;
+    setReaderView(record, !state.checkOnly);
+    history.replaceState(history.state, "", caseHref(record.id, state.checkOnly));
+  });
+  window.addEventListener("popstate", syncReaderFromUrl);
   els.dialogBody.addEventListener("scroll", updateReadingProgress, { passive: true });
 
   // Light-dismiss when clicking directly on the dialog backdrop area outside the panel.
@@ -652,12 +705,9 @@ function bindEvents() {
   els.dialog.addEventListener("close", handleDialogClose);
 
   els.dialogCopyLink.addEventListener("click", async () => {
-    const shareUrl = new URL(window.location.href);
-    if (state.activeCaseId) {
-      shareUrl.searchParams.set("case", state.activeCaseId);
-    }
+    const shareUrl = caseHref(state.activeCaseId, state.checkOnly);
     try {
-      await navigator.clipboard.writeText(shareUrl.href);
+      await navigator.clipboard.writeText(shareUrl);
       els.dialogCopyLink.classList.add("is-copied");
       els.dialogCopyText.textContent = "已複製連結";
     } catch {
@@ -679,7 +729,7 @@ function bindEvents() {
       { passive: true },
     );
     els.backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     });
   }
 
@@ -700,6 +750,8 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     if (
       event.key === "/" &&
+      !event.isComposing && !event.altKey && !event.metaKey && !event.ctrlKey &&
+      !event.target.isContentEditable &&
       !els.dialog.open &&
       document.activeElement !== els.searchInput &&
       !(document.activeElement instanceof HTMLInputElement) &&
@@ -711,9 +763,13 @@ function bindEvents() {
   });
 }
 
-async function init() {
-  bindEvents();
-
+async function loadCases() {
+  els.loadErrorBanner.hidden = true;
+  els.casesGrid.setAttribute("aria-busy", "true");
+  els.resultsSummary.textContent = "正在載入案例索引…";
+  els.totalCountMeta.textContent = "載入中…";
+  const controls = [...els.categoryTabs, els.searchInput];
+  for (const control of controls) control.disabled = true;
   try {
     const response = await fetch("./data/cases.json", { cache: "no-store" });
     if (!response.ok) {
@@ -741,23 +797,15 @@ async function init() {
     updateCategoryCounts();
     renderCases();
 
-    // Open requested case via ?case=<id> if present.
-    const initialCaseId = new URLSearchParams(window.location.search).get("case");
-    if (initialCaseId) {
-      const matched = state.cases.find((item) => item.id === initialCaseId);
-      if (matched) {
-        openCaseModal(matched.id, { syncUrl: false });
-      } else {
-        showMissingCaseBanner(initialCaseId);
-      }
-    }
+    for (const control of controls) control.disabled = false;
+    syncReaderFromUrl();
   } catch (error) {
+    console.error("無法載入案例索引", error);
     els.casesGrid.hidden = true;
     els.emptyState.hidden = true;
     els.totalCountMeta.textContent = "索引載入失敗";
-    els.resultsSummary.textContent = "無法讀取 data/cases.json";
-    els.loadErrorText.textContent =
-      `無法載入案例索引（${error instanceof Error ? error.message : String(error)}）。若正在本機預覽，請先執行：python3 scripts/validate_cases.py --build`;
+    els.resultsSummary.textContent = "暫時無法顯示案例";
+    els.loadErrorText.textContent = "案例載入失敗。請確認網路連線，或稍後再試。";
     els.loadErrorBanner.hidden = false;
   } finally {
     els.casesGrid.setAttribute("aria-busy", "false");
@@ -844,5 +892,18 @@ function initThemeSwitch() {
 }
 
 initThemeSwitch();
-
-init();
+bindEvents();
+els.retryLoad.addEventListener("click", loadCases);
+const copyFeed = document.getElementById("copy-feed");
+let feedTimer;
+copyFeed.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(document.getElementById("feed-link").href);
+    copyFeed.textContent = "已複製 RSS 網址";
+  } catch {
+    copyFeed.textContent = "請長按或右鍵複製左側連結";
+  }
+  clearTimeout(feedTimer);
+  feedTimer = setTimeout(() => { copyFeed.textContent = "複製 RSS 網址"; }, 3200);
+});
+loadCases();
