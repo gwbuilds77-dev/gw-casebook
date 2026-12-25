@@ -795,12 +795,6 @@ function saveThemeMode(mode) {
     localStorage.setItem(THEME_KEY, mode);
   } catch (e) {}
   const toggle = document.getElementById("theme-toggle");
-  if (toggle) {
-    toggle.classList.remove("is-bubbling");
-    void toggle.offsetWidth;
-    toggle.classList.add("is-bubbling");
-    window.setTimeout(() => toggle.classList.remove("is-bubbling"), 1250);
-  }
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (document.startViewTransition && toggle && !reduceMotion) {
     const rect = toggle.getBoundingClientRect();
