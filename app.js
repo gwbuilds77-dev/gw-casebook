@@ -1,21 +1,78 @@
 /**
- * NoHype — Zero-dependency ES Module frontend
+ * GW Casebook (No Hype) — Zero-dependency ES Module frontend
  * Reads ./data/cases.json (built by scripts/validate_cases.py --build)
  */
 
 const CATEGORIES = ["全部", "教育", "程式與開發", "AI 新聞", "其他"];
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** Inline Lucide icon geometries (24x24 viewBox, stroke-only). */
+const LUCIDE_PATHS = {
+  "shield-check": [
+    "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+    "m9 12 2 2 4-4",
+  ],
+  "arrow-right": ["M5 12h14", "m12 5 7 7-7 7"],
+  "arrow-up-right": ["M7 7h10v10", "M7 17 17 7"],
+  "play-circle": ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M10 8l6 4-6 4V8Z"],
+  "graduation-cap": [
+    "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z",
+    "M22 10v6",
+    "M6 12.5V16a6 3 0 0 0 12 0v-3.5",
+  ],
+  "code-2": ["m18 16 4-4-4-4", "m6 8-4 4 4 4", "m14.5 4-5 16"],
+  newspaper: [
+    "M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2",
+    "M18 14h-8",
+    "M15 18h-5",
+    "M10 6h8v4h-8V6Z",
+  ],
+  compass: [
+    "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z",
+    "M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z",
+  ],
+};
+
+const CATEGORY_ICON_MAP = {
+  教育: "graduation-cap",
+  程式與開發: "code-2",
+  "AI 新聞": "newspaper",
+  其他: "compass",
+};
+
+function createLucideIcon(name, sizeClass = "lucide--xs", extraClass = "") {
+  const paths = LUCIDE_PATHS[name];
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", `lucide ${sizeClass}${extraClass ? ` ${extraClass}` : ""}`);
+  if (paths) {
+    for (const d of paths) {
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d);
+      svg.appendChild(path);
+    }
+  }
+  return svg;
+}
 
 const state = {
   cases: [],
   activeCategory: "全部",
   query: "",
   activeCaseId: null,
+  copyResetTimer: null,
 };
 
 const els = {
+  controlsSentinel: document.getElementById("controls-sentinel"),
+  controlsBar: document.getElementById("controls-bar"),
   totalCountMeta: document.getElementById("total-count-meta"),
   indexUpdatedAt: document.getElementById("index-updated-at"),
   categoryTabs: Array.from(document.querySelectorAll(".category-tab")),
+  searchBox: document.querySelector(".search-box"),
   searchInput: document.getElementById("search-input"),
   searchClear: document.getElementById("search-clear"),
   resultsSummary: document.getElementById("results-summary"),
@@ -27,7 +84,10 @@ const els = {
   missingCaseDismiss: document.getElementById("missing-case-dismiss"),
   loadErrorBanner: document.getElementById("load-error-banner"),
   loadErrorText: document.getElementById("load-error-text"),
+  backToTop: document.getElementById("back-to-top"),
   dialog: document.getElementById("case-dialog"),
+  dialogBody: document.getElementById("dialog-body"),
+  readingProgress: document.getElementById("reading-progress"),
   dialogCloseBtn: document.getElementById("dialog-close-btn"),
   dialogCategory: document.getElementById("dialog-category"),
   dialogExampleBadge: document.getElementById("dialog-example-badge"),
@@ -43,8 +103,10 @@ const els = {
   dialogSmart: document.getElementById("dialog-smart"),
   dialogRisk: document.getElementById("dialog-risk"),
   dialogSourceLink: document.getElementById("dialog-source-link"),
+  dialogSourceText: document.getElementById("dialog-source-text"),
   dialogSourcePlaceholder: document.getElementById("dialog-source-placeholder"),
   dialogCopyLink: document.getElementById("dialog-copy-link"),
+  dialogCopyText: document.getElementById("dialog-copy-text"),
   dialogVideoLink: document.getElementById("dialog-video-link"),
   dialogDemoNote: document.getElementById("dialog-demo-note"),
 };
@@ -127,8 +189,18 @@ function createMetaDate(label, value) {
   const el = document.createElement("time");
   el.className = "mono meta-date-line";
   el.dateTime = value;
-  el.textContent = `${label}：${value}`;
+  el.appendChild(createLucideIcon("shield-check", "lucide--xs"));
+  el.appendChild(document.createTextNode(`${label}：${value}`));
   return el;
+}
+
+function createCategoryPillContent(element, category) {
+  element.replaceChildren();
+  const iconName = CATEGORY_ICON_MAP[category];
+  if (iconName) {
+    element.appendChild(createLucideIcon(iconName, "lucide--xs"));
+  }
+  element.appendChild(document.createTextNode(category));
 }
 
 function createChip(text, isTool = false) {
@@ -138,9 +210,10 @@ function createChip(text, isTool = false) {
   return chip;
 }
 
-function createCaseCard(record) {
+function createCaseCard(record, index) {
   const card = document.createElement("article");
   card.className = "case-card";
+  card.style.setProperty("--enter-index", String(Math.min(index, 7)));
   card.tabIndex = 0;
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `開啟案例詳情：${record.title}`);
@@ -151,7 +224,7 @@ function createCaseCard(record) {
 
   const catLabel = document.createElement("span");
   catLabel.className = "category-label";
-  catLabel.textContent = record.category;
+  createCategoryPillContent(catLabel, record.category);
   meta.appendChild(catLabel);
 
   if (record.is_example) {
@@ -197,7 +270,8 @@ function createCaseCard(record) {
 
   const readTrigger = document.createElement("span");
   readTrigger.className = "case-card__read-trigger";
-  readTrigger.textContent = "查看完整拆解 →";
+  readTrigger.appendChild(document.createTextNode("查看完整拆解"));
+  readTrigger.appendChild(createLucideIcon("arrow-right", "lucide--sm", "icon-arrow"));
   footer.appendChild(readTrigger);
 
   const videoUrl = safeHttpUrl(record.video_url);
@@ -207,7 +281,9 @@ function createCaseCard(record) {
     videoLink.href = videoUrl;
     videoLink.target = "_blank";
     videoLink.rel = "noopener noreferrer";
-    videoLink.textContent = "觀看拆解 ↗";
+    videoLink.appendChild(createLucideIcon("play-circle", "lucide--sm"));
+    videoLink.appendChild(document.createTextNode("觀看拆解"));
+    videoLink.appendChild(createLucideIcon("arrow-up-right", "lucide--xs", "icon-ext"));
     videoLink.addEventListener("click", (event) => {
       event.stopPropagation();
     });
@@ -239,9 +315,9 @@ function renderCases() {
     els.casesGrid.hidden = false;
     els.emptyState.hidden = true;
     const fragment = document.createDocumentFragment();
-    for (const record of filtered) {
-      fragment.appendChild(createCaseCard(record));
-    }
+    filtered.forEach((record, index) => {
+      fragment.appendChild(createCaseCard(record, index));
+    });
     els.casesGrid.appendChild(fragment);
   }
 
@@ -270,27 +346,27 @@ function appendRichText(element, text) {
   const value = typeof text === "string" ? text : "";
   let lastIndex = 0;
   for (const match of value.matchAll(URL_PATTERN)) {
-    let url = match[0];
-    const trailing = url.match(TRAILING_PUNCTUATION);
-    if (trailing) url = url.slice(0, -trailing[0].length);
+    let rawUrl = match[0];
+    const trailing = rawUrl.match(TRAILING_PUNCTUATION);
+    if (trailing) rawUrl = rawUrl.slice(0, -trailing[0].length);
+    const url = safeHttpUrl(rawUrl);
     if (!url) continue;
     if (match.index > lastIndex) {
       element.appendChild(document.createTextNode(value.slice(lastIndex, match.index)));
     }
     const link = document.createElement("a");
     link.href = url;
-    link.textContent = url;
+    link.textContent = rawUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.className = "rich-link";
     element.appendChild(link);
-    lastIndex = match.index + url.length;
+    lastIndex = match.index + rawUrl.length;
   }
   if (lastIndex < value.length) {
     element.appendChild(document.createTextNode(value.slice(lastIndex)));
   }
 }
-
 
 /** Strip story paragraph inline bold (**bold**) for search text. */
 function stripInlineMarks(text) {
@@ -388,15 +464,32 @@ function renderStory(record) {
   return els.dialogStory.childElementCount > 0;
 }
 
+function updateReadingProgress() {
+  const { scrollTop, scrollHeight, clientHeight } = els.dialogBody;
+  const scrollable = scrollHeight - clientHeight;
+  const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0;
+  els.readingProgress.style.setProperty("--scroll-progress", String(ratio));
+}
+
+function resetCopyButton() {
+  if (state.copyResetTimer) {
+    window.clearTimeout(state.copyResetTimer);
+    state.copyResetTimer = null;
+  }
+  els.dialogCopyLink.classList.remove("is-copied");
+  els.dialogCopyText.textContent = "複製分享連結";
+}
 
 function populateDialog(record) {
-  els.dialogCategory.textContent = record.category;
+  createCategoryPillContent(els.dialogCategory, record.category);
   els.dialogExampleBadge.hidden = !record.is_example;
+
+  els.dialogVerified.replaceChildren();
   if (record.verified_date) {
-    els.dialogVerified.textContent = `查核：${record.verified_date}`;
+    els.dialogVerified.appendChild(createLucideIcon("shield-check", "lucide--xs"));
+    els.dialogVerified.appendChild(document.createTextNode(`查核：${record.verified_date}`));
     els.dialogVerified.hidden = false;
   } else {
-    els.dialogVerified.textContent = "";
     els.dialogVerified.hidden = true;
   }
 
@@ -429,9 +522,18 @@ function populateDialog(record) {
   const sourceUrl = safeHttpUrl(record.source_url);
   if (sourceUrl) {
     els.dialogSourceLink.href = sourceUrl;
-    els.dialogSourceLink.textContent = record.source_label
-      ? `原始來源：${record.source_label} ↗`
-      : "前往原始來源 ↗";
+    els.dialogSourceText.replaceChildren();
+    if (record.source_label) {
+      els.dialogSourceText.appendChild(document.createTextNode("原始來源"));
+      const detail = document.createElement("span");
+      detail.className = "source-label-detail";
+      detail.textContent = `：${record.source_label}`;
+      els.dialogSourceText.appendChild(detail);
+      els.dialogSourceLink.setAttribute("aria-label", `原始來源：${record.source_label}（開新分頁）`);
+    } else {
+      els.dialogSourceText.textContent = "前往原始來源";
+      els.dialogSourceLink.removeAttribute("aria-label");
+    }
     els.dialogSourceLink.hidden = false;
     els.dialogSourcePlaceholder.hidden = true;
   } else {
@@ -451,7 +553,7 @@ function populateDialog(record) {
   }
 
   els.dialogDemoNote.hidden = !record.is_example;
-  els.dialogCopyLink.textContent = "複製分享連結";
+  resetCopyButton();
 }
 
 function showMissingCaseBanner(requestedId) {
@@ -481,6 +583,9 @@ function openCaseModal(caseId, { syncUrl = true } = {}) {
   if (!els.dialog.open) {
     els.dialog.showModal();
   }
+
+  els.dialogBody.scrollTop = 0;
+  window.requestAnimationFrame(updateReadingProgress);
 }
 
 function closeCaseModal() {
@@ -491,7 +596,14 @@ function closeCaseModal() {
 
 function handleDialogClose() {
   state.activeCaseId = null;
+  resetCopyButton();
   setQueryCaseParam(null);
+}
+
+function syncSearchState() {
+  const hasValue = state.query.length > 0;
+  els.searchClear.hidden = !hasValue;
+  els.searchBox?.classList.toggle("has-value", hasValue);
 }
 
 function bindEvents() {
@@ -503,14 +615,14 @@ function bindEvents() {
 
   els.searchInput.addEventListener("input", () => {
     state.query = els.searchInput.value;
-    els.searchClear.hidden = state.query.length === 0;
+    syncSearchState();
     renderCases();
   });
 
   els.searchClear.addEventListener("click", () => {
     state.query = "";
     els.searchInput.value = "";
-    els.searchClear.hidden = true;
+    syncSearchState();
     els.searchInput.focus();
     renderCases();
   });
@@ -518,7 +630,7 @@ function bindEvents() {
   els.resetFiltersBtn.addEventListener("click", () => {
     state.query = "";
     els.searchInput.value = "";
-    els.searchClear.hidden = true;
+    syncSearchState();
     setActiveCategory("全部");
   });
 
@@ -528,6 +640,7 @@ function bindEvents() {
   });
 
   els.dialogCloseBtn.addEventListener("click", closeCaseModal);
+  els.dialogBody.addEventListener("scroll", updateReadingProgress, { passive: true });
 
   // Light-dismiss when clicking directly on the dialog backdrop area outside the panel.
   els.dialog.addEventListener("click", (event) => {
@@ -545,11 +658,43 @@ function bindEvents() {
     }
     try {
       await navigator.clipboard.writeText(shareUrl.href);
-      els.dialogCopyLink.textContent = "已複製連結";
+      els.dialogCopyLink.classList.add("is-copied");
+      els.dialogCopyText.textContent = "已複製連結";
     } catch {
-      els.dialogCopyLink.textContent = "請直接複製網址列";
+      els.dialogCopyText.textContent = "請複製網址列";
     }
+    if (state.copyResetTimer) {
+      window.clearTimeout(state.copyResetTimer);
+    }
+    state.copyResetTimer = window.setTimeout(resetCopyButton, 2200);
   });
+
+  // Back-to-top button visibility.
+  if (els.backToTop) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        els.backToTop.hidden = window.scrollY < 480;
+      },
+      { passive: true },
+    );
+    els.backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Stuck shadow state on sticky controls bar via IntersectionObserver.
+  if (els.controlsSentinel && els.controlsBar && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          els.controlsBar.classList.toggle("is-stuck", !entry.isIntersecting);
+        }
+      },
+      { threshold: [1] },
+    );
+    observer.observe(els.controlsSentinel);
+  }
 
   // Convenience shortcut: press "/" outside inputs to jump to search.
   document.addEventListener("keydown", (event) => {
