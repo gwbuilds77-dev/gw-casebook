@@ -302,9 +302,14 @@ def run(cases_dir: Path, output_path: Path, build: bool) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    # Sort newest first, then id ascending for deterministic output.
-    cases.sort(key=lambda item: (item["date"], item["id"]), reverse=False)
-    cases.sort(key=lambda item: item["date"], reverse=True)
+    # Sort by verified_date (查核日期) newest first so newly published cases
+    # surface on top; fall back to date when verified_date is missing.
+    # Tiebreak: date newest first, then id ascending for deterministic output.
+    cases.sort(key=lambda item: item["id"])
+    cases.sort(
+        key=lambda item: (item.get("verified_date") or item["date"], item["date"]),
+        reverse=True,
+    )
 
     print(f"驗證通過：共 {len(cases)} 筆案例。")
 
