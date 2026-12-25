@@ -1,0 +1,96 @@
+{
+  "id": "one-more-lawn-ai-radio",
+  "date": "2026-11-12",
+  "category": "程式與開發",
+  "title": "29 首 AI 笑話歌做成電台專輯，割草遊戲兩天賣 5 萬套",
+  "claim_summary": "一人開發者 Superdou 的第一人稱割草喜劇《One More Lawn》把整台車載電台交給 AI：歌曲全是 Suno 生成的粗俗笑話歌，卻沒有被玩家罵成爛 AI 歌，反而變成賣點。遊戲 2026-11-12 上 Steam 賣 6.99 美元，開發者公告兩天賣出 5 萬套；電台歌曲隨後發行成 29 首的串流專輯，聖誕更新再加 19 首新歌。關鍵問題是：為什麼這次 AI 音樂沒翻車？",
+  "evidence_quote_and_data": "Steam AI 揭露原文：「Some sound effects were generated with AI tools (ElevenLabs), and the songs on the in-game radio were generated with AI (Suno) under commercial licenses, then selected, edited and mixed by the developer. The game shows a notice about this when you turn the radio on, and the radio is optional. AI coding assistants were also used.」商店頁開頭對創作者公告原文：「all the music on the in-game radio is mine and free to use in streams and videos, including monetized ones. I have never registered any of it in YouTube Content ID.」並警告有人冒名上傳歌曲 filing fake copyright claims。開發者 2026-11-14 Steam 公告原文：「One More Lawn just passed 50,000 copies sold.」佐證：開發者公告 https://store.steampowered.com/news/app/5378110/ ；Spotify 專輯《One More Lawn Radio》29 首、2026-11-16 發行 https://open.spotify.com/album/2u8i1bfUYqueePBiXiNQWF ；聖誕更新公告（2026-12-12，副標載明 19 new songs）https://store.steampowered.com/news/app/5378110/view/688650672310060910?snr=1_5_9_ 。玩法：4 個割草委託、1–6 人線上合作、地圖編輯器與 Steam Workshop，電台預設關閉、可換自備音樂，皆載於商店頁。社群反應（Threads 原文，2026-12-25 查核）：@the_kurumi_tokisaki 2026-12-05 分享專輯連結笑稱「我覺得作者是想要讓我們聽這坨屎才做遊戲的」https://www.threads.com/@the_kurumi_tokisaki/post/DgmKXPAk3Ee ；@ruei._.7 2026-12-02「我是真的越來越想買One more Lawn就為了聽裡面的奇葩AI歌」https://www.threads.com/@ruei._.7/post/Dgd1lmyEqGg ；@lin.763_ 2026-11-28「這作者調AI能力太強了，沒聽過AI歌調那麼讚的」https://www.threads.com/@lin.763_/post/DgSvdf2j94q 。",
+  "dumb_approach": "偷用 AI 音樂假裝真人作曲、被抓包才承認；把 AI 歌當正規配樂硬塞給所有玩家、預設強制播放；生成完直接上架不挑不修，讓品質參差的歌代表整個作品；為了收版稅把音樂註冊進 Content ID，實況主一播就被申訴，免費宣傳自己堵死。",
+  "smart_takeaway": "把 AI 放在它最擅長的位置：電台本來就是粗俗笑話歌，荒謬感是特色不是缺陷，不跟真人音樂家拚藝術。做法拆開看：(1) 誠實揭露寫在商店頁，工具、授權、人工選歌剪輯混音全講明，開啟電台時再跳一次通知；(2) 人類策展，Suno 生成後由開發者 selected, edited and mixed，不是原封不動丟進遊戲；(3) 給選擇權，電台預設關、可隨時關、可換自己電腦的音樂，討厭 AI 的人不用忍；(4) 開放實況與影片免費使用含營利、不註冊 Content ID，讓玩家的剪輯變成免費行銷，歌紅了再發行專輯接住需求。",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證：5 萬套是開發者 Steam 公告自報，Steam 不公開銷量，無法獨立核對。AI coding assistants 用到什麼程度、程式碼占比多少，揭露沒有說明，不能推論整款遊戲或大部分程式是 AI 寫的。電台歌曲含粗口與廁所、性幽默（商店頁成熟內容說明），不適合所有年齡與場合，預設關閉正是為此。Suno 商用授權是開發者說法，授權範圍未附證明；已出現冒名上傳 filing fake copyright claims 的糾紛，開放使用不等於零版權風險。專輯 29 首與遊戲內電台曲數版本不同（demo 電台歌曲較少），引用曲數須註明版本。",
+  "source_url": "https://store.steampowered.com/app/5378110/One_More_Lawn/",
+  "source_label": "Steam 商店頁與開發者公告（自報）",
+  "verified_date": "2026-12-25",
+  "tools": [
+    "Suno",
+    "ElevenLabs",
+    "Steam"
+  ],
+  "tags": [
+    "獨立遊戲",
+    "AI音樂",
+    "一人開發",
+    "娛樂",
+    "AI揭露"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "週六下午五點四十二分"
+    },
+    {
+      "type": "paragraph",
+      "text": "商店頁這樣開場：「It's Saturday, 5:42 PM. The mower won't start, the beer is warm」——週六下午五點四十二分，割草車發不動，啤酒是溫的。你演暴躁老頭騎破割草車接委託：自家前院、挑剔鄰居 Elvira 的後院（每根草剪到 **5 公分**，小矮人不能弄壞）、高爾夫球場、海島婚禮。最多 **6 人**線上合作剪同一片草，還能丟水果、揮拳打暈朋友。"
+    },
+    {
+      "type": "paragraph",
+      "text": "《One More Lawn》由一人開發者 **Superdou** 製作，**2026-11-12** 上 Steam 賣 **6.99 美元**。兩天後開發者公告：「One More Lawn just passed 50,000 copies sold.」**5 萬套**（自報，Steam 不公開銷量，無法獨立核對）。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/one-more-lawn-ai-radio/coop-radio.webp",
+      "alt": "6 人合作割草第一人稱畫面，車頭電台與天線入鏡",
+      "caption": "6 人合作割草第一人稱畫面，左下角車頭電台與天線入鏡，右下儀表板有電台控制。",
+      "credit": "Steam 商店頁",
+      "credit_url": "https://store.steampowered.com/app/5378110/One_More_Lawn/"
+    },
+    {
+      "type": "heading",
+      "text": "電台是 AI 的，而且寫在商店頁上"
+    },
+    {
+      "type": "paragraph",
+      "text": "這遊戲最常被剪成短片傳的不是割草，是車頭那台電台。AI 揭露寫得直白：「the songs on the in-game radio were generated with AI (**Suno**) under commercial licenses, then **selected, edited and mixed by the developer**.」歌是 Suno 生成、商用授權，再由開發者選歌剪輯混音；部分音效用 **ElevenLabs**，開發也用了 AI coding assistants——用到什麼程度沒說，不能推論整款遊戲是 AI 寫的。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/one-more-lawn-ai-radio/golf-course-radio.webp",
+      "alt": "高爾夫球場委託第一人稱畫面，方向盤、儀表板與電台天線",
+      "caption": "高爾夫球場委託第一人稱畫面，方向盤、儀表板與電台天線。",
+      "credit": "Steam 商店頁",
+      "credit_url": "https://store.steampowered.com/app/5378110/One_More_Lawn/"
+    },
+    {
+      "type": "paragraph",
+      "text": "歌有多鬧？成熟內容說明自己先招了：電台是「comedy songs with strong language」，粗口、廁所與性幽默都有。所以電台**預設是關的**，打開跳 AI 通知，隨時可關、可換自備音樂。上市四天後電台歌發行成專輯《One More Lawn Radio》**29 首**，聖誕更新再加 **19 首**。"
+    },
+    {
+      "type": "paragraph",
+      "text": "社群反應證實歌才是主角。Threads 上有人分享專輯連結笑稱：「我覺得作者是想要讓我們聽這坨屎才做遊戲的。」有人說「我是真的越來越想買 One More Lawn 就為了聽裡面的奇葩 AI 歌」，還有人誇「這作者調 AI 能力太強了，沒聽過 AI 歌調那麼讚的」——注意，他誇的是調教的人，不是 AI 本身。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/one-more-lawn-ai-radio/job-receipt.webp",
+      "alt": "Elvira 委託完工收據，PERFECTION 94.0% 附手寫評語",
+      "caption": "Elvira 委託完工收據 PERFECTION 94.0%，附手寫評語。",
+      "credit": "Steam 商店頁",
+      "credit_url": "https://store.steampowered.com/app/5378110/One_More_Lawn/"
+    },
+    {
+      "type": "heading",
+      "text": "為什麼沒被罵爛 AI 歌"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI 音樂翻車的劇本通常是偷用、裝真人、被抓包、炎上，這款每一步都反著來。第一**不裝**：揭露寫在商店頁，工具授權全講明。第二**定位對**：歌本來就是笑話歌，AI 的荒謬感是特色不是缺陷，不跟真人音樂家拚藝術。第三**有人策展**：生成完不直接上架，選歌剪輯混音是人做的。第四**給選擇權**：討厭 AI 就關電台，不用忍。"
+    },
+    {
+      "type": "paragraph",
+      "text": "最後一招最關鍵：商店頁開頭公告電台音樂「free to use in streams and videos, **including monetized ones**」，實況影片免費使用含營利，從未註冊 Content ID，等於把行銷外包給剪片的人。代價也在同一段：已有人冒名上傳歌曲 filing fake copyright claims，開發者只能請受害者申訴再通知他。"
+    },
+    {
+      "type": "paragraph",
+      "text": "笨做法是把 AI 音樂藏起來、強制播放、再註冊版權收錢；好做法是把 AI 放在它最擅長的位置——**笑話電台**——誠實標示、人工策展、給退出鍵，再大方開放使用。歌紅不紅看運氣，但這套做法讓 AI 從被罵的理由，變成被剪成短片傳播的理由。"
+    }
+  ]
+}
