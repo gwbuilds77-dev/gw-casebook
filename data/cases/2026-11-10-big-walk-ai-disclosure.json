@@ -29,7 +29,7 @@
     },
     {
       "type": "paragraph",
-      "text": "《Big Walk》是澳洲團隊 House House 的新作——就是做《Untitled Goose Game》那群人。遊戲 2026 年 8 月上市，一週內賣破 **100 萬套**。11 月，團隊在官方 FAQ 新增了一頁，標題直白得不像公關稿：「Was AI used to make Big Walk?」"
+      "text": "《Big Walk》是澳洲團隊 House House 的新作——就是做《Untitled Goose Game》那群人。遊戲 2026 年 8 月上市，一週內賣破 100 萬套。11 月，團隊在官方 FAQ 新增了一頁，標題直白得不像公關稿：「Was AI used to make Big Walk?」"
     },
     {
       "type": "paragraph",
@@ -49,7 +49,7 @@
     },
     {
       "type": "paragraph",
-      "text": "他們舉了一個具體例子。遊戲需要依距離剔除陰影投射物，但 Unity 的 URP 只能依相機「前方」距離剔除，玩家背後的物件會以無限距離渲染，結果日出日落時遊戲慢了 **50%**，每次約 **20 秒**。"
+      "text": "他們舉了一個具體例子。遊戲需要依距離剔除陰影投射物，但 Unity 的 URP 只能依相機「前方」距離剔除，玩家背後的物件會以無限距離渲染，結果日出日落時遊戲慢了 **50%**，每次約 20 秒。"
     },
     {
       "type": "paragraph",
