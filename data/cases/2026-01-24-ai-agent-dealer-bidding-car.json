@@ -2,7 +2,7 @@
   "id": "ai-agent-dealer-bidding-car",
   "date": "2026-01-24",
   "category": "其他",
-  "title": "三家車商在信箱裡競價，AI 談下 4,200 美元經銷商折扣",
+  "title": "三家車商在信箱裡競價，AI 幫他省了多少？",
   "claim_summary": "作者把查價、找車、聯絡車商與談判交給 AI 代理 OpenClaw：它讓三家經銷商用書面報價互相競價，最後談下 4,200 美元經銷商折扣，本人只在簽約階段接手。",
   "evidence_quote_and_data": "原文：\"Clawdbot managed to negotiate a $4200 dealer discount\"（談下了 4,200 美元經銷商折扣）。先查當地成交價：同車款多數人付約 58,000 美元，目標價定 57,000；代理找波士頓 50 英里內 3 家有指定配色現車的經銷商，索取書面總價，再把最低報價轉寄其他家要求跟進，來回數天；最後一家再降 500 美元求當晚成交，成交約 56,000 美元。注意：4,200 是經銷商折扣額，相對當地常見成交價實際少付約 2,000 美元，兩者不要混為一談。佐證整理：https://whatagentsdid.com/use-cases/openclaw-negotiates-car-purchase/",
   "dumb_approach": "走進展廳現場談、被月付金額牽著走、只跟一家談、接受口頭報價沒書面紀錄，最後在財務辦公室疲勞狀態下簽下加購項目。",

@@ -2,7 +2,7 @@
   "id": "opus-56-cost-per-task",
   "date": "2026-12-21",
   "category": "AI 新聞",
-  "title": "定價沒降，帳單先降九成：同分只要 3.35 美元，前冠軍要 32.63 美元",
+  "title": "同樣分數，一個收 3.35 美元，另一個收 32.63——貴的那個貴在哪？",
   "claim_summary": "第三方評測 Artificial Analysis 實測 Claude Opus 5.6：與前冠軍 Fable 5.2 同分時，每任務成本只要約一成；連 low 檔都贏上一代 max。定價表沒變，省錢來自每任務用更少 token。但辦公知識工作評測反而退步。",
   "evidence_quote_and_data": "原文：\"Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task\"（$3.35 vs $32.63，兩者同分 62）；\"the savings come from using fewer tokens per task\"。Opus 5.6 max 65 分登頂 Intelligence Index v5.1，高前冠軍 3 分；low 檔 59 分贏 Opus 5.5 max 的 55 分，成本 $1.42 vs $12.22。定價不變：Opus 5.6 $4/$20、Sonnet 5.6 $2/$10（每 1M token）。反面：AA-Briefcase 1758 Elo 輸 Opus 5.5 的 1789 且在信賴區間外；幻覺率 50% 降至 31%。方法頁：https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
   "dumb_approach": "只比每百萬 token 定價表選模型，或無腦全開 max 檔，以為分數最高就最划算。",

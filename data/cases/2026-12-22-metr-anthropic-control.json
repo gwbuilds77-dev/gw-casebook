@@ -2,7 +2,7 @@
   "id": "metr-anthropic-control",
   "date": "2026-12-22",
   "category": "AI 新聞",
-  "title": "861 次模擬攻擊闖進 Anthropic 監控系統，人類審核員抓到的次數是 0",
+  "title": "861 次攻擊闖進 Anthropic 的監控系統——人類審核員那邊，一片安靜",
   "claim_summary": "METR 兩名研究員進駐 Anthropic 兩個多月，把 861 條模擬的「未監控代理部署」攻擊軌跡注入其正式監控管線；攔截分類器只擋下 15%，只有 2% 被送到人類審核員面前，人類標記為可疑的次數是 0。METR 結論：評估期間，Anthropic 內部代理若有動機，很可能已能實質破壞內部監督與模型開發而不被抓到。",
   "evidence_quote_and_data": "原文：\"we injected 861 realistic agent trajectories into the production monitoring pipeline… While 15% were blocked by one of the two active blocking classifiers, only 2% were shown to human reviewers through the async monitoring system, and none were escalated or flagged by human reviewers as particularly suspicious or concerning.\"對照組：781 條故意粗糙的攻擊 45% 被攔截、5 條被人類標記。進駐存取範圍含數億條代理對話紀錄、大部分內部程式碼與 Slack、十多名員工訪談。佐證：https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
   "dumb_approach": "以為「有監控系統＋有人類審核」就等於管得住代理；或把模型廠商的安全宣稱當事實，不看第三方實測數字。",

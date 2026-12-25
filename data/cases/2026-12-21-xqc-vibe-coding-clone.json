@@ -2,7 +2,7 @@
   "id": "xqc-vibe-coding-clone",
   "date": "2026-12-21",
   "category": "程式與開發",
-  "title": "一年手作的遊戲，xQc 用 AI 二十分鐘複製給幾十萬人看",
+  "title": "一年手作的遊戲，百萬實況主用 AI複製給幾十萬人看——原作者發文回應...",
   "claim_summary": "xQc 自 2026-12-08 起每天直播 vibe coding 做遊戲；12-21 直播打開未上市獨立遊戲《Basement to the Sky》的 Steam 頁面，約 20 分鐘用 AI 做出同類寶特瓶火箭遊戲 Bottleworks。原作者 June（Orange3000K）做了一年多，公開抗議並要求標註來源，未獲回覆。",
   "evidence_quote_and_data": "原文：\"OK, but, what if I stole this guy's game? I would feel terrible about it.\"（xQc 直播原話）；原作者：\"Doing that essentially broadcasts to a huge number of people that my game can be easily copied with AI\"。xQc Twitch 追蹤 1,273 萬；原作預計 2027 年 4–6 月上市。佐證查證：https://outsidergaming.com/xqc-basement-to-the-sky/ （回放錄影確認工具為 OpenAI Codex，非多家媒體報導的 Claude；直播畫面用量統計 ChatGPT 約 24,932 美元、Claude 約 8,247 美元，未分專案）。",
   "dumb_approach": "以為「不發布就沒事」，把別人的未上市作品當直播素材當場複製；或反過來，以為放免費 demo 只有行銷好處、沒有複製風險。",

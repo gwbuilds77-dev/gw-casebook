@@ -2,7 +2,7 @@
   "id": "claude-medical-bill-waived",
   "date": "2026-04-08",
   "category": "其他",
-  "title": "22,604 美元催收帳單歸零，但 Claude 引的法條有一部分引錯對象",
+  "title": "22,604 美元催收帳單歸零，但 Claude 引的法條有一部分引錯了...",
   "claim_summary": "Jackie Davalos 收到 22,604 美元急診催收通知，紀錄還把她誤列無保險。伴侶先向醫院母公司爭議只刪一筆藥費，再把帳單紀錄上傳 Claude 找救濟角度，親自寫信升級到高層，醫院隨後免除整筆帳單。但法律援助律師檢視後指出，Claude 部分法條引錯適用對象。",
   "evidence_quote_and_data": "原文：\"but not a perfect one\"（Kerr 評 Claude）；\"we might actually win\"。催收 22,604 美元；母公司 Universal Health Services 先只移除一筆藥費；Kerr 用 Claude 論點寫信給醫院與母公司高層後，醫院免除整筆。母公司發言人稱資訊補齊、溝通完成後消除債務。Tzedek DC 法律援助律師檢視：部分分析正確，但誤解所引債務與保險法規、漏掉其他救濟途徑。同篇對照：3,140 美元保險給付案 ChatGPT 多半重複已試步驟；1,170 美元 MRI 餘額案是死路、最後自己付。",
   "dumb_approach": "收到催收就付款，或只跟第一線帳務爭一次就接受餘額；把 Claude 當律師照抄法條，不查法條管的是醫院、保險公司還是催收業者；完整病歷原封不動上傳聊天機器人。",
