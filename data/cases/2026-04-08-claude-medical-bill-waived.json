@@ -1,0 +1,63 @@
+{
+  "id": "claude-medical-bill-waived",
+  "date": "2026-04-08",
+  "category": "其他",
+  "title": "22,604 美元催收帳單歸零，但 Claude 引的法條有一部分引錯對象",
+  "claim_summary": "Jackie Davalos 收到 22,604 美元急診催收通知，紀錄還把她誤列無保險。伴侶先向醫院母公司爭議只刪一筆藥費，再把帳單紀錄上傳 Claude 找救濟角度，親自寫信升級到高層，醫院隨後免除整筆帳單。但法律援助律師檢視後指出，Claude 部分法條引錯適用對象。",
+  "evidence_quote_and_data": "原文：\"but not a perfect one\"（Kerr 評 Claude）；\"we might actually win\"。催收 22,604 美元；母公司 Universal Health Services 先只移除一筆藥費；Kerr 用 Claude 論點寫信給醫院與母公司高層後，醫院免除整筆。母公司發言人稱資訊補齊、溝通完成後消除債務。Tzedek DC 法律援助律師檢視：部分分析正確，但誤解所引債務與保險法規、漏掉其他救濟途徑。同篇對照：3,140 美元保險給付案 ChatGPT 多半重複已試步驟；1,170 美元 MRI 餘額案是死路、最後自己付。",
+  "dumb_approach": "收到催收就付款，或只跟第一線帳務爭一次就接受餘額；把 Claude 當律師照抄法條，不查法條管的是醫院、保險公司還是催收業者；完整病歷原封不動上傳聊天機器人。",
+  "smart_takeaway": "先走正式爭議並保留紀錄；AI 只當找角度的顧問，人親自寫信並升級到高層；送出前逐條查證 AI 引用的法規適用對象；上傳前去識別化，只給日期、金額、保險狀態。",
+  "limitations_and_risks": "因果不能寫滿：根本問題含醫院誤列無保險，只能說升級爭議後免除；Claude 法規分析有錯且漏選項；聊天機器人不受 HIPAA 約束，健康資訊保護需 opt-in 且限付費或候補；原文未揭露使用方案與耗時；美國醫療帳務與台灣健保差異大，可遷移的是爭議方法。",
+  "source_url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=fa0be084-bbb4-41a5-8017-3231f4ae5c05",
+  "source_label": "The New York Times（Press Democrat 轉載全文）",
+  "verified_date": "2026-12-25",
+  "published_at": "2026-12-25T22:36:35+08:00",
+  "tools": [
+    "Claude"
+  ],
+  "tags": [
+    "醫療帳單",
+    "催收爭議",
+    "法律自助",
+    "保險",
+    "隱私風險"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "先爭一次，只刪掉一筆藥費"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 4 月 8 日，The New York Times 刊出患者用聊天機器人挑戰醫療帳單的報導。Jackie Davalos 跌倒送急診兩年後收到催收通知，欠 **22,604 美元**，她說自己從未收到帳單，紀錄還把她**誤列為無保險**。伴侶 Walter Kerr 先向醫院母公司 Universal Health Services 爭議，對方只刪掉一筆藥費，其餘照付。"
+    },
+    {
+      "type": "paragraph",
+      "text": "Kerr 接著把帳單與醫療紀錄上傳 Claude，問還有沒有其他救濟途徑。Claude 提出醫院可能未符合某些債務與保險法規要求，Kerr 說那是他第一次覺得 we might actually win。他用這些論點**親自寫信**給醫院與母公司高層，不久後醫院免除整筆帳單。母公司發言人的說法是資訊補齊、溝通完成後消除債務。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/claude-medical-bill-waived/couple.webp",
+      "alt": "Jackie Davalos 與伴侶 Walter Kerr 合照",
+      "caption": "Jackie Davalos 與伴侶 Walter Kerr。22,604 美元催收帳單在升級爭議後免除。",
+      "credit": "Christopher Capozziello／The New York Times（Press Democrat 轉載）",
+      "credit_url": "https://edition.pagesuite.com/tribune/article_popover.aspx?guid=fa0be084-bbb4-41a5-8017-3231f4ae5c05"
+    },
+    {
+      "type": "heading",
+      "text": "贏了，但法條有錯"
+    },
+    {
+      "type": "paragraph",
+      "text": "NYT 請法律援助組織 Tzedek DC 的律師檢視爭議摘要：Claude 部分分析正確，但**誤解了所引法規、引錯適用對象**，也漏掉其他救濟途徑。Kerr 自己的評價很準：but not a perfect one。同篇另外兩案也不神：3,140 美元保險給付，ChatGPT 多半重複當事人已試過的步驟；1,170 美元 MRI 餘額，問完是死路，最後自己付。"
+    },
+    {
+      "type": "heading",
+      "text": "學到什麼"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI 在這裡的價值是**找角度、給底氣**，不是當律師。好做法是先走正式爭議留紀錄、AI 只當顧問、人親自寫信升級，送出前逐條查法規管的是誰；上傳前去識別化，因為聊天機器人**不受 HIPAA 醫療隱私法約束**。限制：因果不能寫滿，根本問題包含醫院登錄錯誤；原文沒揭露用免費還是付費版；美國帳務制度與台灣健保差很多，能搬的是爭議方法。"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "ai-tutor-opposite-results",
+  "date": "2026-11-02",
+  "category": "教育",
+  "title": "同一個研究者做兩次 AI 家教：一邊每週 2 題約多 3 個月學習，一邊 24 小時開放成績少 0.11 分",
+  "claim_summary": "馬里蘭大學 Jing Liu 團隊 2026 年 10 月同時發布兩項研究：教師指派、低劑量的中學數學 AI 練習與較高測驗分數有關；把 AI 助理 24 小時放進大學課程、無強教學任務綁定，成績與參與反而下降。差別不在模型，在部署方式。",
+  "evidence_quote_and_data": "原文：\"AI in education is neither 'all good' nor 'all bad.'\"；\"The study cannot prove that Goblins caused the gains.\"。Goblins：亞利桑那州約 6,000 名中學生，教師指派題目，每週至少 2 題者年終標準化數學測驗高 0.11 個標準差，委託組織 Accelerate 換算約 3 個月額外學習；約一半學生達每週 2 題、僅 6% 達每週 30 分鐘。馬里蘭 RCT：2025 年秋季 30 名教師隨機分半，AI 組約 1,100 人平均成績低 0.11 分（四分制），課程參與更少、第一代大學生更明顯；僅 15% 用過助理且多半直接要答案。原始研究：https://edworkingpapers.com/ai26-1611 與 https://edworkingpapers.com/ai26-1598",
+  "dumb_approach": "把 AI 助理 24 小時塞進所有課程，期待學生自然會拿來學習；只看有沒有整合進學習平台，不看它是否取代閱讀、討論與找老師求助。",
+  "smart_takeaway": "教師決定派什麼題、派給誰，AI 只做逐步回饋；劑量具體而低（每週 2 題）；學生先產出解題過程再求助；全面部署前先小規模隨機試驗——馬里蘭原要推給 40,000 人，先研究才攔下。",
+  "limitations_and_risks": "兩篇皆 EdWorkingPapers 工作論文，未經同儕審查；Goblins 非隨機試驗，用得多的人可能本來就更積極，不能證明因果，3 個月為委託組織換算值；馬里蘭成績是教師給的課程成績，兩組都能用校外 ChatGPT 等工具，負面機制無法證實；原文未提供每生授權成本。",
+  "source_url": "https://hechingerreport.org/proof-points-ai-tutor-results/",
+  "source_label": "The Hechinger Report（工作論文，尚未同儕審查）",
+  "verified_date": "2026-12-25",
+  "published_at": "2026-12-25T22:36:35+08:00",
+  "tools": [
+    "Goblins",
+    "University of Maryland Virtual Study Assistant",
+    "Canvas"
+  ],
+  "tags": [
+    "AI 家教",
+    "隨機對照試驗",
+    "教師中介",
+    "數學練習",
+    "學習取代效應"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "同一支團隊，兩個相反結果"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 11 月 2 日，教育新聞機構 The Hechinger Report 刊出一篇標題很直白的報導：〈Same researcher, opposite results〉。主角是馬里蘭大學的 Jing Liu 團隊，兩項研究在 2026 年 10 月一起發布，一邊看起來有用，一邊明確有害。Liu 刻意讓兩篇同時見光，理由寫在報導裡：AI in education is neither \"all good\" nor \"all bad.\" 差別不在模型多聰明，在**誰決定學生做什麼**。"
+    },
+    {
+      "type": "heading",
+      "text": "每週 2 題的那邊"
+    },
+    {
+      "type": "paragraph",
+      "text": "第一項研究在亞利桑那州 Deer Valley，約 6,000 名中學生在 2025–26 學年使用數學練習平台 Goblins。題目由**教師指派**，學生用打字、虛擬白板或口說跟 AI 互動，AI 給逐步協助，還能用西班牙語等語言對話、頂著教師的卡通頭像。每週至少解 **2 題**的學生，年終標準化數學測驗比用得少的人高 **0.11 個標準差**，委託研究的非營利組織 Accelerate 換算成約 3 個月額外學習。約一半學生達到每週 2 題，遠高於教育科技常說的「5% 問題」——通常只有約 5% 的學生真的照指示使用工具。"
+    },
+    {
+      "type": "paragraph",
+      "text": "但報導把煞車踩得很清楚：The study cannot prove that Goblins caused the gains. 用得多的人可能本來就更積極。而且只有 6% 的學生每週用滿 30 分鐘，換個劑量定義，5% 問題立刻回來。"
+    },
+    {
+      "type": "heading",
+      "text": "24 小時開放的那邊"
+    },
+    {
+      "type": "paragraph",
+      "text": "第二項是隨機對照試驗。2025 年秋季，馬里蘭大學 30 名教師隨機分半，15 人的課程加入校方開發的 AI 助理，24 小時在 Canvas 上待命，另外 15 人教同樣的課、沒有 AI。結果 AI 組約 1,100 名學生平均成績**低 0.11 分**（四分制），跟課程教材的互動更少、較少去 office hours，**第一代大學生**受影響更明顯。更尷尬的是只有約 15% 的人用過助理，用的人多半直接要答案。"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究者懷疑，助理常駐課程頁面送出的訊號是「學校鼓勵用 AI」，學生於是拿校外工具代做作業——但報導明說這機制無法證實。原本這套助理要推給全校 40,000 名學生，教務長要求先研究，才攔下直接擴大。"
+    },
+    {
+      "type": "heading",
+      "text": "學到什麼"
+    },
+    {
+      "type": "paragraph",
+      "text": "兩邊放在一起看，**教師指派、低劑量、學生先產出**的那邊有正訊號；**全天候開放、無任務綁定**的那邊在取代學習。工具上線前先小規模試驗、敢公布不利結果，本身就是這篇最值得學的動作。限制也要記住：兩篇都是未經同儕審查的工作論文，Goblins 那邊不能證明因果，3 個月是換算值不是實測。"
+    }
+  ]
+}
