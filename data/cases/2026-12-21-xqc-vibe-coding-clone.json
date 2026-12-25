@@ -29,7 +29,7 @@
     },
     {
       "type": "paragraph",
-      "text": "**xQc**（Félix Lengyel，Twitch 1,273 萬追蹤）從 12 月 8 日開始，每天直播 vibe coding：不寫程式，用講的叫 AI 做遊戲。12 月 21 日的直播裡，他打開一款未上市獨立遊戲**《Basement to the Sky》**的 Steam 頁面——這款遊戲他 5 月就玩過免費 demo——然後對聊天室說："
+      "text": "xQc（Félix Lengyel，Twitch 1,273 萬追蹤）從 12 月 8 日開始，每天直播 vibe coding：不寫程式，用講的叫 AI 做遊戲。12 月 21 日的直播裡，他打開一款未上市獨立遊戲**《Basement to the Sky》**的 Steam 頁面——這款遊戲他 5 月就玩過免費 demo——然後對聊天室說："
     },
     {
       "type": "quote",
@@ -45,7 +45,7 @@
     },
     {
       "type": "paragraph",
-      "text": "聊天室刷「do it」，他就進了 AI 編輯器。大約 **20 分鐘**後，一款同樣在工作檯上組寶特瓶火箭、發射升空的遊戲跑起來了，AI 把它取名為 **Bottleworks**。隔天他說**不會發布它**，但同一場直播又繼續加了新地點、燃料實驗室和登月任務。"
+      "text": "聊天室刷「do it」，他就進了 AI 編輯器。大約 **20 分鐘**後，一款同樣在工作檯上組寶特瓶火箭、發射升空的遊戲跑起來了，AI 把它取名為 Bottleworks。隔天他說**不會發布它**，但同一場直播又繼續加了新地點、燃料實驗室和登月任務。"
     },
     {
       "type": "heading",
@@ -53,7 +53,7 @@
     },
     {
       "type": "paragraph",
-      "text": "原作者 **June**（Orange3000K），25 歲，2024 年 9 月休學做遊戲，《Basement to the Sky》做了**一年多**，預計 2027 年 4 到 6 月上市。他在 Reddit 公開寫道自己「really disappointed and stressed out」，並寄信、傳訊息給 xQc，只要求至少提一下原作、給個 shoutout——到 IGN 截稿時**沒有回音**。他真正怕的不是 xQc 發布（他也認為不太可能），而是示範效應："
+      "text": "原作者 June（Orange3000K），25 歲，2024 年 9 月休學做遊戲，《Basement to the Sky》做了**一年多**，預計 2027 年 4 到 6 月上市。他在 Reddit 公開寫道自己「really disappointed and stressed out」，並寄信、傳訊息給 xQc，只要求至少提一下原作、給個 shoutout——到 IGN 截稿時**沒有回音**。他真正怕的不是 xQc 發布（他也認為不太可能），而是示範效應："
     },
     {
       "type": "quote",
@@ -85,7 +85,7 @@
     },
     {
       "type": "paragraph",
-      "text": "這件事還有個 NoHype 式的尾巴：IGN、Kotaku 等多家媒體都寫 xQc 用的是 Claude，Outsider Gaming 回放直播錄影後發現，畫面上的其實是 OpenAI 的 **Codex**——AI 的回覆還寫著「I used 11 parallel Codex agents because Opus 5.6 was unavailable」。直播畫面上甚至掛著用量統計：ChatGPT 約 **24,932 美元**、Claude 約 **8,247 美元**（未分專案，ChatGPT 那筆含贈送額度）。"
+      "text": "這件事還有個 NoHype 式的尾巴：IGN、Kotaku 等多家媒體都寫 xQc 用的是 Claude，Outsider Gaming 回放直播錄影後發現，畫面上的其實是 OpenAI 的 **Codex**——AI 的回覆還寫著「I used 11 parallel Codex agents because Opus 5.6 was unavailable」。直播畫面上甚至掛著用量統計：ChatGPT 約 24,932 美元、Claude 約 8,247 美元（未分專案，ChatGPT 那筆含贈送額度）。"
     },
     {
       "type": "paragraph",
