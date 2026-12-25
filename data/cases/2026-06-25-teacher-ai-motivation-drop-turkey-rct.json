@@ -2,7 +2,7 @@
   "id": "teacher-ai-motivation-drop-turkey-rct",
   "date": "2026-06-25",
   "category": "教育",
-  "title": "193 位老師拿到 AI，學生成績沒變——那什麼變了？",
+  "title": "193 位老師拿到 AI，學生成績沒變——但這個變了",
   "claim_summary": "土耳其私立學校鏈隨機分派教師使用客製 AI 教學助理後，學生內在動機下降 0.11 個標準差，平均學業表現沒有改變；原本表現較弱教師的學生，成績與信心都顯著下降。省下備課工夫的是老師，承受代價的可能是學生。",
   "evidence_quote_and_data": "論文摘要：「Providing teachers with AI reduced student intrinsic motivation by 0.11 standard deviations, with students rating AI-assisted courses as less enjoyable, less interesting, and less important.」「AI did not affect average academic performance, but among students of lower-performing teachers, it significantly reduced both academic performance and students' confidence.」樣本佐證 Knowledge at Wharton 2026-12-08：「The yearlong study spanned 2,816 students and 193 teachers across 11 subjects in 14 schools.」https://knowledge.wharton.upenn.edu/article/students-lose-motivation-when-teachers-use-ai/ Hechinger 2026-07-13：「Over 10 weeks, teachers primarily used the tool to generate lecture notes, assignments and exams.」https://hechingerreport.org/proof-points-ai-in-teaching/",
   "dumb_approach": "以為老師省時間＝教學自動變好，把講義、作業、考卷整包交給 AI 生成，成品看起來完整就直接用，不換例子、不改語氣、不核對難度；原本較弱的老師最容易原封不動端上桌。",
