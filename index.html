@@ -28,7 +28,12 @@
     <header class="masthead" role="banner">
       <div class="container masthead__inner">
         <div class="masthead__meta" aria-label="刊物資訊">
-          <span>GW CASEBOOK ARCHIVE</span>
+          <span class="masthead__meta-label">
+            <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+            </svg>
+            GW CASEBOOK ARCHIVE
+          </span>
           <span class="masthead__dot" aria-hidden="true">·</span>
           <span>繁體中文 · 人工稽核案例庫</span>
           <span class="masthead__dot" aria-hidden="true">·</span>
@@ -63,30 +68,53 @@
               </svg>
             </a>
           </h1>
-          <p class="masthead__tagline">
-            No Hype｜經查證的真實 AI 案例檢索庫｜<span class="keep-together">拒絕 AI 焦慮</span>
+          <p class="masthead__tagline" aria-label="No Hype，經查證的真實 AI 案例檢索庫，拒絕 AI 焦慮">
+            <span class="tagline-part tagline-part--lead">No Hype</span>
+            <span class="tagline-sep" aria-hidden="true"></span>
+            <span class="tagline-part">經查證的真實 AI 案例檢索庫</span>
+            <span class="tagline-sep tagline-sep--second" aria-hidden="true"></span>
+            <span class="tagline-part tagline-part--accent">拒絕 AI 焦慮</span>
           </p>
         </div>
 
         <div class="masthead__principles" aria-label="收錄標準">
           <span class="principle-item">
             <span class="principle-mark" aria-hidden="true">01</span>
+            <svg class="lucide lucide--sm principle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
             來源可核對
           </span>
           <span class="principle-item">
             <span class="principle-mark" aria-hidden="true">02</span>
+            <svg class="lucide lucide--sm principle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+              <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+              <path d="M7 21h10" />
+              <path d="M12 3v18" />
+              <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+            </svg>
             對照誤區與解法
           </span>
           <span class="principle-item">
             <span class="principle-mark" aria-hidden="true">03</span>
+            <svg class="lucide lucide--sm principle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+              <path d="M18 17V9" />
+              <path d="M13 17V5" />
+              <path d="M8 17v-3" />
+            </svg>
             AI 新聞須附實測數據
           </span>
         </div>
       </div>
     </header>
 
+    <div id="controls-sentinel" class="controls-sentinel" aria-hidden="true"></div>
+
     <main id="main-content" class="main">
-      <div class="controls-bar" role="region" aria-label="分類篩選與搜尋">
+      <div id="controls-bar" class="controls-bar" role="region" aria-label="分類篩選與搜尋">
         <div class="container controls-bar__inner">
           <nav class="category-tabs" aria-label="案例分類">
             <button
@@ -95,7 +123,14 @@
               data-category="全部"
               aria-pressed="true"
             >
-              全部 <span class="tab-count mono" data-count-for="全部">0</span>
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              <span>全部</span>
+              <span class="tab-count mono" data-count-for="全部">0</span>
             </button>
             <button
               type="button"
@@ -103,7 +138,13 @@
               data-category="教育"
               aria-pressed="false"
             >
-              教育 <span class="tab-count mono" data-count-for="教育">0</span>
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+                <path d="M22 10v6" />
+                <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+              </svg>
+              <span>教育</span>
+              <span class="tab-count mono" data-count-for="教育">0</span>
             </button>
             <button
               type="button"
@@ -111,7 +152,13 @@
               data-category="程式與開發"
               aria-pressed="false"
             >
-              程式與開發 <span class="tab-count mono" data-count-for="程式與開發">0</span>
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m18 16 4-4-4-4" />
+                <path d="m6 8-4 4 4 4" />
+                <path d="m14.5 4-5 16" />
+              </svg>
+              <span>程式與開發</span>
+              <span class="tab-count mono" data-count-for="程式與開發">0</span>
             </button>
             <button
               type="button"
@@ -119,7 +166,14 @@
               data-category="AI 新聞"
               aria-pressed="false"
             >
-              AI 新聞 <span class="tab-count mono" data-count-for="AI 新聞">0</span>
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2" />
+                <path d="M18 14h-8" />
+                <path d="M15 18h-5" />
+                <path d="M10 6h8v4h-8V6Z" />
+              </svg>
+              <span>AI 新聞</span>
+              <span class="tab-count mono" data-count-for="AI 新聞">0</span>
             </button>
             <button
               type="button"
@@ -127,21 +181,20 @@
               data-category="其他"
               aria-pressed="false"
             >
-              其他 <span class="tab-count mono" data-count-for="其他">0</span>
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+              <span>其他</span>
+              <span class="tab-count mono" data-count-for="其他">0</span>
             </button>
           </nav>
 
           <div class="search-box">
             <label for="search-input" class="visually-hidden">搜尋案例關鍵字</label>
-            <svg
-              class="search-box__icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.7" />
-              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <svg class="lucide lucide--sm search-box__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
             </svg>
             <input
               id="search-input"
@@ -151,6 +204,7 @@
               autocomplete="off"
               spellcheck="false"
             />
+            <kbd class="search-box__kbd mono" aria-hidden="true">/</kbd>
             <button
               id="search-clear"
               type="button"
@@ -158,7 +212,10 @@
               aria-label="清除搜尋關鍵字"
               hidden
             >
-              ×
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
             </button>
           </div>
         </div>
@@ -187,18 +244,36 @@
           <p id="results-summary" class="results-summary mono" role="status" aria-live="polite" aria-atomic="true">
             正在載入案例索引…
           </p>
-          <span class="results-hint">點擊任意卡片閱讀完整拆解</span>
+          <span class="results-hint">
+            <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            點擊任意卡片閱讀完整拆解
+          </span>
         </div>
 
         <div id="cases-grid" class="cases-grid" aria-busy="true"></div>
 
         <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-state__icon-wrap" aria-hidden="true">
+            <svg class="lucide lucide--lg" viewBox="0 0 24 24" focusable="false">
+              <path d="m13.5 8.5-5 5" />
+              <path d="m8.5 8.5 5 5" />
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
           <p class="empty-state__kicker mono">NO MATCH</p>
           <h2 id="empty-state-title" class="empty-state__title">目前沒有符合條件的案例</h2>
           <p id="empty-state-desc" class="empty-state__desc">
             試著切換分類、縮短關鍵字，或清除篩選條件瀏覽所有已收錄案例。
           </p>
           <button id="reset-filters-btn" type="button" class="btn-outline">
+            <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
             重設分類與搜尋
           </button>
         </div>
@@ -207,7 +282,13 @@
       <section class="container newsletter-section" aria-labelledby="newsletter-heading">
         <div class="newsletter-card">
           <div class="newsletter-card__copy">
-            <p class="newsletter-card__kicker mono">DISPATCH · 籌備中</p>
+            <p class="newsletter-card__kicker mono">
+              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              DISPATCH · 籌備中
+            </p>
             <h2 id="newsletter-heading" class="newsletter-card__title">
               GW Casebook 每週查證選讀
             </h2>
@@ -216,7 +297,13 @@
             </p>
           </div>
           <div class="newsletter-card__placeholder" aria-label="電子報尚未開放說明">
-            <span class="newsletter-status">訂閱表單即將開放</span>
+            <span class="newsletter-status">
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              訂閱表單即將開放
+            </span>
             <span class="newsletter-note mono">籌備中 · 敬請期待</span>
           </div>
         </div>
@@ -238,6 +325,19 @@
       </div>
     </footer>
 
+    <button
+      id="back-to-top"
+      type="button"
+      class="back-to-top"
+      aria-label="回到頁面頂端"
+      hidden
+    >
+      <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
+
     <dialog id="case-dialog" class="case-dialog" aria-labelledby="dialog-title">
       <div class="case-dialog__panel">
         <div class="case-dialog__topbar">
@@ -254,11 +354,16 @@
             class="dialog-close-btn"
             aria-label="關閉案例詳情"
           >
-            <span aria-hidden="true">×</span> 關閉
+            <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+            <span>關閉</span>
           </button>
+          <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
         </div>
 
-        <div class="case-dialog__body">
+        <div id="dialog-body" class="case-dialog__body">
           <h2 id="dialog-title" class="case-dialog__title"></h2>
 
           <div id="dialog-taxonomy" class="taxonomy-row" hidden></div>
@@ -271,25 +376,36 @@
           </section>
 
           <div id="dialog-checkcard-head" class="checkcard-head" hidden>
-            <h3 class="checkcard-head__title">NoHype 查核卡</h3>
+            <h3 class="checkcard-head__title">
+              <svg class="lucide lucide--sm checkcard-head__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              NoHype 查核卡
+            </h3>
           </div>
 
           <section class="detail-block detail-block--evidence" aria-labelledby="heading-evidence">
-            <h3 id="heading-evidence" class="detail-label">關鍵證據原句與實測數據</h3>
+            <h3 id="heading-evidence" class="detail-label">
+              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                <path d="M10 9H8" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+              </svg>
+              關鍵證據原句與實測數據
+            </h3>
             <blockquote id="dialog-evidence" class="evidence-quote"></blockquote>
           </section>
 
           <div class="compare-grid">
             <section class="compare-panel compare-panel--dumb" aria-labelledby="heading-dumb">
               <div class="compare-panel__header">
-                <svg
-                  class="compare-icon"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <svg class="lucide lucide--sm compare-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
                 </svg>
                 <h3 id="heading-dumb" class="compare-panel__title">常見笨做法／誤區</h3>
               </div>
@@ -298,14 +414,9 @@
 
             <section class="compare-panel compare-panel--smart" aria-labelledby="heading-smart">
               <div class="compare-panel__header">
-                <svg
-                  class="compare-icon"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path d="M4.5 10.5L8.2 14.2L15.8 6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <svg class="lucide lucide--sm compare-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m9 12 2 2 4-4" />
                 </svg>
                 <h3 id="heading-smart" class="compare-panel__title">更好的做法／學到什麼</h3>
               </div>
@@ -314,7 +425,14 @@
           </div>
 
           <section class="detail-block detail-block--risk" aria-labelledby="heading-risk">
-            <h3 id="heading-risk" class="detail-label detail-label--alert">限制、隱藏成本或翻車風險</h3>
+            <h3 id="heading-risk" class="detail-label detail-label--alert">
+              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+              限制、隱藏成本或翻車風險
+            </h3>
             <p id="dialog-risk" class="detail-text"></p>
           </section>
         </div>
@@ -329,14 +447,27 @@
               rel="noopener noreferrer"
               hidden
             >
-              前往原始來源 ↗
+              <span id="dialog-source-text">前往原始來源</span>
+              <svg class="lucide lucide--xs icon-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M15 3h6v6" />
+                <path d="M10 14 21 3" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
             </a>
             <span id="dialog-source-placeholder" class="dialog-source-placeholder" hidden></span>
           </div>
 
           <div class="dialog-actions">
-            <button id="dialog-copy-link" type="button" class="btn-outline" aria-live="polite">
-              複製分享連結
+            <button id="dialog-copy-link" type="button" class="btn-outline btn-copy" aria-live="polite">
+              <svg class="lucide lucide--sm icon-copy-default" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+                <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+                <line x1="8" x2="16" y1="12" y2="12" />
+              </svg>
+              <svg class="lucide lucide--sm icon-copy-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span id="dialog-copy-text">複製分享連結</span>
             </button>
             <a
               id="dialog-video-link"
@@ -346,7 +477,15 @@
               rel="noopener noreferrer"
               hidden
             >
-              觀看拆解 ↗
+              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10 8 16 12 10 16 10 8" />
+              </svg>
+              <span>觀看拆解</span>
+              <svg class="lucide lucide--xs icon-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
             </a>
           </div>
         </footer>
