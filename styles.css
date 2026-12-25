@@ -213,6 +213,10 @@ html:has(dialog[open]) {
   text-wrap: pretty;
 }
 
+.keep-together {
+  white-space: nowrap;
+}
+
 .masthead__principles {
   display: flex;
   flex-wrap: wrap;
