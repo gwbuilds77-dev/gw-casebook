@@ -1,0 +1,172 @@
+"""Build and smoke-test the Pages site offline: python3 -m unittest discover -s tests -v."""
+
+import datetime as dt
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from email.utils import parsedate_to_datetime
+from functools import partial
+from html.parser import HTMLParser
+from http.client import HTTPConnection
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://gwbuilds77-dev.github.io"
+SITE = ORIGIN + "/gw-casebook/"
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class Page(HTMLParser):
+    def __init__(self, html):
+        super().__init__()
+        self.ids = []
+        self.targets = set()
+        self.resources = set()
+        self.feeds = []
+        self.categories = set()
+        self.feed(html)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if "id" in attr:
+            self.ids.append(attr["id"])
+        if "data-category" in attr:
+            self.categories.add(attr["data-category"])
+        for key in ("for", "aria-labelledby", "aria-describedby", "aria-controls"):
+            self.targets.update(attr.get(key, "").split())
+        if tag == "link" and attr.get("type") == "application/rss+xml":
+            self.feeds.append(urljoin(SITE, attr["href"]))
+        if tag == "script" or (tag == "link" and attr.get("rel") == "stylesheet"):
+            href = attr.get("src") or attr.get("href")
+            if href and not urlsplit(href).scheme:
+                self.resources.add(urljoin(SITE, href))
+
+
+class SiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Use fresh output paths. A leftover cases.json or feed.xml must not mask
+        # a broken build, and running these tests must not modify the checkout.
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        site = Path(tmp.name) / "gw-casebook"
+        shutil.copytree(ROOT / "data/cases", site / "data/cases")
+        shutil.copytree(ROOT / "assets", site / "assets", ignore=shutil.ignore_patterns("feed.xml"))
+        for name in ("index.html", "app.js", "styles.css"):
+            shutil.copyfile(ROOT / name, site / name)
+        subprocess.run([sys.executable, ROOT / "scripts/validate_cases.py", "--build"],
+                       cwd=site, check=True)
+        handler = partial(QuietHandler, directory=tmp.name)
+        server = HTTPServer(("127.0.0.1", 0), handler)
+        cls.addClassCleanup(server.server_close)
+        cls.server = server
+        thread = threading.Thread(target=server.serve_forever, args=(0.05,), daemon=True)
+        thread.start()
+        cls.addClassCleanup(thread.join)
+        cls.addClassCleanup(server.shutdown)
+        cls.site = site
+        cls.index = json.loads((site / "data/cases.json").read_text(encoding="utf-8"))
+        cls.cases = cls.index["cases"]
+
+    def get(self, href):
+        # Check the production subpath but only ever request the local test site.
+        self.assertTrue(href.startswith(SITE), href)
+        conn = HTTPConnection(*self.server.server_address, timeout=5)
+        try:
+            conn.request("GET", href.removeprefix(ORIGIN))
+            response = conn.getresponse()
+            self.assertEqual(response.status, 200, href)
+            return response.read()
+        finally:
+            conn.close()
+
+    def test_page_and_assets(self):
+        html = self.get(SITE)
+        page = Page(html.decode("utf-8"))
+        self.assertEqual(len(page.ids), len(set(page.ids)), "duplicate HTML id")
+        self.assertFalse(page.targets - set(page.ids))
+        self.assertFalse({c["category"] for c in self.cases} - page.categories)
+        self.assertEqual(page.feeds, [SITE + "assets/feed.xml"])
+        for name in ("styles.css", "app.js"):
+            self.assertIn(SITE + name, page.resources)
+        for url in page.resources:
+            self.assertTrue(self.get(url), url)
+        self.assertEqual(json.loads(self.get(SITE + "data/cases.json")), self.index)
+        self.assertTrue(self.cases, "empty case archive")
+        self.assertEqual(self.get(SITE + "?case=" + self.cases[0]["id"]), html)
+
+    def test_index_and_order(self):
+        def order(record):
+            stamp = record.get("published_at")
+            time = float("-inf")
+            if stamp:
+                time = dt.datetime.fromisoformat(stamp.strip().replace("Z", "+00:00")).timestamp()
+            return record.get("verified_date") or record["date"], time, record["date"]
+
+        files = (self.site / "data/cases").glob("*.json")
+        raw = [json.loads(p.read_text(encoding="utf-8")) for p in files]
+        self.assertEqual(self.index["count"], len(raw))
+        self.assertEqual(len({c["id"] for c in raw}), len(raw))
+        # Equal sort keys use ascending id, independent of filesystem order.
+        expected = sorted(sorted(raw, key=lambda c: c["id"]), key=order, reverse=True)
+        self.assertEqual([c["id"] for c in self.cases], [c["id"] for c in expected])
+        for record, source in zip(self.cases, expected):
+            with self.subTest(case=record["id"]):
+                for field in ("title", "category", "claim_summary", "evidence_quote_and_data",
+                              "dumb_approach", "smart_takeaway", "limitations_and_risks"):
+                    self.assertEqual(record[field], source[field].strip(), field)
+                if not record.get("is_example"):
+                    self.assertEqual(record["source_url"], source["source_url"].strip())
+                self.assertEqual(len(record["story_blocks"]), len(source.get("story_blocks") or []))
+
+    def test_story_images(self):
+        for case in self.cases:
+            for block in case["story_blocks"]:
+                if block["type"] != "image":
+                    continue
+                with self.subTest(case=case["id"], src=block["src"]):
+                    image = self.get(urljoin(SITE, block["src"]))
+                    self.assertEqual(image[:4] + image[8:12], b"RIFFWEBP")
+                    self.assertEqual(int.from_bytes(image[4:8], "little") + 8, len(image))
+                    self.assertLessEqual(len(image), 300 * 1024)
+                    for field in ("alt", "credit", "caption", "credit_url"):
+                        self.assertTrue(block[field].strip(), field)
+                    self.assertIs(type(block["width"]), int)
+                    self.assertIs(type(block["height"]), int)
+                    self.assertTrue(0 < block["width"] <= 1200)
+                    self.assertGreater(block["height"], 0)
+
+    def test_feed(self):
+        channel = ElementTree.fromstring(self.get(SITE + "assets/feed.xml")).find("channel")
+        self.assertEqual(channel.findtext("link"), SITE)
+        items = channel.findall("item")
+        self.assertEqual(len(items), len(self.cases))
+        for item, case in zip(items, self.cases):
+            with self.subTest(case=case["id"]):
+                link = SITE + "?case=" + case["id"]
+                self.assertEqual(item.findtext("link"), link)
+                self.assertEqual(item.findtext("guid"), link)
+                self.assertEqual(item.findtext("title"), case["title"])
+                self.assertEqual(item.findtext("description"), case["claim_summary"])
+                self.assertEqual(item.findtext("category"), case["category"])
+                published = parsedate_to_datetime(item.findtext("pubDate"))
+                self.assertIsNotNone(published.tzinfo)
+                if case.get("published_at"):
+                    stamp = dt.datetime.fromisoformat(case["published_at"].replace("Z", "+00:00"))
+                    self.assertEqual(published, stamp.replace(microsecond=0))
+                else:
+                    taipei = dt.timezone(dt.timedelta(hours=8))
+                    date = case.get("verified_date") or case["date"]
+                    self.assertEqual(published.astimezone(taipei).date().isoformat(), date)

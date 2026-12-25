@@ -266,7 +266,9 @@
               id="search-input"
               class="search-box__input"
               type="search"
-              placeholder="搜尋標題、工具、誤區或標籤…"
+              placeholder="搜尋案例，例：哈佛 家教"
+              maxlength="160"
+              enterkeyhint="search"
               autocomplete="off"
               spellcheck="false"
             />
@@ -287,6 +289,9 @@
         </div>
       </div>
 
+      <noscript>
+        <p class="container">瀏覽與搜尋案例需要 JavaScript，也可以用 <a class="rich-link" href="./assets/feed.xml">RSS 閱讀摘要</a>。</p>
+      </noscript>
       <section class="container notice-region" aria-live="polite">
         <div id="missing-case-banner" class="notice-banner" role="status" hidden>
           <p id="missing-case-text" class="notice-banner__text"></p>
@@ -302,6 +307,7 @@
 
         <div id="load-error-banner" class="notice-banner notice-banner--alert" role="alert" hidden>
           <p id="load-error-text" class="notice-banner__text"></p>
+          <button type="button" id="retry-load" class="notice-banner__dismiss">重新載入</button>
         </div>
       </section>
 
@@ -310,13 +316,7 @@
           <p id="results-summary" class="results-summary mono" role="status" aria-live="polite" aria-atomic="true">
             正在載入案例索引…
           </p>
-          <span class="results-hint">
-            <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-            </svg>
-            點擊任意卡片閱讀完整拆解
-          </span>
+          <span class="results-hint">多個關鍵字用空格分開</span>
         </div>
 
         <div id="cases-grid" class="cases-grid" aria-busy="true"></div>
@@ -359,18 +359,12 @@
               GW Casebook 每週查證選讀
             </h2>
             <p class="newsletter-card__desc">
-              精選當週最值得借鏡的真實 AI 實作案例與有數據的新聞拆解，不發聳動標題、不推銷焦慮。電子報籌備中，開放後每週寄送，案例也會持續人工查核更新。
+              電子報還在籌備。現在就想追蹤新案例？把 RSS 網址貼到你慣用的閱讀器，每篇新文章都會附上摘要與原文連結。
             </p>
           </div>
-          <div class="newsletter-card__placeholder" aria-label="電子報尚未開放說明">
-            <span class="newsletter-status">
-              <svg class="lucide lucide--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              訂閱表單即將開放
-            </span>
-            <span class="newsletter-note mono">籌備中 · 敬請期待</span>
+          <div class="feed-actions">
+            <a href="./assets/feed.xml" class="rich-link" id="feed-link">開啟 RSS</a>
+            <button type="button" class="btn-outline" id="copy-feed" aria-live="polite">複製 RSS 網址</button>
           </div>
         </div>
       </section>
@@ -410,10 +404,8 @@
           <div class="case-dialog__meta-line">
             <span id="dialog-category" class="category-label"></span>
             <span id="dialog-example-badge" class="example-badge" hidden>範例格式</span>
-            <div class="case-dialog__dates">
-              <span id="dialog-verified" class="mono meta-verified" hidden></span>
-            </div>
           </div>
+          <button type="button" id="dialog-view" class="reader-toggle" aria-controls="dialog-body" hidden>只看查核卡</button>
           <button
             id="dialog-close-btn"
             type="button"
@@ -431,6 +423,11 @@
 
         <div id="dialog-body" class="case-dialog__body">
           <h2 id="dialog-title" class="case-dialog__title"></h2>
+
+          <div class="reader-source">
+            <span id="dialog-verified" class="mono meta-verified" hidden></span>
+            <span id="reader-source-label" hidden></span>
+          </div>
 
           <div id="dialog-taxonomy" class="taxonomy-row" hidden></div>
 
@@ -460,7 +457,7 @@
                 <path d="M16 13H8" />
                 <path d="M16 17H8" />
               </svg>
-              關鍵證據原句與實測數據
+              關鍵證據與數據
             </h3>
             <blockquote id="dialog-evidence" class="evidence-quote"></blockquote>
           </section>
@@ -513,7 +510,7 @@
               rel="noopener noreferrer"
               hidden
             >
-              <span id="dialog-source-text">前往原始來源</span>
+              <span id="dialog-source-text">查看來源</span>
               <svg class="lucide lucide--xs icon-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M15 3h6v6" />
                 <path d="M10 14 21 3" />
@@ -533,7 +530,7 @@
               <svg class="lucide lucide--sm icon-copy-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
-              <span id="dialog-copy-text">複製分享連結</span>
+              <span id="dialog-copy-text">複製文章連結</span>
             </button>
             <a
               id="dialog-video-link"
