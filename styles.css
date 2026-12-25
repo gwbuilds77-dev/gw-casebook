@@ -23,6 +23,9 @@
   --color-alert-soft: #f9ecea;
   --color-alert-border: #e4b6b2;
   --color-strong: #6f4520;
+  --color-hover: rgba(22, 21, 19, 0.04);
+  --color-input-focus: #fffefa;
+  --color-focus-ring: rgba(22, 21, 19, 0.08);
 
   /* Typography */
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", Georgia, serif;
@@ -43,7 +46,7 @@
   --transition-med: 260ms var(--ease-editorial);
 }
 
-/* Reserved for post-MVP dark mode toggle:
+/* Warm-black editorial dark theme */
 [data-theme="dark"] {
   color-scheme: dark;
   --color-paper: #151412;
@@ -61,8 +64,13 @@
   --color-alert-soft: #311c1b;
   --color-alert-border: #63312e;
   --color-strong: #e0aa6e;
+  --color-hover: rgba(243, 239, 231, 0.06);
+  --color-input-focus: #262320;
+  --color-focus-ring: rgba(243, 239, 231, 0.14);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.35);
+  --shadow-sticky: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --shadow-dialog: 0 28px 72px rgba(0, 0, 0, 0.55);
 }
-*/
 
 *,
 *::before,
@@ -219,6 +227,54 @@ html:has(dialog[open]) {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   color: var(--color-ink-muted);
+}
+
+
+/* Theme switch (light / dark / system), top-right of masthead meta row */
+.theme-switch {
+  margin-left: auto;
+  display: inline-flex;
+  border: 1px solid var(--color-control-border);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.theme-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.theme-switch__btn + .theme-switch__btn {
+  border-left: 1px solid var(--color-rule);
+}
+.theme-switch__btn:hover {
+  color: var(--color-ink);
+  background: var(--color-hover);
+}
+.theme-switch__btn[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.theme-switch__btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  .theme-switch__btn span {
+    display: none;
+  }
+  .theme-switch__btn {
+    padding: 0.34rem 0.55rem;
+  }
 }
 
 .masthead__meta-label {
@@ -436,7 +492,7 @@ html:has(dialog[open]) {
 
 .category-tab:hover {
   color: var(--color-ink);
-  background-color: rgba(22, 21, 19, 0.04);
+  background-color: var(--color-hover);
 }
 
 .category-tab:active {
@@ -512,8 +568,8 @@ html:has(dialog[open]) {
 .search-box__input:focus {
   outline: none;
   border-color: var(--color-ink);
-  box-shadow: 0 0 0 3px rgba(22, 21, 19, 0.08);
-  background: #fffefa;
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  background: var(--color-input-focus);
 }
 
 /* Remove native WebKit search cancel icon in favor of custom Lucide button */

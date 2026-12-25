@@ -764,4 +764,41 @@ async function init() {
   }
 }
 
+
+// --- Theme switch: light / dark / system (persisted) ---
+const THEME_KEY = "gw-casebook-theme";
+const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+function currentThemeMode() {
+  const mode = document.documentElement.dataset.themeMode;
+  return mode === "light" || mode === "dark" ? mode : "system";
+}
+
+function applyTheme(mode) {
+  const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.themeMode = mode;
+  for (const btn of document.querySelectorAll(".theme-switch__btn")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.themeMode === mode));
+  }
+}
+
+function initThemeSwitch() {
+  applyTheme(currentThemeMode());
+  for (const btn of document.querySelectorAll(".theme-switch__btn")) {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.themeMode;
+      try {
+        localStorage.setItem(THEME_KEY, mode);
+      } catch (e) {}
+      applyTheme(mode);
+    });
+  }
+  themeMedia.addEventListener("change", () => {
+    if (currentThemeMode() === "system") applyTheme("system");
+  });
+}
+
+initThemeSwitch();
+
 init();

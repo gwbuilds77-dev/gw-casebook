@@ -8,7 +8,7 @@
       name="description"
       content="GW Casebook：No hype, just proof. 篩除誇大宣傳與雜訊的繁體中文 AI 實戰案例庫。每個案例都經過出處核對，提煉「常見笨做法／誤區」與「更好的做法／我們學到什麼」。"
     />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta
       property="og:title"
       content="GW Casebook — No Hype｜經查證的真實 AI 案例檢索庫｜拒絕 AI 焦慮"
@@ -53,6 +53,22 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Apply saved/system theme before first paint to avoid flash.
+      (function () {
+        var mode = "system";
+        try {
+          mode = localStorage.getItem("gw-casebook-theme") || "system";
+        } catch (e) {}
+        if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "system";
+        var dark =
+          mode === "dark" ||
+          (mode === "system" &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.themeMode = mode;
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -71,6 +87,20 @@
           <span>繁體中文 · 人工稽核案例庫</span>
           <span class="masthead__dot" aria-hidden="true">·</span>
           <span id="total-count-meta" class="mono">載入中…</span>
+          <div class="theme-switch" role="group" aria-label="主題切換">
+            <button type="button" class="theme-switch__btn" data-theme-mode="light" aria-pressed="false" aria-label="淺色主題" title="淺色">
+              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+              <span>淺色</span>
+            </button>
+            <button type="button" class="theme-switch__btn" data-theme-mode="dark" aria-pressed="false" aria-label="深色主題" title="深色">
+              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+              <span>深色</span>
+            </button>
+            <button type="button" class="theme-switch__btn" data-theme-mode="system" aria-pressed="true" aria-label="跟隨系統主題" title="系統">
+              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /></svg>
+              <span>系統</span>
+            </button>
+          </div>
         </div>
 
         <div class="masthead__brand-row">
