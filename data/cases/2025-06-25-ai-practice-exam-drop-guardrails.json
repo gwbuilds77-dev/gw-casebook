@@ -2,7 +2,7 @@
   "id": "ai-practice-exam-drop-guardrails",
   "date": "2025-06-25",
   "category": "教育",
-  "title": "練習分數漲 48%，拿掉 AI 後考試反而低 17%",
+  "title": "練習分數漲 48%，拿掉 AI 後考試反而低 17%——問題出在練習的方式",
   "claim_summary": "土耳其一所高中近 1,000 名學生隨機分組：用一般聊天介面練數學，練習成績大漲；拿掉 AI 閉卷考試，反而比從沒用過 AI 的人低。只給提示、不給答案的護欄版則沒有這個扣分。",
   "evidence_quote_and_data": "原文：\"students actually perform worse than those who never had access\"（表現比從未使用 AI 的學生更差）。約 50 個班級、近 1,000 名 9–11 年級學生、4 次 90 分鐘課隨機分三組（無 AI、GPT Base 一般介面、GPT Tutor 護欄版）。練習成績相對對照組：GPT Base +48%、GPT Tutor +127%；隨後閉卷考試：GPT Base −17%，GPT Tutor 與對照組無顯著差異。佐證：https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/",
   "dumb_approach": "把整題貼給 AI、抄完答案就以為懂了；用練習當下的正確率判斷自己學會多少。研究裡學生自評完全沒察覺自己學得更差。",

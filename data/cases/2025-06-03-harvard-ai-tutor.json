@@ -2,7 +2,7 @@
   "id": "harvard-ai-tutor",
   "date": "2025-06-03",
   "category": "教育",
-  "title": "在家跟 AI 學 49 分鐘，進步是課堂 60 分鐘的兩倍多",
+  "title": "49 分鐘的 AI 家教，進步是 60 分鐘課堂的兩倍多——差別不在時間",
   "claim_summary": "哈佛最大物理課 194 名學生交叉隨機試驗：同一教材，一週在課堂主動學習、一週在家用客製 AI 家教。AI 組學習增益中位數是課堂組兩倍多，花的時間還更少（中位數 49 分鐘 vs 課堂 60 分鐘）。關鍵不在模型，在設計：AI 家教被工程化成照教學研究最佳實務運作，而不是放任聊天。",
   "evidence_quote_and_data": "原文：\"We find that students learn significantly more in less time when using the AI tutor, compared with the in-class active learning.\"；\"The median learning gains for students, relative to the pre-test baseline (M = 2.75, N = 316), in the AI-tutored group were over double those for students in the in-class active learning group.\"（後測中位數 AI 組 4.5、課堂組 3.5，p < 10⁻⁸）；\"The median time on task for students in the AI group was 49 minutes.\"（70% 學生不到 60 分鐘）效應量線性迴歸 0.63、分位數迴歸 0.73–1.3 個標準差；83% 學生認為 AI 解釋不輸甚至優於人類教師。",
   "dumb_approach": "把通用聊天機器人直接丟給學生當家教，以為能回答問題就等於能教。原文直言這類工具是設計來 helpful、不是 promote learning，無引導使用讓學生不經批判思考就完成作業——正是站內 PNAS 那篇練習漲 48%、考試跌 17% 的同一個坑。",

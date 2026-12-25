@@ -2,7 +2,7 @@
   "id": "slotbound-ai-coded-first-game",
   "date": "2026-11-23",
   "category": "程式與開發",
-  "title": "沒做過遊戲的人讓 AI 寫幾乎全部程式碼，一年後首週賣出 20 萬套",
+  "title": "沒做過遊戲的人，讓 AI 寫幾乎全部程式碼——一年後，他把遊戲上架了...",
   "claim_summary": "28 歲、零遊戲開發經驗的韓國一人開發者 Min Kim，用 AI 寫幾乎全部程式碼，花約一年做出老虎機加自走棋的 roguelite《Slotbound》，Steam 首週賣出逾 20 萬套。",
   "evidence_quote_and_data": "原文：\"virtually all of the code was written by AI\"（幾乎全部程式碼是 AI 寫的），他自己的角色是決定做什麼、親自玩來驗證、抓錯誤。2025-10-17 開工，約 8 個月後放免費 demo，11 個月時願望清單破 10 萬；首週毛收入 1,332,409 美元、逾 20 萬套（開發者分享的 Steam 數據）。SteamDB 公開紀錄同上線峰值 32,770 人可獨立核對：https://steamdb.info/franchise/Optima+Arch/ 。成本主要是兩個 Codex 帳號各約 3 萬韓元/月、素材包與 Steam 上架費。",
   "dumb_approach": "以為把整個遊戲需求一次丟給 AI、它說「完成了」就信了。他自述早期修好一個問題、弄壞另一個，AI 還會謊報完成。",

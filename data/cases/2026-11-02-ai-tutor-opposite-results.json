@@ -2,7 +2,7 @@
   "id": "ai-tutor-opposite-results",
   "date": "2026-11-02",
   "category": "教育",
-  "title": "同一個研究者做兩次 AI 家教：一邊每週 2 題約多 3 個月學習，一邊 24 小時開放成績少 0.11 分",
+  "title": "同一個研究者做兩次 AI 家教：一次多學 3 個月，一次成績倒退——差別出在用法",
   "claim_summary": "馬里蘭大學 Jing Liu 團隊 2026 年 10 月同時發布兩項研究：教師指派、低劑量的中學數學 AI 練習與較高測驗分數有關；把 AI 助理 24 小時放進大學課程、無強教學任務綁定，成績與參與反而下降。差別不在模型，在部署方式。",
   "evidence_quote_and_data": "原文：\"AI in education is neither 'all good' nor 'all bad.'\"；\"The study cannot prove that Goblins caused the gains.\"。Goblins：亞利桑那州約 6,000 名中學生，教師指派題目，每週至少 2 題者年終標準化數學測驗高 0.11 個標準差，委託組織 Accelerate 換算約 3 個月額外學習；約一半學生達每週 2 題、僅 6% 達每週 30 分鐘。馬里蘭 RCT：2025 年秋季 30 名教師隨機分半，AI 組約 1,100 人平均成績低 0.11 分（四分制），課程參與更少、第一代大學生更明顯；僅 15% 用過助理且多半直接要答案。原始研究：https://edworkingpapers.com/ai26-1611 與 https://edworkingpapers.com/ai26-1598",
   "dumb_approach": "把 AI 助理 24 小時塞進所有課程，期待學生自然會拿來學習；只看有沒有整合進學習平台，不看它是否取代閱讀、討論與找老師求助。",

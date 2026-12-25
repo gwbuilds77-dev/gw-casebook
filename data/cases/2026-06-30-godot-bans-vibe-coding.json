@@ -2,7 +2,7 @@
   "id": "godot-bans-vibe-coding",
   "date": "2026-06-30",
   "category": "程式與開發",
-  "title": "待審 PR 塞到 4,681 個，揭露用 AI 的合併只佔 1.27%——Godot 還是禁了 vibe coding",
+  "title": "揭露用 AI 的合併只佔 1.27%，Godot 卻還是禁了 vibe coding",
   "claim_summary": "開源遊戲引擎 Godot 宣布收緊貢獻政策：自主 AI agent 與 vibe coding 直接封鎖，程式必須人類撰寫，AI 只准做程式補全、regex、尋找取代等雜事且須揭露。理由不是占比，而是生成變便宜後，審查成本與士氣損耗全轉嫁給志工維護者。",
   "evidence_quote_and_data": "原文：\"The amount of effort required to make a PR has gone down\"，審查人力「stayed the same」；\"AI contributions have the added pain of being demoralizing.\"；\"No autonomous AI agent use or vibe coding\"，已導致 auto-ban；\"AI assistance should be limited to menial things (like code completion, regex, or find and replace).\"。2026-02-17 Game Developer 報導當下有 4,681 個 open PR（全部待審，非 AI 數量）；維護者 Verschelde 稱過去兩個 release cycle 合併約 3,700 個 PR、揭露用 AI 約 47 個佔 1.27%。佐證：https://www.gamedeveloper.com/business/godot-to-ban-almost-all-ai-coding-contributions",
   "dumb_approach": "把生成便宜誤當貢獻便宜，用 agent 大量送出自己看不懂、不能修的 PR，連溝通文字都讓 AI 寫，把理解、測試、維護成本外包給志工。",
