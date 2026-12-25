@@ -30,11 +30,11 @@
     },
     {
       "type": "paragraph",
-      "text": "商店頁這樣開場：「It's Saturday, 5:42 PM. The mower won't start, the beer is warm」——週六下午五點四十二分，割草車發不動，啤酒是溫的。你演暴躁老頭騎破割草車接委託：自家前院、挑剔鄰居 Elvira 的後院（每根草剪到 **5 公分**，小矮人不能弄壞）、高爾夫球場、海島婚禮。最多 **6 人**線上合作剪同一片草，還能丟水果、揮拳打暈朋友。"
+      "text": "商店頁這樣開場：「It's Saturday, 5:42 PM. The mower won't start, the beer is warm」——週六下午五點四十二分，割草車發不動，啤酒是溫的。你演暴躁老頭騎破割草車接委託：自家前院、挑剔鄰居 Elvira 的後院（每根草剪到 5 公分，小矮人不能弄壞）、高爾夫球場、海島婚禮。最多 6 人線上合作剪同一片草，還能丟水果、揮拳打暈朋友。"
     },
     {
       "type": "paragraph",
-      "text": "《One More Lawn》由一人開發者 **Superdou** 製作，**2026-11-12** 上 Steam 賣 **6.99 美元**。兩天後開發者公告：「One More Lawn just passed 50,000 copies sold.」**5 萬套**（自報，Steam 不公開銷量，無法獨立核對）。"
+      "text": "《One More Lawn》由一人開發者 Superdou 製作，2026-11-12 上 Steam 賣 6.99 美元。兩天後開發者公告：「One More Lawn just passed 50,000 copies sold.」**5 萬套**（自報，Steam 不公開銷量，無法獨立核對）。"
     },
     {
       "type": "image",
@@ -50,7 +50,7 @@
     },
     {
       "type": "paragraph",
-      "text": "這遊戲最常被剪成短片傳的不是割草，是車頭那台電台。AI 揭露寫得直白：「the songs on the in-game radio were generated with AI (**Suno**) under commercial licenses, then **selected, edited and mixed by the developer**.」歌是 Suno 生成、商用授權，再由開發者選歌剪輯混音；部分音效用 **ElevenLabs**，開發也用了 AI coding assistants——用到什麼程度沒說，不能推論整款遊戲是 AI 寫的。"
+      "text": "這遊戲最常被剪成短片傳的不是割草，是車頭那台電台。AI 揭露寫得直白：「the songs on the in-game radio were generated with AI (**Suno**) under commercial licenses, then **selected, edited and mixed by the developer**.」歌是 Suno 生成、商用授權，再由開發者選歌剪輯混音；部分音效用 ElevenLabs，開發也用了 AI coding assistants——用到什麼程度沒說，不能推論整款遊戲是 AI 寫的。"
     },
     {
       "type": "image",
@@ -62,7 +62,7 @@
     },
     {
       "type": "paragraph",
-      "text": "歌有多鬧？成熟內容說明自己先招了：電台是「comedy songs with strong language」，粗口、廁所與性幽默都有。所以電台**預設是關的**，打開跳 AI 通知，隨時可關、可換自備音樂。上市四天後電台歌發行成專輯《One More Lawn Radio》**29 首**，聖誕更新再加 **19 首**。"
+      "text": "歌有多鬧？成熟內容說明自己先招了：電台是「comedy songs with strong language」，粗口、廁所與性幽默都有。所以電台**預設是關的**，打開跳 AI 通知，隨時可關、可換自備音樂。上市四天後電台歌發行成專輯《One More Lawn Radio》**29 首**，聖誕更新再加 19 首。"
     },
     {
       "type": "paragraph",
