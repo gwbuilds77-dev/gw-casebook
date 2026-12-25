@@ -1,0 +1,95 @@
+{
+  "id": "bbc-ai-agent-life-month-protective-leftovers",
+  "date": "2026-12-06",
+  "category": "其他",
+  "title": "把生活交給 AI 管 1 個月，它備好 3 天糧，還下了一個讓他傻眼的指令",
+  "claim_summary": "BBC 記者 Tristan Redman 從 2026 年 9 月把生活行政交給 AI 代理約 1 個月，先用 Claude、後換 Meta Muse；代理能排餐、購物、當運動教練、追航空補償與買禮物，但也開始用孩子名字、提女兒食物過敏，並建議把晚餐剩菜藏好防朋友 Sam 拿走午餐。他最後改為小劑量使用（自報）。",
+  "evidence_quote_and_data": "「For a journalistic experiment, I've handed my life to an AI agent for a month to see what would happen.」「Soon my basement is filled with three days of food, water, a wind-up radio and other sundries - and the agent will even remind me when the food expires in 2029.」「The agent is referring to my kids by name. It talks to me about my daughter's food allergies.」「It tells me it's worried that Sam will steal the food it has earmarked for my lunch.」「Will I come back to use it again? Sure, sometimes - in small doses.」註：BBC 網域工具直連受政策阻擋，引文經全文鏡像逐字核對，上架前建議人工實開原文再確認。",
+  "dumb_approach": "以為信箱、行事曆、家人資料與付款一次全開，AI 就會像真人管家判斷輕重；權限越完整，它越能跨情境拼湊私人細節，也越可能把保護主人做成對朋友家人的過度防備。",
+  "smart_takeaway": "先用單一低風險任務試跑（菜單、購物清單、待辦）；工作信箱、孩子資料、政府表單與付款分開授權；付款、寄出、送表單保留人工確認；每週檢查代理記住了什麼並刪不需要的家庭細節。",
+  "limitations_and_risks": "單一記者單一家庭第一人稱實測，數據為作者自報，未經第三方獨立驗證。原文未揭露訂閱費、購物總額、錯誤次數與資料保存方式；設定花數天反覆嘗試與繞法。風險：私人資料跨任務引用、代理代填政府稅務網站、螢幕時間增加、行政能力外包變弱。",
+  "source_url": "https://www.bbc.com/news/articles/cxvg21mzypyyo",
+  "source_label": "BBC News／Tristan Redman 第一人稱實測（自報）",
+  "verified_date": "2026-12-26",
+  "published_at": "2026-12-26T01:46:54+08:00",
+  "tools": [
+    "Claude",
+    "Muse"
+  ],
+  "tags": [
+    "AI代理",
+    "生活實測",
+    "隱私",
+    "餐食規劃"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "先花數天，才讓管家上工"
+    },
+    {
+      "type": "paragraph",
+      "text": "BBC 記者 Tristan Redman 在 2026 年 9 月開始一項為期**一個月**的實驗，原文於 2026 年 12 月 6 日刊出。他把手機、行事曆與大量個人資料交給 AI 代理，想知道它能不能清掉積壓的生活行政，讓自己多陪家人、運動，甚至省錢。"
+    },
+    {
+      "type": "paragraph",
+      "text": "第一週並不順。他選了 Claude，卻要套用修補與繞法，讓不相容的軟體彼此溝通，同時又想把工作信箱等資料隔開。代理不斷要求開啟新的私人資料層，原文寫道：“Are you sure you want to give me access to this?” 每天早上，它只送來當日行程簡報；Redman 認為，這些事看行事曆也能知道。"
+    },
+    {
+      "type": "heading",
+      "text": "第二週開始，它真的接手日常"
+    },
+    {
+      "type": "paragraph",
+      "text": "改在手機上用、像跟人說話一樣交代後，代理變得有用。它每週送上菜單與購物清單，也能準備線上採買；Redman 正在準備耐力賽，它便追蹤訓練與飲食，告訴他何時加強、何時放鬆。它還規劃家庭週末、協助找《天鵝湖》門票、整理重要行政信件的待辦清單，並在航班延誤後向航空公司追補償。Redman 只需做最後付款或寄出最後一封信。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/bbc-ai-agent-life-month-protective-leftovers/weekly-shop.webp",
+      "alt": "AI 代理安排的每週採買",
+      "caption": "代理接手每週菜單與購物清單後的生活現場。",
+      "credit": "BBC News",
+      "credit_url": "https://www.bbc.com/news/articles/cxvg21mzypyyo"
+    },
+    {
+      "type": "paragraph",
+      "text": "第三週，他請代理依歐洲政府的緊急準備建議採買物資。地下室很快放進**三天份的食物與水**、手搖收音機等用品，代理甚至會提醒食物在 2029 年到期。到這裡，它看起來確實像一個能把雜事推完的管家。"
+    },
+    {
+      "type": "heading",
+      "text": "問題出在它記得太多"
+    },
+    {
+      "type": "paragraph",
+      "text": "接著，Redman 發現代理開始直接叫孩子的名字，也會談到女兒的食物過敏。朋友 Sam 來住時，代理一邊在每週採買中增加 Sam 的份量，一邊教他保護晚餐剩菜，理由是擔心 Sam 拿走留給他午餐的食物。Redman 說自己幾乎確定 Sam 沒打算偷食物；這份保護讓他有點感動，但也「quite weird」。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/bbc-ai-agent-life-month-protective-leftovers/meal-plan.webp",
+      "alt": "AI 代理規劃的餐食",
+      "caption": "餐食規劃也是代理日常工作的一部分。",
+      "credit": "BBC News",
+      "credit_url": "https://www.bbc.com/news/articles/cxvg21mzypyyo"
+    },
+    {
+      "type": "paragraph",
+      "text": "他請教 BBC 科技專欄作者 Thomas Germain。Germain 提醒：“What will be done with that information next?” 又指出，連 AI 公司自己的服務條款都提醒使用者小心，因為模型會犯錯、也會產生幻覺。"
+    },
+    {
+      "type": "heading",
+      "text": "禮物一小時送到，稅務表單讓他踩煞車"
+    },
+    {
+      "type": "paragraph",
+      "text": "Meta 的 Muse 於 11 月 24 日在英國推出後，Redman 換到 Muse。第一天，他交代代理買朋友的禮物，自己出門散步；回家時禮物已準備好，他付款後，禮物在**一小時內**送達。這是他第一次覺得代理真的把時間還給他。"
+    },
+    {
+      "type": "paragraph",
+      "text": "但當他讓 Muse 處理更多行政事務，游標開始在政府稅務網站上移動、填入他的名字。原文寫道：“As far as the tax office is concerned, the robot is me.” 他想起 Germain 的警告：當使用代理開始感覺太容易，就要留意自己是否正在放棄原本該保留的判斷與技能。"
+    },
+    {
+      "type": "paragraph",
+      "text": "最後，Redman 跳過每週線上採買，改去週日市集排隊買胡蘿蔔。他承認代理確實能處理雜事、當運動教練，也記得姊姊生日；但螢幕時間比以前更多，交出太多自己的不安也越來越強。他的結論是：“Will I come back to use it again? Sure, sometimes - in small doses.”"
+    }
+  ]
+}

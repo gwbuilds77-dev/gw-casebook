@@ -1,0 +1,87 @@
+{
+  "id": "epoch-flawed-benchmarks-hide-progress",
+  "date": "2026-12-14",
+  "category": "AI 新聞",
+  "title": "只改 19 道考題，最強模型就「變笨」了 3 個月？",
+  "claim_summary": "Epoch AI 故意重做天真版能力指數：加入 19 個被自家審查評為有瑕疵或資訊不足的基準，並拿掉有已知錯誤題目的分數上限。當時最強 Fable 5.2 從 172 降到 168 分；Epoch 估計 4 分約等於前沿模型 3 個月的進步。問題不只在模型考幾分，也在考卷本身有沒有錯。",
+  "evidence_quote_and_data": "「Fable 5.2, the most capable model at the time, scored 168 on the naïve ECI, compared with 172 on the true ECI.」「A 4-point gap is three months of progress」方法：加入 19 個 Benchmark Reviews 評為 Flawed 或 Not enough information 的基準，移除已知錯誤使滿分不可能的 score ceilings；兩版同 Bayesian ECI model、priors、settings 與錨點（Claude 3.5 Sonnet=130、GPT-5=150）；差距約四分之三來自移除上限。資料更新 2026-12-07。佐證：https://trustthebench.com/news/epoch-ai-flawed-benchmarks-eci",
+  "dumb_approach": "看到綜合排行榜直接比名次分差，預設考題越多越準、100 分一定拿得到；不問題目有沒有錯誤、版本是否相同、幾分代表多少能力差距。",
+  "smart_takeaway": "看 AI 綜合分數先問三件事：基準有沒有品質審查、已知錯誤題是否設可達上限、錨點版本與資料截止日是什麼。分差換算幾個月進步當趨勢估計，不當實測時間。",
+  "limitations_and_risks": "Epoch 拿自家 ECI 做刻意劣化壓力測試，不是第三方審計，不能證明其他排行榜都錯 4 分；3 個月是趨勢換算估計非實測。資料至 2026-12-07，Fable 5.2 為當時最強。ECI 為抽象綜合分數，不能換算省多少時間成本。",
+  "source_url": "https://epoch.ai/data-insights/naive-eci-frontier",
+  "source_label": "Epoch AI（Emilia Álvarez、Alexander Barry）",
+  "verified_date": "2026-12-26",
+  "published_at": "2026-12-26T01:46:54+08:00",
+  "tools": [
+    "Epoch Capabilities Index",
+    "Benchmark Reviews"
+  ],
+  "tags": [
+    "AI評測",
+    "基準測試",
+    "模型能力",
+    "數據查核"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "考卷有錯，模型先被扣分"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 12 月 14 日，Epoch AI 發布一項少見的自我壓力測試。研究者 Emilia Álvarez 與 Alexander Barry 沒有替新模型打分數，而是回頭檢查打分數的工具：Epoch Capabilities Index（ECI），一個把多項基準測試結果合成單一能力分數的指數。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/epoch-flawed-benchmarks-hide-progress/naive-eci-chart.webp",
+      "alt": "天真版 ECI 與正式版分數對照圖",
+      "caption": "Epoch 原文主圖：加入有瑕疵基準、拿掉分數上限後，前沿模型分數系統性變低。",
+      "credit": "Epoch AI（CC BY）",
+      "credit_url": "https://epoch.ai/data-insights/naive-eci-frontier"
+    },
+    {
+      "type": "paragraph",
+      "text": "他們故意做了一個「天真版」ECI。第一步，加入 **19 個**被 Epoch 自家 Benchmark Reviews 評為 **Flawed（有瑕疵）**或 **Not enough information（資訊不足）**的基準；第二步，拿掉原本為有已知錯誤題目設定的分數上限。換句話說，新版指數同時用了較差的考題，又假設每份考卷都能拿到滿分。"
+    },
+    {
+      "type": "paragraph",
+      "text": "結果，當時最強的 **Fable 5.2 從 172 分降到 168 分**。Epoch 原文寫道："
+    },
+    {
+      "type": "quote",
+      "text": "“Fable 5.2, the most capable model at the time, scored 168 on the naïve ECI, compared with 172 on the true ECI.”"
+    },
+    {
+      "type": "paragraph",
+      "text": "4 分看起來不大，但 Epoch 把它放回前沿模型的進步速度裡換算，結論是："
+    },
+    {
+      "type": "quote",
+      "text": "“A 4-point gap is three months of progress”"
+    },
+    {
+      "type": "paragraph",
+      "text": "也就是說，一套做得粗糙的評測，可能讓外界以為 AI 進步慢了約 **3 個月**。"
+    },
+    {
+      "type": "heading",
+      "text": "真正扣分的，是拿不到的滿分"
+    },
+    {
+      "type": "paragraph",
+      "text": "這次測試最值得注意的，不是那 19 個低品質基準，而是分數上限。Epoch 表示，4 分差距約有 **四分之三**來自移除 ceilings。有些基準含有已知錯誤，理論上不可能答對全部題目；正式版 ECI 因此把可達上限設在 100% 以下。天真版拿掉上限後，即使模型答對所有可解的題目，仍會看起來「還差一截」。"
+    },
+    {
+      "type": "paragraph",
+      "text": "兩版指數使用相同的 Bayesian ECI model、priors 與 settings，也使用相同錨點：Claude 3.5 Sonnet 定為 130 分、GPT-5 定為 150 分。模型愈強、愈接近有錯誤題目的天花板，測量方式造成的差距就愈明顯。"
+    },
+    {
+      "type": "heading",
+      "text": "分數沒變，結論可能先變"
+    },
+    {
+      "type": "paragraph",
+      "text": "排行榜上的小差距不一定全是模型差距，也可能混入考題品質與計分規則的影響。不過，這也不是說所有 AI 排行榜都低估了 3 個月。天真版 ECI 是 Epoch 刻意做壞的對照組；「3 個月」是依進步趨勢換算的估計，不是實測。資料更新至 2026 年 12 月 7 日。所以，下次看到 AI 分數時，先別急著問誰贏。先問考卷誰審過、滿分拿不拿得到。**模型可能沒有變弱，只是尺先歪了。**"
+    }
+  ]
+}
