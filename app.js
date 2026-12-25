@@ -31,7 +31,6 @@ const els = {
   dialogCloseBtn: document.getElementById("dialog-close-btn"),
   dialogCategory: document.getElementById("dialog-category"),
   dialogExampleBadge: document.getElementById("dialog-example-badge"),
-  dialogDate: document.getElementById("dialog-date"),
   dialogVerified: document.getElementById("dialog-verified"),
   dialogTitle: document.getElementById("dialog-title"),
   dialogTaxonomy: document.getElementById("dialog-taxonomy"),
@@ -162,13 +161,12 @@ function createCaseCard(record) {
     meta.appendChild(badge);
   }
 
-  const dates = document.createElement("div");
-  dates.className = "case-card__dates";
-  dates.appendChild(createMetaDate("原文", record.date));
   if (record.verified_date) {
+    const dates = document.createElement("div");
+    dates.className = "case-card__dates";
     dates.appendChild(createMetaDate("查核", record.verified_date));
+    meta.appendChild(dates);
   }
-  meta.appendChild(dates);
 
   const title = document.createElement("h2");
   title.className = "case-card__title";
@@ -394,9 +392,6 @@ function renderStory(record) {
 function populateDialog(record) {
   els.dialogCategory.textContent = record.category;
   els.dialogExampleBadge.hidden = !record.is_example;
-  els.dialogDate.dateTime = record.date;
-  els.dialogDate.textContent = `原文：${record.date}`;
-
   if (record.verified_date) {
     els.dialogVerified.textContent = `查核：${record.verified_date}`;
     els.dialogVerified.hidden = false;
