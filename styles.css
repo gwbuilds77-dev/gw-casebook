@@ -22,7 +22,7 @@
   --color-alert-deep: #8f1a16;
   --color-alert-soft: #f9ecea;
   --color-alert-border: #e4b6b2;
-  --color-mark: #f3e2c7;
+  --color-strong: #6f4520;
 
   /* Typography */
   --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Times New Roman", Georgia, serif;
@@ -57,7 +57,7 @@
   --color-alert-deep: #f07b76;
   --color-alert-soft: #311c1b;
   --color-alert-border: #63312e;
-  --color-mark: #4a3a1f;
+  --color-strong: #e0aa6e;
 }
 */
 
@@ -622,16 +622,7 @@ html:has(dialog[open]) {
 
 .story__strong {
   font-weight: 700;
-  color: var(--color-ink);
-}
-
-.story__mark {
-  background: var(--color-mark);
-  color: inherit;
-  border-radius: 2px;
-  padding: 0.02em 0.18em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  color: var(--color-strong);
 }
 
 .case-card__footer {

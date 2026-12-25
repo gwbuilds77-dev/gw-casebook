@@ -294,31 +294,29 @@ function appendRichText(element, text) {
 }
 
 
-/** Strip story paragraph inline marks (**bold**, ==mark==) for search text. */
+/** Strip story paragraph inline bold (**bold**) for search text. */
 function stripInlineMarks(text) {
-  return typeof text === "string"
-    ? text.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/==([^=]+)==/g, "$1")
-    : "";
+  return typeof text === "string" ? text.replace(/\*\*([^*]+)\*\*/g, "$1") : "";
 }
 
-const INLINE_MARK_PATTERN = /(\*\*|==)(.+?)\1/g;
+const INLINE_MARK_PATTERN = /\*\*(.+?)\*\*/g;
 
 /**
- * Append a story paragraph, supporting **bold** and ==mark==.
- * No nesting: marked content is plain text (URLs still linkify).
+ * Append a story paragraph, supporting **bold** only.
+ * No nesting: bold content is plain text (URLs still linkify).
  * Unclosed/empty marks fall back to literal text.
  */
 function appendStoryParagraph(element, text) {
   const value = typeof text === "string" ? text : "";
   let lastIndex = 0;
   for (const match of value.matchAll(INLINE_MARK_PATTERN)) {
-    const inner = match[2];
-    if (!inner.trim() || inner.includes("**") || inner.includes("==")) continue;
+    const inner = match[1];
+    if (!inner.trim() || inner.includes("**")) continue;
     if (match.index > lastIndex) {
       appendRichText(element, value.slice(lastIndex, match.index));
     }
-    const marked = document.createElement(match[1] === "**" ? "strong" : "mark");
-    marked.className = match[1] === "**" ? "story__strong" : "story__mark";
+    const marked = document.createElement("strong");
+    marked.className = "story__strong";
     appendRichText(marked, inner);
     element.appendChild(marked);
     lastIndex = match.index + match[0].length;
