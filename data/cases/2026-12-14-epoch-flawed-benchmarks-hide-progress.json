@@ -2,7 +2,7 @@
   "id": "epoch-flawed-benchmarks-hide-progress",
   "date": "2026-12-14",
   "category": "AI 新聞",
-  "title": "只改 19 道考題，最強模型就「變笨」了 3 個月？",
+  "title": "只做了這件事，最強模型就「變笨」了 3 個月？",
   "claim_summary": "Epoch AI 故意重做天真版能力指數：加入 19 個被自家審查評為有瑕疵或資訊不足的基準，並拿掉有已知錯誤題目的分數上限。當時最強 Fable 5.2 從 172 降到 168 分；Epoch 估計 4 分約等於前沿模型 3 個月的進步。問題不只在模型考幾分，也在考卷本身有沒有錯。",
   "evidence_quote_and_data": "「Fable 5.2, the most capable model at the time, scored 168 on the naïve ECI, compared with 172 on the true ECI.」「A 4-point gap is three months of progress」方法：加入 19 個 Benchmark Reviews 評為 Flawed 或 Not enough information 的基準，移除已知錯誤使滿分不可能的 score ceilings；兩版同 Bayesian ECI model、priors、settings 與錨點（Claude 3.5 Sonnet=130、GPT-5=150）；差距約四分之三來自移除上限。資料更新 2026-12-07。佐證：https://trustthebench.com/news/epoch-ai-flawed-benchmarks-eci",
   "dumb_approach": "看到綜合排行榜直接比名次分差，預設考題越多越準、100 分一定拿得到；不問題目有沒有錯誤、版本是否相同、幾分代表多少能力差距。",
