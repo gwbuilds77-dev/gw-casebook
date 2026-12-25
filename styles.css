@@ -299,12 +299,10 @@ html:has(dialog[open]) {
   position: absolute;
   top: 50%;
   left: 0.16rem;
-  width: 1.62rem;
-  height: 1.62rem;
+  width: 1.78rem;
+  height: 1.78rem;
   border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 0 52%, rgba(216, 209, 196, 0.5) 53% 55%, transparent 56%),
-    radial-gradient(120% 120% at 32% 24%, #fffefa, var(--color-surface) 62%, #ece6d9);
+  background: radial-gradient(120% 120% at 32% 24%, #fffefa, var(--color-surface) 62%, #ece6d9);
   border: 1px solid var(--color-rule);
   box-shadow: 0 3px 9px rgba(22, 21, 19, 0.18), 0 1px 3px rgba(22, 21, 19, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9);
   transform: translateY(-50%);
@@ -315,18 +313,39 @@ html:has(dialog[open]) {
   pointer-events: none;
 }
 [data-theme="dark"] .theme-toggle__thumb {
-  background:
-    radial-gradient(circle, transparent 0 52%, rgba(58, 54, 48, 0.55) 53% 55%, transparent 56%),
-    radial-gradient(120% 120% at 32% 24%, #f7f2e8, var(--color-ink) 62%, #ddd5c6);
+  background: radial-gradient(120% 120% at 32% 24%, #f7f2e8, var(--color-ink) 62%, #ddd5c6);
   border-color: rgba(243, 239, 231, 0.25);
   box-shadow: 0 3px 11px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-  transform: translate(2.16rem, -50%);
+  transform: translate(2rem, -50%);
 }
 .theme-toggle:active .theme-toggle__thumb {
-  width: 1.78rem;
+  width: 1.92rem;
+}
+.theme-toggle__thumb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(120% 120% at 50% 38%, #efe9dc, #f7f3ea 72%);
+  box-shadow:
+    inset 0 3px 7px rgba(111, 69, 32, 0.22),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.85),
+    0 1px 1px rgba(255, 255, 255, 0.7);
+}
+[data-theme="dark"] .theme-toggle__thumb::after {
+  background: radial-gradient(120% 120% at 50% 38%, #e6ddcb, #f1ebdd 72%);
+  box-shadow:
+    inset 0 3px 7px rgba(74, 52, 28, 0.3),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.8),
+    0 1px 1px rgba(255, 255, 255, 0.55);
 }
 .theme-toggle__thumb-icon {
   position: absolute;
+  z-index: 1;
   top: 50%;
   left: 50%;
   width: 0.82rem;
@@ -431,7 +450,7 @@ html:has(dialog[open]) {
     height: 1.85rem;
   }
   [data-theme="dark"] .theme-toggle__thumb {
-    transform: translate(1.76rem, -50%);
+    transform: translate(1.6rem, -50%);
   }
 }
 /* Circular reveal of the new theme from the toggle (View Transitions). */
