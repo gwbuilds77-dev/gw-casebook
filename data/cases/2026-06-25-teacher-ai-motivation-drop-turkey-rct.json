@@ -1,0 +1,69 @@
+{
+  "id": "teacher-ai-motivation-drop-turkey-rct",
+  "date": "2026-06-25",
+  "category": "教育",
+  "title": "193 位老師拿到 AI，學生成績沒變——那什麼變了？",
+  "claim_summary": "土耳其私立學校鏈隨機分派教師使用客製 AI 教學助理後，學生內在動機下降 0.11 個標準差，平均學業表現沒有改變；原本表現較弱教師的學生，成績與信心都顯著下降。省下備課工夫的是老師，承受代價的可能是學生。",
+  "evidence_quote_and_data": "論文摘要：「Providing teachers with AI reduced student intrinsic motivation by 0.11 standard deviations, with students rating AI-assisted courses as less enjoyable, less interesting, and less important.」「AI did not affect average academic performance, but among students of lower-performing teachers, it significantly reduced both academic performance and students' confidence.」樣本佐證 Knowledge at Wharton 2026-12-08：「The yearlong study spanned 2,816 students and 193 teachers across 11 subjects in 14 schools.」https://knowledge.wharton.upenn.edu/article/students-lose-motivation-when-teachers-use-ai/ Hechinger 2026-07-13：「Over 10 weeks, teachers primarily used the tool to generate lecture notes, assignments and exams.」https://hechingerreport.org/proof-points-ai-in-teaching/",
+  "dumb_approach": "以為老師省時間＝教學自動變好，把講義、作業、考卷整包交給 AI 生成，成品看起來完整就直接用，不換例子、不改語氣、不核對難度；原本較弱的老師最容易原封不動端上桌。",
+  "smart_takeaway": "AI 產出只當第一稿，老師親改三件事：換學生認得的生活例子、加入自己的講法與提問、逐題核對數字與難度。學校導入同時量學生動機、信心與外部考試成績，優先陪跑原本表現較弱的教師。",
+  "limitations_and_risks": "SSRN 工作論文未經同儕審查；僅土耳其一條私立學校鏈、2025 春季一學期、一種客製工具。對照組仍可自行用其他 AI，比的是拿到客製助理對照常。無教室觀察與教材分析，「失去個人聲音」是作者解釋非證明機制。動機降幅 0.11 標準差屬 modest，傷害集中次群體仍需複製。",
+  "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7007339",
+  "source_label": "SSRN 工作論文（未經同儕審查）＋ Hechinger Report、Knowledge at Wharton 查核報導",
+  "verified_date": "2026-12-26",
+  "published_at": "2026-12-26T01:46:54+08:00",
+  "tools": [
+    "GPT-4o",
+    "客製AI教學助理"
+  ],
+  "tags": [
+    "教師AI",
+    "隨機試驗",
+    "學生動機",
+    "備課",
+    "土耳其",
+    "工作論文"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "老師省了力，學生先沒了勁"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇論文寫於 **2026 年 6 月 25 日**，同年 7 月 20 日張貼到 SSRN，標題直接不客氣：**Generative AI Can Harm Teaching**。Hechinger Report 在 2026 年 7 月 13 日先報導了這份草稿，華頓商學院自家媒體 Knowledge at Wharton 則在 2026 年 12 月 8 日跟進。作者是賓州大學華頓商學院的 Alp Sungu、Benjamin Lira 與 Angela Duckworth，他們問了一個很少人問的問題：大家都在研究學生用 AI 會不會變笨，那**老師用 AI** 呢？"
+    },
+    {
+      "type": "heading",
+      "text": "一場真的隨機分派"
+    },
+    {
+      "type": "paragraph",
+      "text": "研究在土耳其一條私立國高中學校鏈進行，時間是 2025 年春季。193 位老師、**2,816 名學生**、14 所學校、11 個科目，教師被隨機分派：一組拿到依土耳其國家課程客製的 AI 教學助理加訓練，另一組照常教。10 週裡，老師主要拿它生成講義、作業和考卷。換句話說，這不是實驗室裡的假想情境，就是每天備課桌上發生的事。"
+    },
+    {
+      "type": "paragraph",
+      "text": "結果先看平均：學業表現沒有改變，聽起來像沒事。但學生問卷露了餡——AI 組學生的**內在動機下降 0.11 個標準差**，他們覺得這門課比較無趣、比較不重要、比較不好玩。原本就重度使用 AI 的老師，學生動機掉得更多。再把老師依實驗前的表現切開，平均數底下藏著真正的傷口：**原本表現較弱教師的學生，成績和信心都顯著下降**；強的老師那邊則沒有影響。而且成績用的是外部統一考試，不是老師自己打的分數，排除了「AI 組老師改考卷比較嚴」這種解釋。"
+    },
+    {
+      "type": "heading",
+      "text": "省下的是誰的時間？"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sungu 對 Hechinger 說：「Teachers, just like students or coders, might be using AI as a crutch.」老師跟學生、工程師一樣，可能把 AI 當拐杖。他接著說，學生把 AI 當答案機，老師則可能把 AI 當教材生成機，用最少的互動把產出當成品，品質就不夠。他的猜測是**個人聲音**：AI 教材技術上過關，但沒有老師自己的風格，全部長一樣，課就變無聊。強的老師會把 AI 產出當初稿再改，弱的老師更容易原封不動照用——最需要幫助的人，反而最容易被工具拖下水。"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者在摘要裡給這個現象取了名字：**principal-agent problem**，代理人問題。拿到好處的是老師，省了備課時間；付代價的是學生，動機和信心往下掉。兩個人的帳本不是同一本，所以「提升生產力的工具會自動讓教學變好」這個假設，在這裡被打了一個問號。"
+    },
+    {
+      "type": "heading",
+      "text": "先別急著把 AI 趕出辦公室"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sungu 自己踩了煞車：結論不是 AI 會毀掉教育，而是**只給工具、不給訓練和把關，不會讓教學變好**。他本人也用 AI 做互動遊戲和投票，但他說產出乍看很棒，不沉進去改，例子和數字就不對勁，最後花的時間跟自己做差不多——「It's not a time saver.」這句話值得貼在每一間教師辦公室的牆上：AI 交出的是初稿，不是成品；老師的聲音和判斷，才是學生願意聽下去的理由。"
+    }
+  ]
+}
