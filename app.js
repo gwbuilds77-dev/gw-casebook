@@ -765,7 +765,7 @@ async function init() {
 }
 
 
-// --- Theme switch: light / dark / system (persisted) ---
+// --- Theme switch: sliding pill (light/dark) + separate system button ---
 const THEME_KEY = "gw-casebook-theme";
 const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -774,28 +774,44 @@ function currentThemeMode() {
   return mode === "light" || mode === "dark" ? mode : "system";
 }
 
-function applyTheme(mode) {
+function applyTheme(mode, animate) {
   const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
+  if (animate) {
+    document.documentElement.classList.add("theme-animating");
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("theme-animating");
+    }, 550);
+  }
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.themeMode = mode;
-  for (const btn of document.querySelectorAll(".theme-switch__btn")) {
-    btn.setAttribute("aria-pressed", String(btn.dataset.themeMode === mode));
-  }
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) toggle.setAttribute("aria-checked", String(dark));
+  const systemBtn = document.getElementById("theme-system-btn");
+  if (systemBtn) systemBtn.setAttribute("aria-pressed", String(mode === "system"));
+}
+
+function saveThemeMode(mode) {
+  try {
+    localStorage.setItem(THEME_KEY, mode);
+  } catch (e) {}
+  applyTheme(mode, true);
 }
 
 function initThemeSwitch() {
-  applyTheme(currentThemeMode());
-  for (const btn of document.querySelectorAll(".theme-switch__btn")) {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.themeMode;
-      try {
-        localStorage.setItem(THEME_KEY, mode);
-      } catch (e) {}
-      applyTheme(mode);
+  applyTheme(currentThemeMode(), false);
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const darkNow = document.documentElement.dataset.theme === "dark";
+      saveThemeMode(darkNow ? "light" : "dark");
     });
   }
+  const systemBtn = document.getElementById("theme-system-btn");
+  if (systemBtn) {
+    systemBtn.addEventListener("click", () => saveThemeMode("system"));
+  }
   themeMedia.addEventListener("change", () => {
-    if (currentThemeMode() === "system") applyTheme("system");
+    if (currentThemeMode() === "system") applyTheme("system", true);
   });
 }
 
