@@ -298,9 +298,9 @@ html:has(dialog[open]) {
 .theme-toggle__thumb {
   position: absolute;
   top: 50%;
-  left: 0.17rem;
-  width: 1.62rem;
-  height: 1.62rem;
+  left: 0;
+  width: 1.95rem;
+  height: 1.95rem;
   border-radius: 50%;
   background:
     radial-gradient(90% 70% at 50% 8%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 55%),
@@ -334,10 +334,10 @@ html:has(dialog[open]) {
     inset 0 -4px 7px rgba(138, 116, 84, 0.32),
     inset 2px 0 5px rgba(255, 255, 255, 0.4),
     inset -2px 0 5px rgba(138, 116, 84, 0.18);
-  transform: translate(2.14rem, -50%);
+  transform: translate(2.15rem, -50%);
 }
 .theme-toggle:active .theme-toggle__thumb {
-  width: 1.76rem;
+  width: 2.08rem;
 }
 .theme-toggle__thumb::after {
   content: "";
@@ -468,12 +468,12 @@ html:has(dialog[open]) {
     height: 1.85rem;
   }
   .theme-toggle__thumb {
-    left: 0.12rem;
-    width: 1.5rem;
-    height: 1.5rem;
+    left: 0;
+    width: 1.85rem;
+    height: 1.85rem;
   }
   [data-theme="dark"] .theme-toggle__thumb {
-    transform: translate(1.96rem, -50%);
+    transform: translate(1.85rem, -50%);
   }
 }
 /* Circular reveal of the new theme from the toggle (View Transitions). */
