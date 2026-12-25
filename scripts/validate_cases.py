@@ -8,12 +8,16 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import email.utils
 import json
 import re
 import sys
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml_escape
+
+SITE_URL = "https://gwbuilds77-dev.github.io/gw-casebook/"
 
 ALLOWED_CATEGORIES = ("教育", "程式與開發", "AI 新聞", "其他")
 
@@ -360,7 +364,53 @@ def run(cases_dir: Path, output_path: Path, build: bool) -> int:
         )
         print(f"已產生索引檔：{output_path}")
 
+        # RSS feed: written into assets/ because the Pages deploy copies
+        # the whole assets/ directory (feed.xml at repo root would not
+        # be copied). Same sort order as the site listing.
+        feed_path = cases_dir.parent.parent / "assets" / "feed.xml"
+        feed_path.parent.mkdir(parents=True, exist_ok=True)
+        feed_path.write_text(build_feed(cases), encoding="utf-8")
+        print(f"已產生 RSS：{feed_path}")
+
     return 0
+
+
+def build_feed(cases: list[dict[str, Any]]) -> str:
+    items = []
+    for item in cases:
+        link = f"{SITE_URL}?case={item['id']}"
+        published = item.get("published_at") or ""
+        if published:
+            pub_dt = dt.datetime.fromisoformat(published.replace("Z", "+00:00"))
+        else:
+            day = item.get("verified_date") or item["date"]
+            pub_dt = dt.datetime.fromisoformat(day).replace(
+                tzinfo=dt.timezone(dt.timedelta(hours=8))
+            )
+        items.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(item['title'])}</title>\n"
+            f"      <link>{xml_escape(link)}</link>\n"
+            f"      <guid isPermaLink=\"true\">{xml_escape(link)}</guid>\n"
+            f"      <description>{xml_escape(item['claim_summary'])}</description>\n"
+            f"      <category>{xml_escape(item['category'])}</category>\n"
+            f"      <pubDate>{email.utils.format_datetime(pub_dt)}</pubDate>\n"
+            "    </item>"
+        )
+    now = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>GW Casebook — No Hype｜經查證的真實 AI 案例檢索庫｜拒絕 AI 焦慮</title>\n"
+        f"    <link>{SITE_URL}</link>\n"
+        "    <description>No hype, just proof. 篩除誇大宣傳與雜訊的繁體中文 AI 實戰案例庫，每個案例都經過出處核對。</description>\n"
+        "    <language>zh-Hant</language>\n"
+        f'    <atom:link href="{SITE_URL}assets/feed.xml" rel="self" type="application/rss+xml" />\n'
+        f"    <lastBuildDate>{now}</lastBuildDate>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
 
 
 def parse_args() -> argparse.Namespace:
