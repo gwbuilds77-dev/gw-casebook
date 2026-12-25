@@ -765,7 +765,7 @@ async function init() {
 }
 
 
-// --- Theme switch: light / dark / system (persisted) ---
+// --- Theme switch: sliding pill (light/dark) + separate system button ---
 const THEME_KEY = "gw-casebook-theme";
 const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -774,28 +774,78 @@ function currentThemeMode() {
   return mode === "light" || mode === "dark" ? mode : "system";
 }
 
-function applyTheme(mode) {
+function applyTheme(mode, animate) {
   const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
+  if (animate) {
+    document.documentElement.classList.add("theme-animating");
+    window.setTimeout(() => {
+      document.documentElement.classList.remove("theme-animating");
+    }, 550);
+  }
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.themeMode = mode;
-  for (const btn of document.querySelectorAll(".theme-switch__btn")) {
-    btn.setAttribute("aria-pressed", String(btn.dataset.themeMode === mode));
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) toggle.setAttribute("aria-checked", String(dark));
+  const systemBtn = document.getElementById("theme-system-btn");
+  if (systemBtn) systemBtn.setAttribute("aria-pressed", String(mode === "system"));
+}
+
+function saveThemeMode(mode) {
+  try {
+    localStorage.setItem(THEME_KEY, mode);
+  } catch (e) {}
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.classList.remove("is-bubbling");
+    void toggle.offsetWidth;
+    toggle.classList.add("is-bubbling");
+    window.setTimeout(() => toggle.classList.remove("is-bubbling"), 1250);
+  }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && toggle && !reduceMotion) {
+    const rect = toggle.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    const transition = document.startViewTransition(() => applyTheme(mode, false));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 680,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+    }).catch(() => {});
+  } else {
+    applyTheme(mode, true);
   }
 }
 
 function initThemeSwitch() {
-  applyTheme(currentThemeMode());
-  for (const btn of document.querySelectorAll(".theme-switch__btn")) {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.themeMode;
-      try {
-        localStorage.setItem(THEME_KEY, mode);
-      } catch (e) {}
-      applyTheme(mode);
+  applyTheme(currentThemeMode(), false);
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      const darkNow = document.documentElement.dataset.theme === "dark";
+      saveThemeMode(darkNow ? "light" : "dark");
     });
   }
+  const systemBtn = document.getElementById("theme-system-btn");
+  if (systemBtn) {
+    systemBtn.addEventListener("click", () => saveThemeMode("system"));
+  }
   themeMedia.addEventListener("change", () => {
-    if (currentThemeMode() === "system") applyTheme("system");
+    if (currentThemeMode() === "system") applyTheme("system", true);
   });
 }
 

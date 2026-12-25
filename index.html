@@ -87,18 +87,25 @@
           <span>繁體中文 · 人工稽核案例庫</span>
           <span class="masthead__dot" aria-hidden="true">·</span>
           <span id="total-count-meta" class="mono">載入中…</span>
-          <div class="theme-switch" role="group" aria-label="主題切換">
-            <button type="button" class="theme-switch__btn" data-theme-mode="light" aria-pressed="false" aria-label="淺色主題" title="淺色">
-              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
-              <span>淺色</span>
+          <div class="theme-controls" role="group" aria-label="主題切換">
+            <button type="button" class="theme-toggle" id="theme-toggle" role="switch" aria-checked="false" aria-label="深色主題" title="切換深淺主題">
+              <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+                <svg class="lucide" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+              </span>
+              <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+                <svg class="lucide" viewBox="0 0 24 24" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+              </span>
+              <span class="theme-toggle__stars" aria-hidden="true"></span>
+              <span class="theme-toggle__bubble theme-toggle__bubble--1" aria-hidden="true"></span>
+              <span class="theme-toggle__bubble theme-toggle__bubble--2" aria-hidden="true"></span>
+              <span class="theme-toggle__bubble theme-toggle__bubble--3" aria-hidden="true"></span>
+              <span class="theme-toggle__thumb" aria-hidden="true">
+                <svg class="lucide theme-toggle__thumb-icon theme-toggle__thumb-icon--sun" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+                <svg class="lucide theme-toggle__thumb-icon theme-toggle__thumb-icon--moon" viewBox="0 0 24 24" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
+              </span>
             </button>
-            <button type="button" class="theme-switch__btn" data-theme-mode="dark" aria-pressed="false" aria-label="深色主題" title="深色">
-              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-              <span>深色</span>
-            </button>
-            <button type="button" class="theme-switch__btn" data-theme-mode="system" aria-pressed="true" aria-label="跟隨系統主題" title="系統">
-              <svg class="lucide lucide--xs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /></svg>
-              <span>系統</span>
+            <button type="button" class="theme-system-btn" id="theme-system-btn" aria-pressed="true" aria-label="跟隨系統主題" title="系統">
+              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8" /><path d="M12 17v4" /></svg>
             </button>
           </div>
         </div>
