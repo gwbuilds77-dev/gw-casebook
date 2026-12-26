@@ -74,6 +74,7 @@ const els = {
   totalCountMeta: document.getElementById("total-count-meta"),
   indexUpdatedAt: document.getElementById("index-updated-at"),
   categoryTabs: Array.from(document.querySelectorAll(".category-tab")),
+  categoryNav: document.querySelector(".category-tabs"),
   searchBox: document.querySelector(".search-box"),
   searchInput: document.getElementById("search-input"),
   searchClear: document.getElementById("search-clear"),
@@ -293,7 +294,15 @@ function createCaseCard(record, index) {
   checkLink.href = caseHref(record.id, true);
   checkLink.setAttribute("aria-label", `只看查核卡：${record.title}`);
   checkLink.setAttribute("aria-haspopup", "dialog");
-  checkLink.append(createLucideIcon("shield-check"), "查核卡");
+  const checkIcon = createLucideIcon("shield-check");
+  checkLink.append(checkIcon, "查核卡");
+  // One replay per pointer entry (not per mousemove); keyboard users get it too.
+  checkLink.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") animateShield(checkIcon);
+  });
+  checkLink.addEventListener("focus", () => {
+    if (checkLink.matches(":focus-visible")) animateShield(checkIcon);
+  });
   footer.appendChild(checkLink);
 
   const videoUrl = safeHttpUrl(record.video_url);
@@ -319,7 +328,7 @@ function createCaseCard(record, index) {
         (!link && !window.getSelection()?.isCollapsed)) return;
     event.preventDefault();
     (link || articleLink).focus({ preventScroll: true });
-    openCaseModal(record.id, { checkOnly: link === checkLink });
+    openCaseModal(record.id, { checkOnly: link === checkLink, trigger: card });
   });
   articleLink.addEventListener("keydown", (event) => {
     if (event.key === " ") {
@@ -328,11 +337,91 @@ function createCaseCard(record, index) {
     }
   });
 
+  bindDirectionalShadow(card);
   return card;
 }
 
-function renderCases() {
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const motionEase = "cubic-bezier(0.22, 1, 0.36, 1)";
+const canMove = () => !motionPreference.matches && typeof Element.prototype.animate === "function";
+const visibleRect = (r) => r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+
+// 19: translate the entire card, including its border, and keep the shadow attached.
+function bindDirectionalShadow(card) {
+  let frame = 0, rect, point;
+  const reset = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    rect = null;
+    card.classList.remove("has-directional-shadow");
+    for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) {
+      card.style.removeProperty(property);
+    }
+  };
+  const apply = () => {
+    frame = 0;
+    if (!rect || !point || !canMove()) return;
+    const clamp = value => Math.max(-1, Math.min(1, value));
+    const x = clamp((point.x - rect.left - rect.width / 2) / (rect.width / 2));
+    const y = clamp((point.y - rect.top - rect.height / 2) / (rect.height / 2));
+    // One frame update, no layout resizing: the border travels with the surface.
+    card.style.setProperty("--card-x", `${(x * 5).toFixed(2)}px`);
+    card.style.setProperty("--card-y", `${(y * 3).toFixed(2)}px`);
+    card.style.setProperty("--shadow-x", `${(-x * 9).toFixed(2)}px`);
+    card.style.setProperty("--shadow-y", `${(-y * 7).toFixed(2)}px`);
+  };
+  const move = event => {
+    if (event.pointerType !== "mouse" || !canMove()) return;
+    if (!rect) {
+      const bounds = card.getBoundingClientRect();
+      rect = {left:bounds.left+scrollX,top:bounds.top+scrollY,width:bounds.width,height:bounds.height};
+      card.classList.add("has-directional-shadow");
+    }
+    point = {x:event.pageX,y:event.pageY};
+    if (!frame) frame = requestAnimationFrame(apply);
+  };
+  card.addEventListener("pointerenter", move);
+  card.addEventListener("pointermove", move, {passive:true});
+  card.addEventListener("pointerleave", reset);
+  card.addEventListener("pointercancel", reset);
+}
+let cardGhosts = new Set();
+function clearCardGhosts() {
+  for (const ghost of cardGhosts) ghost.remove();
+  cardGhosts.clear();
+}
+function animateRemoval(card, rect) {
+  const ghost = card.cloneNode(true);
+  ghost.classList.add("case-card--ghost");
+  // The fixed ghost already starts at the translated visual rectangle.
+  ghost.classList.remove("has-directional-shadow");
+  for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) ghost.style.removeProperty(property);
+  ghost.setAttribute("aria-hidden", "true");
+  ghost.inert = true;
+  Object.assign(ghost.style, {position:"fixed", top:rect.top+"px", left:rect.left+"px",
+    width:rect.width+"px", height:rect.height+"px", margin:"0", zIndex:"3"});
+  document.body.append(ghost);
+  cardGhosts.add(ghost);
+  const animation = ghost.animate([
+    {opacity:1, transform:"translateY(0) scale(1)"},
+    {opacity:0, transform:"translateY(-7px) scale(.975)"}
+  ], {duration:180, easing:"ease-out"});
+  animation.finished.catch(()=>{}).finally(()=>{ghost.remove(); cardGhosts.delete(ghost)});
+}
+function renderCases({animate = false} = {}) {
   const filtered = getFilteredCases();
+  const moving = animate && canMove();
+  clearCardGhosts();
+  const before = new Map();
+  if (moving) {
+    const remaining = new Set(filtered.map(record => record.id));
+    for (const card of els.casesGrid.children) {
+      const rect = card.getBoundingClientRect();
+      before.set(card.dataset.caseId, rect);
+      if (!remaining.has(card.dataset.caseId) && visibleRect(rect)) animateRemoval(card, rect);
+    }
+  }
+  els.casesGrid.classList.toggle("motion-layout", moving);
   els.casesGrid.replaceChildren();
   els.casesGrid.classList.toggle("is-searching", Boolean(state.query.trim()));
 
@@ -347,6 +436,24 @@ function renderCases() {
       fragment.appendChild(createCaseCard(record, index));
     });
     els.casesGrid.appendChild(fragment);
+    if (moving) {
+      let incomingIndex = 0;
+      for (const card of els.casesGrid.children) {
+        const rect = card.getBoundingClientRect();
+        if (!visibleRect(rect)) continue;
+        const previous = before.get(card.dataset.caseId);
+        if (previous && visibleRect(previous)) {
+          const dx = previous.left - rect.left, dy = previous.top - rect.top;
+          if (Math.abs(dx) + Math.abs(dy) > 1) {
+            card.animate([{transform:`translate(${dx}px, ${dy}px)`},{transform:"none"}],
+              {duration:380,easing:motionEase});
+          }
+        } else {
+          card.animate([{opacity:0,transform:"translateY(14px) scale(.985)"},{opacity:1,transform:"none"}],
+            {duration:310,delay:Math.min(incomingIndex++,4)*25,easing:motionEase,fill:"backwards"});
+        }
+      }
+    }
   }
 
   const keyword = state.query.trim();
@@ -356,14 +463,33 @@ function renderCases() {
     : `顯示 ${filtered.length} / ${state.cases.length} 筆（${scope}）`;
 }
 
+let tabIndicator;
+function syncTabIndicator() {
+  const nav = els.categoryNav;
+  const active = els.categoryTabs.find(tab=>tab.classList.contains("is-active"));
+  if (!nav || !active) return;
+  if (!tabIndicator) {
+    tabIndicator = document.createElement("span");
+    tabIndicator.className = "category-indicator";
+    tabIndicator.setAttribute("aria-hidden","true");
+    nav.appendChild(tabIndicator);
+    nav.classList.add("has-indicator");
+  }
+  const inset = 6;
+  tabIndicator.style.setProperty("--indicator-x", `${active.offsetLeft + inset}px`);
+  tabIndicator.style.setProperty("--indicator-y", `${active.offsetTop + active.offsetHeight - 2}px`);
+  tabIndicator.style.setProperty("--indicator-width", `${Math.max(0,active.offsetWidth-inset*2)}px`);
+}
 function setActiveCategory(category) {
+  const oldCategory = state.activeCategory;
   state.activeCategory = CATEGORIES.includes(category) ? category : "全部";
   for (const tab of els.categoryTabs) {
     const isActive = tab.dataset.category === state.activeCategory;
     tab.classList.toggle("is-active", isActive);
     tab.setAttribute("aria-pressed", String(isActive));
   }
-  renderCases();
+  syncTabIndicator();
+  renderCases({animate: oldCategory !== state.activeCategory});
 }
 
 const URL_PATTERN = /(https?:\/\/[A-Za-z0-9\-._~:/?#[\]@!$&()*+,;=%]+)/g;
@@ -602,29 +728,144 @@ function setReaderView(record, checkOnly) {
   window.requestAnimationFrame(updateReadingProgress);
 }
 
-function openCaseModal(caseId, { checkOnly = false, syncUrl = true } = {}) {
+let readerOrigin = null;
+let readerMotion = null;
+let readerClosing = false;
+function readerTransform(origin) {
+  if (!origin?.isConnected) return "translateY(14px) scale(.98)";
+  const source = origin.getBoundingClientRect();
+  const target = els.dialog.getBoundingClientRect();
+  if (!visibleRect(source) || !target.width || !target.height) return "translateY(14px) scale(.98)";
+  const clamp = (v, max) => Math.max(-max, Math.min(max,v));
+  const x = clamp(source.left+source.width/2-target.left-target.width/2, innerWidth*.42);
+  const y = clamp(source.top+source.height/2-target.top-target.height/2, innerHeight*.42);
+  const sx = Math.max(.52,Math.min(.95,source.width/target.width));
+  const sy = Math.max(.42,Math.min(.97,source.height/target.height));
+  return `translate(${x}px,${y}px) scale(${sx},${sy})`;
+}
+function playReaderMotion(frames, options) {
+  els.dialog.classList.add("motion-compositing");
+  const motion = els.dialog.animate(frames, options);
+  readerMotion = motion;
+  motion.finished.catch(() => {}).then(() => {
+    if (readerMotion === motion) els.dialog.classList.remove("motion-compositing");
+  });
+  return motion;
+}
+function animateReaderOpen() {
+  if (!canMove()) return;
+  readerMotion?.cancel();
+  // Only compositor-friendly properties change; the panel is laid out once.
+  const originTransform = readerTransform(readerOrigin);
+  playReaderMotion([
+    {transform:originTransform,opacity:.36},
+    {transform:"none",opacity:1}
+  ], {duration:370,easing:motionEase});
+}
+// Shared shield-outline then checkmark motion, with precise retriggering.
+const shieldMotions = new WeakMap();
+function animateShield(icon, delay = 0) {
+  if (!icon || !canMove()) return;
+  shieldMotions.get(icon)?.forEach(animation => animation.cancel());
+  const motions = Array.from(icon.querySelectorAll("path"), (path, index) => {
+    path.setAttribute("pathLength", "1");
+    return path.animate([
+      {strokeDasharray:"1 1",strokeDashoffset:1},
+      {strokeDasharray:"1 1",strokeDashoffset:0}
+    ], {
+      duration:index ? 200 : 300,
+      delay:delay + (index ? 180 : 0),
+      easing:"ease-out",
+      fill:"backwards"
+    });
+  });
+  shieldMotions.set(icon, motions);
+}
+function animateVerifiedMark(delay = 0) {
+  if (!els.dialogVerified.hidden) animateShield(els.dialogVerified.querySelector("svg"), delay);
+}
+function animateReaderView(record, checkOnly) {
+  const before = new Map();
+  if (canMove()) for (const child of els.dialogBody.children) {
+    if (!child.hidden) before.set(child,child.getBoundingClientRect());
+  }
+  setReaderView(record,checkOnly);
+  if (!canMove()) return;
+  const area = els.dialogBody.getBoundingClientRect();
+  let order = 0;
+  for (const child of els.dialogBody.children) {
+    if (child.hidden) continue;
+    const now = child.getBoundingClientRect();
+    if (now.bottom < area.top || now.top > area.bottom) continue;
+    const prior = before.get(child);
+    const delta = prior ? prior.top-now.top : 16;
+    if (Math.abs(delta) < 2 && prior) continue;
+    const from = Math.max(-46,Math.min(46,delta));
+    child.animate([{transform:`translateY(${from}px)`,opacity:prior && Math.abs(delta)<60 ? .85 : .25},
+      {transform:"none",opacity:1}],
+      {duration:300,delay:Math.min(order++,3)*18,easing:motionEase,fill:"backwards"});
+  }
+}
+function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = null } = {}) {
   const record = state.cases.find((item) => item.id === caseId);
   if (!record) {
     showMissingCaseBanner(caseId);
     return;
   }
   hideMissingCaseBanner();
+  if (readerClosing) {
+    readerClosing = false;
+    readerMotion?.cancel();
+    els.dialog.classList.remove("motion-closing");
+  }
+  const opening = !els.dialog.open;
+  if (opening) readerOrigin = trigger;
   state.activeCaseId = record.id;
   state.storyScroll = 0;
   populateDialog(record);
   if (syncUrl) {
     history.pushState({ fromCaseList: true }, "", caseHref(caseId, checkOnly));
   }
-  if (!els.dialog.open) els.dialog.showModal();
+  if (opening) {
+    els.dialog.classList.toggle("motion-reader", canMove());
+    els.dialog.showModal();
+  }
   setReaderView(record, checkOnly);
+  if (opening) animateReaderOpen();
+  beginEditorialHighlights();
+  // Do not redraw SVG strokes while the large reader is moving.
+  animateVerifiedMark(opening ? 380 : 0);
 }
 
 function closeCaseModal() {
-  if (els.dialog.open) els.dialog.close();
+  if (!els.dialog.open || readerClosing) return;
+  if (!canMove()) { els.dialog.close(); return; }
+  // Close smoothly even if the opening animation has not finished.
+  const style = getComputedStyle(els.dialog);
+  const current = {transform:style.transform,opacity:style.opacity};
+  readerMotion?.cancel();
+  const destination = readerTransform(readerOrigin);
+  // Stop any pending shield draw before the full-panel animation.
+  shieldMotions.get(els.dialogVerified.querySelector("svg"))?.forEach(animation => animation.cancel());
+  readerClosing = true;
+  els.dialog.classList.add("motion-closing");
+  const exit = playReaderMotion([current,
+    {transform:destination,opacity:.18}], {duration:280,easing:"cubic-bezier(.4,0,.7,1)",fill:"forwards"});
+  exit.finished.catch(()=>{}).then(()=>{
+    if (readerClosing && readerMotion===exit && els.dialog.open) {
+      els.dialog.close();
+      exit.cancel();
+    }
+  });
 }
 
 function handleDialogClose() {
   if (els.dialog.open) return;
+  readerClosing = false;
+  readerMotion?.cancel();
+  els.dialog.classList.remove("motion-reader","motion-closing","motion-compositing");
+  readerOrigin = null;
+  resetEditorialHighlights();
   state.activeCaseId = null;
   document.title = homeTitle;
   resetCopyButton();
@@ -645,13 +886,79 @@ function syncReaderFromUrl() {
   }
 }
 
+// 09: remove the clear control only after it has faded, while updating results immediately.
+let clearMotion = null;
 function syncSearchState() {
   const hasValue = state.query.length > 0;
-  els.searchClear.hidden = !hasValue;
+  const button = els.searchClear;
   els.searchBox?.classList.toggle("has-value", hasValue);
+  clearMotion?.cancel();
+  clearMotion = null;
+  if (hasValue) {
+    const entering = button.hidden || button.disabled;
+    button.hidden = false;
+    button.disabled = false;
+    button.removeAttribute("aria-hidden");
+    if (entering && canMove()) {
+      clearMotion = button.animate([{opacity:0,transform:"scale(.72) rotate(-30deg)"},
+        {opacity:1,transform:"none"}], {duration:205,easing:motionEase});
+    }
+    return;
+  }
+  if (button.hidden) return;
+  button.disabled = true;
+  button.setAttribute("aria-hidden","true");
+  if (!canMove()) { button.hidden = true; return; }
+  const exit = button.animate([{opacity:1,transform:"none"},
+    {opacity:0,transform:"scale(.65) rotate(35deg)"}],
+    {duration:190,easing:"ease-in",fill:"forwards"});
+  clearMotion = exit;
+  exit.finished.then(() => {
+    if (clearMotion !== exit) return;
+    button.hidden = true;
+    exit.cancel();
+    clearMotion = null;
+  }).catch(() => {});
+}
+
+// 11/13: editorial strokes reveal only when the relevant headings are read.
+let editorialObserver = null;
+function resetEditorialHighlights() {
+  editorialObserver?.disconnect();
+  editorialObserver = null;
+  els.dialogBody.classList.remove("editorial-motion");
+  els.dialogBody.querySelectorAll(".editorial-revealed").forEach(el=>el.classList.remove("editorial-revealed"));
+}
+function beginEditorialHighlights() {
+  resetEditorialHighlights();
+  if (!canMove() || !("IntersectionObserver" in window)) return;
+  const targets = els.dialogBody.querySelectorAll("#heading-evidence,.compare-panel__header");
+  els.dialogBody.classList.add("editorial-motion");
+  const observe = () => {
+    if (!els.dialog.open || readerClosing || !els.dialogBody.classList.contains("editorial-motion")) return;
+    editorialObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.closest(".compare-panel")?.classList.add("editorial-revealed");
+        entry.target.classList.add("editorial-revealed");
+        editorialObserver?.unobserve(entry.target);
+      }
+    }, {root:els.dialogBody,threshold:0.45});
+    targets.forEach(target=>editorialObserver.observe(target));
+  };
+  if (readerMotion?.playState === "running") readerMotion.finished.then(observe).catch(()=>{});
+  else observe();
 }
 
 function bindEvents() {
+  syncTabIndicator();
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(syncTabIndicator);
+    observer.observe(els.categoryNav);
+    els.categoryTabs.forEach(tab=>observer.observe(tab));
+  }
+  document.fonts?.ready.then(syncTabIndicator);
+  window.addEventListener("resize",syncTabIndicator,{passive:true});
   for (const tab of els.categoryTabs) {
     tab.addEventListener("click", () => {
       setActiveCategory(tab.dataset.category || "全部");
@@ -659,17 +966,18 @@ function bindEvents() {
   }
 
   els.searchInput.addEventListener("input", () => {
+    const clearing = Boolean(state.query) && !els.searchInput.value;
     state.query = els.searchInput.value;
     syncSearchState();
-    renderCases();
+    renderCases({animate:clearing});
   });
 
   els.searchClear.addEventListener("click", () => {
     state.query = "";
     els.searchInput.value = "";
+    els.searchInput.focus({preventScroll:true});
     syncSearchState();
-    els.searchInput.focus();
-    renderCases();
+    renderCases({animate:true});
   });
 
   els.resetFiltersBtn.addEventListener("click", () => {
@@ -685,11 +993,14 @@ function bindEvents() {
   });
 
   els.dialogCloseBtn.addEventListener("click", closeCaseModal);
+  els.dialog.addEventListener("cancel",event=>{
+    if (canMove()) {event.preventDefault(); closeCaseModal();}
+  });
   els.dialogView.addEventListener("click", () => {
     const record = state.cases.find((item) => item.id === state.activeCaseId);
     if (!record) return;
     if (!state.checkOnly) state.storyScroll = els.dialogBody.scrollTop;
-    setReaderView(record, !state.checkOnly);
+    animateReaderView(record, !state.checkOnly);
     history.replaceState(history.state, "", caseHref(record.id, state.checkOnly));
   });
   window.addEventListener("popstate", syncReaderFromUrl);
@@ -719,31 +1030,34 @@ function bindEvents() {
     state.copyResetTimer = window.setTimeout(resetCopyButton, 2200);
   });
 
-  // Back-to-top button visibility.
+  // 10/15: scroll-state updates only on threshold changes; no per-frame layout writes.
   if (els.backToTop) {
-    window.addEventListener(
-      "scroll",
-      () => {
-        els.backToTop.hidden = window.scrollY < 480;
-      },
-      { passive: true },
-    );
+    const home = document.querySelector(".masthead__home-link");
+    const syncBackToTop = () => {
+      const show = window.scrollY >= 480;
+      if (!show && document.activeElement === els.backToTop) home?.focus({preventScroll:true});
+      els.backToTop.classList.toggle("is-visible", show);
+    };
+    syncBackToTop();
+    els.backToTop.hidden = false;
+    window.addEventListener("scroll", syncBackToTop, {passive:true});
     els.backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "auto" });
+      home?.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:canMove() ? "smooth" : "instant"});
     });
   }
-
-  // Stuck shadow state on sticky controls bar via IntersectionObserver.
-  if (els.controlsSentinel && els.controlsBar && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          els.controlsBar.classList.toggle("is-stuck", !entry.isIntersecting);
-        }
-      },
-      { threshold: [1] },
-    );
-    observer.observe(els.controlsSentinel);
+  if (els.controlsSentinel && els.controlsBar) {
+    const syncCompact = (top) => els.controlsBar.classList.toggle("is-stuck", top < 0);
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) syncCompact(entry.boundingClientRect.top);
+      }, {threshold:[0,1]});
+      observer.observe(els.controlsSentinel);
+    } else {
+      const sync = () => syncCompact(els.controlsSentinel.getBoundingClientRect().top);
+      window.addEventListener("scroll",sync,{passive:true});
+      sync();
+    }
   }
 
   // Convenience shortcut: press "/" outside inputs to jump to search.
@@ -795,6 +1109,7 @@ async function loadCases() {
     }
 
     updateCategoryCounts();
+    syncTabIndicator();
     renderCases();
 
     for (const control of controls) control.disabled = false;
