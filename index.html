@@ -63,6 +63,7 @@
           (mode === "system" &&
             window.matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.switchState = dark ? "dark" : "light";
         document.documentElement.dataset.themeMode = mode;
       })();
     </script>
@@ -84,24 +85,17 @@
           <span>繁體中文 · 人工稽核案例庫</span>
           <span class="masthead__dot" aria-hidden="true">·</span>
           <span id="total-count-meta" class="mono">載入中…</span>
-          <div class="theme-controls" role="group" aria-label="閱讀主題">
-            <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="false" aria-label="淺色主題">
-              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-              </svg>
-              <span>淺色</span>
+          <div class="hybrid-controls" role="group" aria-label="閱讀主題">
+            <button type="button" class="hybrid-toggle" role="switch" id="theme-toggle" data-switch aria-checked="false" aria-label="深色主題" title="拖曳滑塊，或點擊左半／右半選擇主題">
+              <svg class="lucide hybrid-track-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              <svg class="lucide hybrid-track-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <span class="hybrid-thumb">
+                <svg class="lucide thumb-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                <svg class="lucide thumb-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              </span>
             </button>
-            <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false" aria-label="深色主題">
-              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg>
-              <span>深色</span>
-            </button>
-            <button type="button" class="theme-option" data-theme-choice="system" aria-pressed="true" aria-label="跟隨系統主題">
-              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8m-4-4v4" />
-                <g class="theme-system-sun"><circle cx="12" cy="10" r="2.2" /><path d="M12 5.5v1m0 7v1M7.5 10h1m7 0h1" /></g>
-                <path class="theme-system-moon" d="M11.5 6.4a3.8 3.8 0 1 0 4.1 5.3 4 4 0 0 1-4.1-5.3Z" />
-              </svg>
-              <span>系統</span>
+            <button type="button" class="hybrid-system" id="theme-system-btn" data-system aria-pressed="true" aria-label="跟隨系統主題">
+              <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/><g class="theme-system-sun"><circle cx="12" cy="10" r="2.2"/><path d="M12 5.5v1m0 7v1M7.5 10h1m7 0h1"/></g><path class="theme-system-moon" d="M11.5 6.4a3.8 3.8 0 1 0 4.1 5.3 4 4 0 0 1-4.1-5.3Z"/></svg>
             </button>
           </div>
         </div>
