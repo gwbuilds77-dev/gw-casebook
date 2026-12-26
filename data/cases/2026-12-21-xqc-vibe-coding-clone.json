@@ -2,12 +2,12 @@
   "id": "xqc-vibe-coding-clone",
   "date": "2026-12-21",
   "category": "程式與開發",
-  "title": "一年手作的遊戲，百萬實況主用 AI複製給幾十萬人看——原作者發文回應...",
-  "claim_summary": "xQc 自 2026-12-08 起每天直播 vibe coding 做遊戲；12-21 直播打開未上市獨立遊戲《Basement to the Sky》的 Steam 頁面，約 20 分鐘用 AI 做出同類寶特瓶火箭遊戲 Bottleworks。原作者 June（Orange3000K）做了一年多，公開抗議並要求標註來源，未獲回覆。",
-  "evidence_quote_and_data": "原文：\"OK, but, what if I stole this guy's game? I would feel terrible about it.\"（xQc 直播原話）；原作者：\"Doing that essentially broadcasts to a huge number of people that my game can be easily copied with AI\"。xQc Twitch 追蹤 1,273 萬；原作預計 2027 年 4–6 月上市。佐證查證：https://outsidergaming.com/xqc-basement-to-the-sky/ （回放錄影確認工具為 OpenAI Codex，非多家媒體報導的 Claude；直播畫面用量統計 ChatGPT 約 24,932 美元、Claude 約 8,247 美元，未分專案）。",
+  "title": "一年手作的遊戲，百萬實況主用 AI 複製——原作者在聊天室回應了...",
+  "claim_summary": "xQc 自 2026-12-08 起每天直播 vibe coding 做遊戲；12-21 直播打開未上市獨立遊戲《Basement to the Sky》的 Steam 頁面，約 3 小時 17 分看到原作、3 小時 28 分開始下指令，約 20 分鐘後用 AI 做出同類寶特瓶火箭遊戲 Bottleworks。原作者 June（Orange3000K）做了一年多，公開抗議並要求標註來源；xQc 當天早上已在 Twitch 聊天室公開回應，是否回覆私訊與媒體電郵是另外兩件事。",
+  "evidence_quote_and_data": "原文：\"OK, but, what if I stole this guy's game? I would feel terrible about it.\"（xQc 直播原話）；原作者：\"Doing that essentially broadcasts to a huge number of people that my game can be easily copied with AI\"。xQc Twitch 追蹤 1,273 萬（追蹤數無法證實當下觀眾數，勿寫觀眾人數）；Outsider Gaming 2026-12-22 刊出、23 日更正：「He had already responded in his Twitch chat that morning.」依回看紀錄約 3 小時 17 分看到原作、3 小時 28 分開始下指令；開發者試玩頁另有「AI Assisted Sounds」標示，手寫架構敘述不宜擴大為所有素材均手作；原作預計 2027 年 4–6 月上市。佐證查證：https://outsidergaming.com/xqc-basement-to-the-sky/ （回放錄影確認工具為 OpenAI Codex，非多家媒體報導的 Claude；直播畫面用量統計 ChatGPT 約 24,932 美元、Claude 約 8,247 美元，未分專案）。",
   "dumb_approach": "以為「不發布就沒事」，把別人的未上市作品當直播素材當場複製；或反過來，以為放免費 demo 只有行銷好處、沒有複製風險。",
   "smart_takeaway": "複製概念前先取得原作者同意或至少公開標註來源；獨立開發者放 demo 前評估複製風險，核心玩法揭露程度要取捨，上市時程與願望清單基本盤先建立。查核時連工具歸屬都要對照原始畫面，媒體轉述會錯。",
-  "limitations_and_risks": "xQc 表示不會發布 Bottleworks，無證據顯示他把原作美術／程式碼餵給 AI，遊戲點子本身不受著作權保護；願望清單僅「小幅上升」為作者自述。xQc 隔天仍繼續擴充該複製品（新地點、燃料實驗室、登月任務）。",
+  "limitations_and_risks": "xQc 表示不會發布 Bottleworks，無證據顯示他把原作美術／程式碼餵給 AI，遊戲點子本身不受著作權保護；願望清單僅「小幅上升」為作者自述；公開聊天回應、回覆私訊、回覆媒體電郵是三件事，勿混寫回應狀態；未直接回看完整實況。xQc 隔天仍繼續擴充該複製品（新地點、燃料實驗室、登月任務）。",
   "source_url": "https://store.steampowered.com/news/group/9869/view/431946223142832116",
   "source_label": "IGN 報導（訪問原作者）",
   "verified_date": "2026-12-24",
@@ -46,7 +46,7 @@
     },
     {
       "type": "paragraph",
-      "text": "聊天室刷「do it」，他就進了 AI 編輯器。大約 **20 分鐘**後，一款同樣在工作檯上組寶特瓶火箭、發射升空的遊戲跑起來了，AI 把它取名為 Bottleworks。隔天他說**不會發布它**，但同一場直播又繼續加了新地點、燃料實驗室和登月任務。"
+      "text": "聊天室刷「do it」，他就進了 AI 編輯器。依回看紀錄，他約在直播 3 小時 17 分看到原作、3 小時 28 分開始下指令，大約 **20 分鐘**後，一款同樣在工作檯上組寶特瓶火箭、發射升空的遊戲跑起來了，AI 把它取名為 Bottleworks。隔天他說**不會發布它**，但同一場直播又繼續加了新地點、燃料實驗室和登月任務。"
     },
     {
       "type": "heading",
@@ -54,7 +54,7 @@
     },
     {
       "type": "paragraph",
-      "text": "原作者 June（Orange3000K），25 歲，2024 年 9 月休學做遊戲，《Basement to the Sky》做了**一年多**，預計 2027 年 4 到 6 月上市。他在 Reddit 公開寫道自己「really disappointed and stressed out」，並寄信、傳訊息給 xQc，只要求至少提一下原作、給個 shoutout——到 IGN 截稿時**沒有回音**。他真正怕的不是 xQc 發布（他也認為不太可能），而是示範效應："
+      "text": "原作者 June（Orange3000K），25 歲，2024 年 9 月休學做遊戲，《Basement to the Sky》做了**一年多**，預計 2027 年 4 到 6 月上市。他在 Reddit 公開寫道自己「really disappointed and stressed out」，並寄信、傳訊息給 xQc，只要求至少提一下原作、給個 shoutout。xQc 當天早上已在 Twitch 聊天室公開回應——但回應聊天室、回覆原作者私訊、回覆媒體電郵是三件事，不能混寫回應狀態。他真正怕的不是 xQc 發布（他也認為不太可能），而是示範效應："
     },
     {
       "type": "quote",
@@ -78,7 +78,7 @@
     },
     {
       "type": "paragraph",
-      "text": "只要觀眾裡有一個人把複製品先上架 Steam，他一年多的作品就可能在上市前被自己的影子攔截。xQc 的回應是：他**沒把原作的檔案或美術餵給 AI**，是用自己的話描述概念；他還反咬原作抄《Kerbal Space Program》。原作者承認遊戲後段的引擎火箭受 KSP 啟發、也公開說過，但相似之處僅止於此。"
+      "text": "只要觀眾裡有一個人把複製品先上架 Steam，他一年多的作品就可能在上市前被自己的影子攔截。xQc 的回應是：他**沒把原作的檔案或美術餵給 AI**，是用自己的話描述概念；他還反咬原作抄《Kerbal Space Program》。原作者承認遊戲後段的引擎火箭受 KSP 啟發、也公開說過，但相似之處僅止於此。也要分清：他的試玩頁標有「AI Assisted Sounds」，手寫架構不等於所有素材都手作。"
     },
     {
       "type": "heading",
@@ -94,7 +94,7 @@
     },
     {
       "type": "paragraph",
-      "text": "所以這篇的結論不是「他犯法」，而是**成本結構變了**：過去複製一款遊戲要幾個月，現在 **20 分鐘**、當著幾十萬人。對獨立開發者來說，demo 從行銷工具變成風險來源，已經有人因此考慮上市前不公開。這是 vibe coding 熱潮底下，真正值得記下來的一課。"
+      "text": "所以這篇的結論不是「他犯法」，而是**成本結構變了**：過去複製一款遊戲要幾個月，現在下指令後約 **20 分鐘**、當著直播聊天室。對獨立開發者來說，demo 從行銷工具變成風險來源，已經有人因此考慮上市前不公開。這是 vibe coding 熱潮底下，真正值得記下來的一課。"
     }
   ]
 }

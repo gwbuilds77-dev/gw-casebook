@@ -2,12 +2,12 @@
   "id": "norse-eu261-chatgpt",
   "date": "2026-07-22",
   "category": "其他",
-  "title": "他用這招跟挪威航空耗 11 個月，25 美元餐券變 4,760 美元匯款",
+  "title": "他用這招跟 Norse Atlantic 耗 11 個月，25 美元餐券變 4,760 美元匯款",
   "claim_summary": "2025 年 8 月，Ipeirotis 一家四口搭 Norse Atlantic 從奧斯陸飛紐約，班機因技術問題延誤過夜，航空公司只給 25 美元餐券。他用 ChatGPT Pro 當「沒請的律師」，從歐盟 EU261 法規、挪威申訴機構一路打到挪威調解法院，11 個月後收到 4,760.36 美元匯款，全程沒請律師、沒給索賠代辦抽成。",
-  "evidence_quote_and_data": "原文：\"Norse offered a $25 refreshment card and then ignored our claims.\"；\"Eleven months later, Norse wired $4,760.36.\"定額賠償每人 600 歐元 × 4 人 = 2,400 歐元；照顧費用申訴機構裁定 6,240 挪威克朗；索賠代辦要抽 35%、上法院 50%，他改找法規固定費用的當地代表，2,690 克朗（約 270 美元）。作者自評：\"ChatGPT-Pro did not win the case; the merits and Norse's own silence did that.\"",
+  "evidence_quote_and_data": "原文：\"Norse offered a $25 refreshment card and then ignored our claims.\"；\"Eleven months later, Norse wired $4,760.36.\"中間階段（2026-04-23 申訴機構裁定）：定額賠償每人 600 歐元 × 4 人 = 2,400 歐元、照顧費用 6,240 挪威克朗；最後匯款 4,760.36 美元為 2026-07-14 入帳，兩者分列勿混。索賠代辦要抽 35%、上法院 50%，他改找法規固定費用的當地代表，2,690 克朗（約 270 美元）。作者自評：\"ChatGPT-Pro did not win the case; the merits and Norse's own silence did that.\"",
   "dumb_approach": "收到餐券就認了，或申訴被裝死幾週就放棄；把賠償與住宿餐費混成一筆亂 claim；找抽成 35–50% 的索賠代辦，把一半賠償送人；拿到申訴機構「建議」就以為贏了、坐等支票。",
   "smart_takeaway": "先問 AI「我到底有什麼權利」，再自己去官方頁面驗證法規適用範圍；把定額賠償和照顧費用拆成兩件分開申請、附對應條文；申訴被裝死就往有強制力的下一級走（申訴機構→調解法院）；金額、案號、期限、利息全部算到小數點；和解時白紙黑字寫「部分付款、保留利息」，錢入帳才撤案。",
-  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證。ChatGPT 用的是付費 Pro 版；全程 11 個月，AI 沒有縮短任何等待；挪威允許外國人自行代表、又有固定費用代表制度，換國家條件可能完全不同；作者是電腦科學教授，查證能力遠高於一般人，且他明說這不是法律建議。",
+  "limitations_and_risks": "數據為作者自述，未經第三方獨立驗證；本篇只比對自述，不判定法律效力或可求償額。ChatGPT 用的是付費 Pro 版；全程 11 個月，AI 沒有縮短任何等待；挪威允許外國人自行代表、又有固定費用代表制度，換國家條件可能完全不同；作者是電腦科學教授，查證能力遠高於一般人，且他明說這不是法律建議。",
   "source_url": "https://www.behind-the-enemy-lines.com/2026/07/the-lawyer-i-never-hired-how-chatgpt.html",
   "source_label": "Panos Ipeirotis 部落格（自報）",
   "verified_date": "2026-12-25",
@@ -69,7 +69,7 @@
     },
     {
       "type": "paragraph",
-      "text": "AI 知道。下一站是 Transportklagenemnda，挪威的航空乘客申訴機構。他連名字都沒聽過。AI 告訴他要上傳什麼、怎麼寫，連挪威文授權書都逐欄帶他填。Norse 繼續裝死，連機構要求它證明不可抗力都不回——結果正如 AI 預測：**不抗辯，申訴內容就被當成正確**。2026 年 4 月 23 日，機構裁定：無不可抗力，建議 Norse 付 2,400 歐元賠償加 6,240 克朗照顧費用。"
+      "text": "AI 知道。下一站是 Transportklagenemnda，挪威的航空乘客申訴機構。他連名字都沒聽過。AI 告訴他要上傳什麼、怎麼寫，連挪威文授權書都逐欄帶他填。Norse 繼續裝死，連機構要求它證明不可抗力都不回——結果正如 AI 預測：**不抗辯，申訴內容就被當成正確**。2026 年 4 月 23 日，機構裁定：無不可抗力，建議 Norse 付 2,400 歐元賠償加 6,240 克朗照顧費用——這是中間階段的裁定金額，跟最後入帳的匯款是兩筆帳，分開看。"
     },
     {
       "type": "paragraph",
@@ -93,7 +93,7 @@
     },
     {
       "type": "paragraph",
-      "text": "2026 年 7 月 14 日，匯款入帳：**4,760.36 美元**。25 美元餐券，變成 4,760 美元匯款，歷時 11 個月。"
+      "text": "2026 年 7 月 14 日，他自述匯款入帳：**4,760.36 美元**（「On July 14, 2026, the wire landed.」）。25 美元餐券，變成 4,760 美元匯款，歷時 11 個月。"
     },
     {
       "type": "heading",

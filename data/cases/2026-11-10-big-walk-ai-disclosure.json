@@ -2,9 +2,9 @@
   "id": "big-walk-ai-disclosure",
   "date": "2026-11-10",
   "category": "程式與開發",
-  "title": "Unity 工程師說做不到，LLM 用 10 行程式碼解掉——然後 19 位評審拒絕投票",
-  "claim_summary": "《Untitled Goose Game》團隊 House House 坦承《Big Walk》開發後段用 LLM 查技術問題與修 bug，估計與 AI 有關的程式碼「遠低於 0.1%」，其他環節未用生成式 AI；但 2027 IGF 共 19 位評審聯名表示拒投任何用過生成式 AI 的遊戲，團隊被迫公開說明並道歉。",
-  "evidence_quote_and_data": "原文：\"we'd estimate that well under 0.1% of Big Walk's code had anything to do with this usage, and generative AI was not used in any other context when making the game.\"；\"This made our game run 50% slower for around 20 seconds at sunrise and sunset.\"；\"we were able to speak directly to an engineer at Unity, who asked around and ultimately concluded that what we wanted wasn't possible. Finally, we posed the question to an LLM chatbot... This fix represented about 10 lines of code inside URP.\"；\"Big Walk was developed without an internal AI usage policy in place, and we consider that lack of policy a failure.\"佐證：https://www.nintendolife.com/news/2026/11/big-walk-devs-issue-statement-over-ai-usage 數據為作者自報，未經第三方獨立驗證。",
+  "title": "只改了約 10 行程式，19 位評審卻公開表態——Big Walk 怎麼了？",
+  "claim_summary": "《Untitled Goose Game》團隊 House House 坦承《Big Walk》開發後段用 LLM 查技術問題與修 bug，團隊自估與 AI 有關的程式碼「遠低於 0.1%」，其他環節未用生成式 AI；但 2027 IGF 共 19 位評審公開表態不願投票給用過生成式 AI 的作品（無法證明特定遊戲實際少了 19 票），團隊被迫公開說明並道歉。",
+  "evidence_quote_and_data": "原文：\"we'd estimate that well under 0.1% of Big Walk's code had anything to do with this usage, and generative AI was not used in any other context when making the game.\"；\"This made our game run 50% slower for around 20 seconds at sunrise and sunset.\"；\"we were able to speak directly to an engineer at Unity, who asked around and ultimately concluded that what we wanted wasn't possible. Finally, we posed the question to an LLM chatbot... \"we had to modify the suggestion extensively\"；\"This fix represented about 10 lines of code inside URP.\"（模型提出方向，團隊大幅修改後完成的修正約 10 行）；\"Big Walk was developed without an internal AI usage policy in place, and we consider that lack of policy a failure.\"19 位評審表態見 VGC 2026-11-10：https://www.videogameschronicle.com/news/big-walk-studio-says-it-used-ai-sparingly-in-response-to-indie-award-jury-statement-against-its-use/ ；佐證：https://www.nintendolife.com/news/2026/11/big-walk-devs-issue-statement-over-ai-usage 數據為作者自報，未經第三方獨立驗證。",
   "dumb_approach": "以為「只問 chatbot 查文件、不算用 AI」，開發前不立內部 AI 政策、揭露只寫在獎項投稿裡，結果被評審聲明逼到公開道歉；或反過來把「用過 AI」一刀切成全有全無，0.1% 的查文件和整款 AI 生成同罪。",
   "smart_takeaway": "開發前先立 AI 使用政策並主動揭露用量比例與用途（查第三方程式碼問題、片段改寫），附具體案例（10 行、慢 50%）讓外界判斷；問 AI 前先自己查、問原廠，AI 給的解法大幅改寫後才採用。",
   "limitations_and_risks": "0.1% 為團隊估計、自報，未經第三方驗證；未指明用哪家 LLM；Steam 不要求揭露程式碼／chatbot 用量，揭露義務在平台與獎項間不一致；團隊自承揭露可能助長 AI 正常化。FAQ 無日期，以揭露公開／報導日 2026-11-10 計。",
@@ -54,7 +54,7 @@
     },
     {
       "type": "paragraph",
-      "text": "團隊自己查了很久、讀了 URP 原始碼，找不到辦法；直接問到 Unity 的工程師，對方問了一圈，結論是「做不到」。最後他們把問題丟給 LLM chatbot，繞了幾次死路後得到一個可行方向，大幅改寫後真的修好了——整個修復約 **10 行程式碼**。這是 AI 輔助開發最合理的樣子：**先自己查、問原廠，最後才問 AI**，答案還要自己改。"
+      "text": "團隊自己查了很久、讀了 URP 原始碼，找不到辦法；直接問到 Unity 的工程師，對方問了一圈，結論是「做不到」。最後他們把問題丟給 LLM chatbot，繞了幾次死路後得到一個可行方向；團隊原話是「we had to modify the suggestion extensively」——**大幅修改**模型建議後，完成的修正約 **10 行程式碼**。不是 LLM 一句話解掉，是人改到能用。這是 AI 輔助開發最合理的樣子：**先自己查、問原廠，最後才問 AI**，答案還要自己改。"
     },
     {
       "type": "image",
@@ -70,7 +70,7 @@
     },
     {
       "type": "paragraph",
-      "text": "因為 2027 年獨立遊戲節 IGF 的 **19 位評審**聯名聲明：拒投任何「in any capacity」用過生成式 AI 的遊戲。House House 原本只在 IGF 投稿時附上揭露（投稿建議項目），Steam 上沒寫，因為平台不要求揭露程式碼或 chatbot 用量。事情變成公共議題後，他們才把說明公開。"
+      "text": "因為 2027 年獨立遊戲節 IGF 的 **19 位評審**公開表態：不願投票給任何「in any capacity」用過生成式 AI 的作品。這無法證明《Big Walk》實際少了 19 票，但壓力是真的。House House 原本只在 IGF 投稿時附上揭露（投稿建議項目），Steam 上沒寫，因為平台不要求揭露程式碼或 chatbot 用量。事情變成公共議題後，他們才把說明公開。"
     },
     {
       "type": "paragraph",

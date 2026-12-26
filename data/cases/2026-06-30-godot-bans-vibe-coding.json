@@ -4,10 +4,10 @@
   "category": "程式與開發",
   "title": "揭露用 AI 的合併只佔 1.27%，Godot 卻還是禁了 vibe coding",
   "claim_summary": "開源遊戲引擎 Godot 宣布收緊貢獻政策：自主 AI agent 與 vibe coding 直接封鎖，程式必須人類撰寫，AI 只准做程式補全、regex、尋找取代等雜事且須揭露。理由不是占比，而是生成變便宜後，審查成本與士氣損耗全轉嫁給志工維護者。",
-  "evidence_quote_and_data": "原文：\"The amount of effort required to make a PR has gone down\"，審查人力「stayed the same」；\"AI contributions have the added pain of being demoralizing.\"；\"No autonomous AI agent use or vibe coding\"，已導致 auto-ban；\"AI assistance should be limited to menial things (like code completion, regex, or find and replace).\"。2026-02-17 Game Developer 報導當下有 4,681 個 open PR（全部待審，非 AI 數量）；維護者 Verschelde 稱過去兩個 release cycle 合併約 3,700 個 PR、揭露用 AI 約 47 個佔 1.27%。佐證：https://www.gamedeveloper.com/business/godot-to-ban-almost-all-ai-coding-contributions",
+  "evidence_quote_and_data": "原文：\"The amount of effort required to make a PR has gone down\"，審查人力「stayed the same」；\"AI contributions have the added pain of being demoralizing.\"；\"No autonomous AI agent use or vibe coding\"，已導致 auto-ban；\"AI assistance should be limited to menial things (like code completion, regex, or find and replace).\"。「4,681 open pull requests」出自 Game Developer 2026-02-17 報導（當時所有開啟中的 PR，未區分有無 AI）：https://www.gamedeveloper.com/programming/godot-co-founder-says-ai-slop-pull-requests-have-become-overwhelming ；「around 47 pull requests with AI disclosures out of 3,700」出自 Game Developer 2026-06-22（維護者回顧兩個發行週期內已合併的 PR，算的是有揭露的比例，佔 1.27%）：https://www.gamedeveloper.com/business/godot-confirms-it-tolerates-some-ai-assistance-but-rejects-vibe-coded-accusations ；禁止範圍與實施時間依 Godot 官方 2026-06-30 公告，僅限對 Godot 專案提交貢獻的規範。",
   "dumb_approach": "把生成便宜誤當貢獻便宜，用 agent 大量送出自己看不懂、不能修的 PR，連溝通文字都讓 AI 寫，把理解、測試、維護成本外包給志工。",
   "smart_takeaway": "架構決策由人做，AI 只做雜事並揭露；提交者須能解釋、測試、修復自己的程式；新手先修 bug 與文件累積信任（已合併 PR ≤3 者不得直接丟大功能）；所有 PR 經人類審查批准。",
-  "limitations_and_risks": "這是引擎本體 repo 的貢獻政策，不禁止用 AI 寫自己用 Godot 做的遊戲；非全面禁 AI，補全與機器翻譯仍允許，基金會稱會隨情況重新評估；1.27% 只算有揭露且已合併者，未揭露與被拒總量無官方數字；4,681 是 2026-02 全部 open PR 快照，backlog 部分來自品質把關。數據為維護者自報，未經第三方獨立驗證（47/3,700 部分）。",
+  "limitations_and_risks": "這是引擎本體 repo 的貢獻政策，不禁止用 AI 寫自己用 Godot 做的遊戲；非全面禁 AI，補全與機器翻譯仍允許，基金會稱會隨情況重新評估；1.27% 只算有揭露且已合併者，無法回答審查者收到多少未合併的 AI 投稿，未揭露總量無官方數字；4,681 是 2026-02 全部 open PR 快照，backlog 部分來自品質把關。數據為維護者自報，未經第三方獨立驗證（47/3,700 部分）。",
   "source_url": "https://godotengine.org/article/contribution-policy-2026/",
   "source_label": "Godot Foundation 官方公告（47/3,700 為維護者自報）",
   "verified_date": "2026-12-25",
@@ -36,7 +36,7 @@
     },
     {
       "type": "paragraph",
-      "text": "數字先講清楚，免得誤讀。2026 年 2 月 17 日 Game Developer 報導時，Godot 有 **4,681 個 open PR**，那是全部待審、不是 AI 的數量。維護者 Rémi Verschelde 說，過去兩個 release cycle 合併約 3,700 個 PR，揭露使用 AI 的約 47 個、佔 **1.27%**。占比這麼小還要禁，官方給的答案是士氣：AI contributions have the added pain of being demoralizing. 審查志工的回饋如果只是被機器吸收、培養不出未來的維護者，免費時間就很難 justify。"
+      "text": "數字先講清楚，免得誤讀。2026 年 2 月 17 日 Game Developer 報導時，Godot 有 **4,681 個 open PR**，那是全部待審、未區分有無 AI。維護者回顧兩個發行週期，約 3,700 件合併中約 47 件揭露曾用 AI、佔 **1.27%**（2026 年 6 月 22 日 Game Developer）——這個比例無法回答審查者收到多少未合併的 AI 投稿。占比這麼小還要禁，官方給的答案是士氣：AI contributions have the added pain of being demoralizing. 審查志工的回饋如果只是被機器吸收、培養不出未來的維護者，免費時間就很難 justify。"
     },
     {
       "type": "image",

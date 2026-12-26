@@ -3,8 +3,8 @@
   "date": "2026-12-14",
   "category": "AI 新聞",
   "title": "只做了這件事，最強模型就「變笨」了 3 個月？",
-  "claim_summary": "Epoch AI 故意重做天真版能力指數：加入 19 個被自家審查評為有瑕疵或資訊不足的基準，並拿掉有已知錯誤題目的分數上限。當時最強 Fable 5.2 從 172 降到 168 分；Epoch 估計 4 分約等於前沿模型 3 個月的進步。問題不只在模型考幾分，也在考卷本身有沒有錯。",
-  "evidence_quote_and_data": "「Fable 5.2, the most capable model at the time, scored 168 on the naïve ECI, compared with 172 on the true ECI.」「A 4-point gap is three months of progress」方法：加入 19 個 Benchmark Reviews 評為 Flawed 或 Not enough information 的基準，移除已知錯誤使滿分不可能的 score ceilings；兩版同 Bayesian ECI model、priors、settings 與錨點（Claude 3.5 Sonnet=130、GPT-5=150）；差距約四分之三來自移除上限。資料更新 2026-12-07。佐證：https://trustthebench.com/news/epoch-ai-flawed-benchmarks-eci",
+  "claim_summary": "Epoch AI 故意重做天真版能力指數：另納入 19 項評測，並移除 6 個有已知錯誤題目的分數上限。當時最強 Fable 5.2 從 172.43 降到 167.90 分（文中簡寫 172／168 為四捨五入）；Epoch 依歷史進步速度換算，約 4 分差距等於前沿模型約 3 個月的進步。問題不只在模型考幾分，也在考卷本身有沒有錯。",
+  "evidence_quote_and_data": "「Fable 5.2, the most capable model at the time, scored 168 on the naïve ECI, compared with 172 on the true ECI.」「A 4-point gap is three months of progress」精確值：True ECI 172.43、Naive ECI 167.90，172／168 為四捨五入。方法：另納入 19 項 Benchmark Reviews 評為 Flawed 或 Not enough information 的評測，移除 6 個已知錯誤使滿分不可能的 score ceilings；兩版同 Bayesian ECI model、priors、settings 與錨點（Claude 3.5 Sonnet=130、GPT-5=150）；差距約四分之三來自移除上限。資料更新 2026-12-07。佐證：https://trustthebench.com/news/epoch-ai-flawed-benchmarks-eci",
   "dumb_approach": "看到綜合排行榜直接比名次分差，預設考題越多越準、100 分一定拿得到；不問題目有沒有錯誤、版本是否相同、幾分代表多少能力差距。",
   "smart_takeaway": "看 AI 綜合分數先問三件事：基準有沒有品質審查、已知錯誤題是否設可達上限、錨點版本與資料截止日是什麼。分差換算幾個月進步當趨勢估計，不當實測時間。",
   "limitations_and_risks": "Epoch 拿自家 ECI 做刻意劣化壓力測試，不是第三方審計，不能證明其他排行榜都錯 4 分；3 個月是趨勢換算估計非實測。資料至 2026-12-07，Fable 5.2 為當時最強。ECI 為抽象綜合分數，不能換算省多少時間成本。",
@@ -41,11 +41,11 @@
     },
     {
       "type": "paragraph",
-      "text": "他們故意做了一個「天真版」ECI。第一步，加入 **19 個**被 Epoch 自家 Benchmark Reviews 評為 **Flawed（有瑕疵）**或 **Not enough information（資訊不足）**的基準；第二步，拿掉原本為有已知錯誤題目設定的分數上限。換句話說，新版指數同時用了較差的考題，又假設每份考卷都能拿到滿分。"
+      "text": "他們故意做了一個「天真版」ECI。第一步，另納入 **19 項**被 Epoch 自家 Benchmark Reviews 評為 **Flawed（有瑕疵）**或 **Not enough information（資訊不足）**的評測；第二步，移除 **6 個**原本為有已知錯誤題目設定的分數上限。換句話說，新版指數同時用了較差的考題，又假設每份考卷都能拿到滿分。"
     },
     {
       "type": "paragraph",
-      "text": "結果，當時最強的 **Fable 5.2 從 172 分降到 168 分**。Epoch 原文寫道："
+      "text": "結果，當時最強的 **Fable 5.2 從 172.43 分降到 167.90 分**（下文簡寫 172／168，四捨五入）。Epoch 原文寫道："
     },
     {
       "type": "quote",
@@ -61,7 +61,7 @@
     },
     {
       "type": "paragraph",
-      "text": "也就是說，一套做得粗糙的評測，可能讓外界以為 AI 進步慢了約 **3 個月**。"
+      "text": "也就是說，一套做得粗糙的評測，可能讓外界以為 AI 進步慢了約 **3 個月**——這是依歷史進步速度換算的，不是實測時間。"
     },
     {
       "type": "heading",
