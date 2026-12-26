@@ -786,7 +786,11 @@ function createCaseCard(record, index) {
     }
   });
 
-  bindDirectionalShadow(card);
+  const glare = document.createElement("div");
+  glare.className = "case-card__glare";
+  glare.setAttribute("aria-hidden", "true");
+  card.appendChild(glare);
+  bindDirectionalShadow(card, glare);
   const slot = document.createElement("div");
   slot.className = "case-card-slot";
   slot.append(card);
@@ -795,6 +799,7 @@ function createCaseCard(record, index) {
 }
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const motionEase = "cubic-bezier(0.22, 1, 0.36, 1)";
 const canMove = () => !motionPreference.matches && typeof Element.prototype.animate === "function";
 const visibleRect = (r) => r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
@@ -907,20 +912,73 @@ function refreshSummaryPreviews(reset = false) {
   }
 }
 
-// 19: translate the entire card, including its border, and keep the shadow attached.
-function bindDirectionalShadow(card) {
+// 19+20: translate the entire card (directional shadow) and tilt it in 3D
+// toward the pointer (素材庫 #010). One pointer binding, one cached rect:
+// `translate` carries the shift, the spring owns `transform`, so the hover
+// lift / press scale in CSS are disabled for .has-tilt cards.
+function bindDirectionalShadow(card, glare) {
+  const MAX_TILT = 9;          // degrees at the card edge
+  const STIFFNESS = 90;        // spring k
+  const DAMPING = 2 * Math.sqrt(STIFFNESS) * 0.72;
   let frame = 0, rect, point;
-  const reset = () => {
+  let hovering = false, pressed = false, lastTime = 0;
+  const axis = () => ({ value: 0, velocity: 0, target: 0 });
+  const tiltX = axis(), tiltY = axis(), press = { value: 1, velocity: 0, target: 1 };
+  const canTilt = () => finePointer.matches && !motionPreference.matches;
+  if (canTilt()) card.classList.add("has-tilt");
+  finePointer.addEventListener?.("change", () => {
+    card.classList.toggle("has-tilt", canTilt());
+    if (!canTilt()) leave();
+  });
+
+  const step = (spring, dt) => {
+    spring.velocity += (-STIFFNESS * (spring.value - spring.target)
+      - DAMPING * spring.velocity) * dt;
+    spring.value += spring.velocity * dt;
+  };
+  const settled = (spring, epsilon) =>
+    Math.abs(spring.value - spring.target) < epsilon && Math.abs(spring.velocity) < epsilon * 10;
+  const render = () => {
+    card.style.transform =
+      `rotateX(${tiltX.value.toFixed(3)}deg) rotateY(${tiltY.value.toFixed(3)}deg) ` +
+      `scale(${press.value.toFixed(4)})`;
+  };
+  const tick = time => {
+    frame = 0;
+    if (!canTilt()) { stop(); return; }
+    const dt = Math.min((time - lastTime) / 1000 || 0.016, 0.032);
+    lastTime = time;
+    step(tiltX, dt); step(tiltY, dt); step(press, dt);
+    render();
+    if (hovering || !settled(tiltX, 0.01) || !settled(tiltY, 0.01) || !settled(press, 0.0005)) {
+      frame = requestAnimationFrame(tick);
+    } else {
+      stop();
+    }
+  };
+  const start = () => {
+    if (frame || !canTilt()) return;
+    card.classList.add("is-tilting");
+    lastTime = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+  const stop = () => {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
+    card.classList.remove("is-tilting");
+    card.style.removeProperty("transform");
+    for (const spring of [tiltX, tiltY]) { spring.value = 0; spring.velocity = 0; spring.target = 0; }
+    press.value = 1; press.velocity = 0; press.target = 1;
+  };
+
+  const resetShadow = () => {
     rect = null;
     card.classList.remove("has-directional-shadow");
     for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) {
       card.style.removeProperty(property);
     }
   };
-  const apply = () => {
-    frame = 0;
+  const applyShadow = () => {
     if (!rect || !point || !canMove()) return;
     const clamp = value => Math.max(-1, Math.min(1, value));
     const x = clamp((point.x - rect.left - rect.width / 2) / (rect.width / 2));
@@ -939,12 +997,42 @@ function bindDirectionalShadow(card) {
       card.classList.add("has-directional-shadow");
     }
     point = {x:event.pageX,y:event.pageY};
-    if (!frame) frame = requestAnimationFrame(apply);
+    applyShadow();
+    if (!canTilt()) return;
+    hovering = true;
+    // Normalize against the slot (never transformed) and the card's layout
+    // height, so summary expansion mid-hover cannot skew the tilt.
+    const slotRect = card.parentElement.getBoundingClientRect();
+    const clamp01 = value => Math.max(0, Math.min(1, value));
+    const nx = clamp01((event.clientX - slotRect.left) / slotRect.width);
+    const ny = clamp01((event.clientY - slotRect.top) / card.offsetHeight);
+    tiltX.target = (0.5 - ny) * 2 * MAX_TILT;
+    tiltY.target = (nx - 0.5) * 2 * MAX_TILT;
+    glare.style.setProperty("--glare-x", `${(nx * 100).toFixed(1)}%`);
+    glare.style.setProperty("--glare-y", `${(ny * 100).toFixed(1)}%`);
+    start();
+  };
+  const leave = () => {
+    hovering = false;
+    pressed = false;
+    press.target = 1;
+    tiltX.target = 0;
+    tiltY.target = 0;
+    resetShadow();
+    if (canTilt()) start(); else stop();
   };
   card.addEventListener("pointerenter", move);
   card.addEventListener("pointermove", move, {passive:true});
-  card.addEventListener("pointerleave", reset);
-  card.addEventListener("pointercancel", reset);
+  card.addEventListener("pointerleave", leave);
+  card.addEventListener("pointercancel", leave);
+  card.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || !canTilt()) return;
+    pressed = true;
+    press.target = 0.97;
+    start();
+  });
+  const release = () => { if (pressed) { pressed = false; press.target = 1; start(); } };
+  card.addEventListener("pointerup", release);
 }
 let cardGhosts = new Set();
 function clearCardGhosts() {
@@ -955,7 +1043,8 @@ function animateRemoval(card, rect) {
   const ghost = card.cloneNode(true);
   ghost.classList.add("case-card--ghost");
   // The fixed ghost already starts at the translated visual rectangle.
-  ghost.classList.remove("has-directional-shadow");
+  ghost.classList.remove("has-directional-shadow", "has-tilt", "is-tilting");
+  ghost.style.removeProperty("transform");
   for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) ghost.style.removeProperty(property);
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;

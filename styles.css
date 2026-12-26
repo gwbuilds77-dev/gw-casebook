@@ -2419,3 +2419,27 @@ html:has(#pair-bar:not([hidden])) { scroll-padding-bottom: 6rem; }
   .reading-tools { gap: .2rem .55rem; }
   .reading-tools > * { font-size: .8rem; }
 }
+
+/* 20 — 3D tilt on case cards (素材庫 #010 移植). Perspective lives on the
+   slot, the spring in app.js owns the card transform; the directional
+   shadow keeps using the individual `translate` property, so the two
+   never fight over `transform`. Fine-pointer + no-preference only. */
+.case-card__glare {
+  position: absolute; inset: 0; border-radius: inherit;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    var(--glare-color, rgba(255, 244, 220, .20)), transparent 55%);
+  transition: opacity 260ms ease-out;
+}
+html[data-theme="dark"] .case-card { --glare-color: rgba(255, 255, 255, .14); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-card-slot { perspective: 1000px; }
+  .case-card.has-tilt {
+    transition: translate 160ms ease-out,
+      box-shadow 160ms ease-out, border-color var(--transition-fast);
+  }
+  .case-card.has-tilt:hover,
+  .case-card.has-tilt:active { transform: none; }
+  .case-card.is-tilting { will-change: transform; }
+  .case-card.is-tilting:hover .case-card__glare { opacity: 1; }
+}
