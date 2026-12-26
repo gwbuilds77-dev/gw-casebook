@@ -1034,6 +1034,7 @@ function bindDirectionalShadow(card, glare) {
   const DAMPING = 2 * Math.sqrt(STIFFNESS) * 0.72;
   let frame = 0, rect, point;
   let hovering = false, pressed = false, lastTime = 0;
+  let idleTimer = 0, idle = false;
   const axis = () => ({ value: 0, velocity: 0, target: 0 });
   const tiltX = axis(), tiltY = axis(), press = { value: 1, velocity: 0, target: 1 };
   const canTilt = () => finePointer.matches && !motionPreference.matches;
@@ -1062,7 +1063,10 @@ function bindDirectionalShadow(card, glare) {
     lastTime = time;
     step(tiltX, dt); step(tiltY, dt); step(press, dt);
     render();
-    if (hovering || !settled(tiltX, 0.01) || !settled(tiltY, 0.01) || !settled(press, 0.0005)) {
+    // While idle-returning, snap out earlier (0.05deg is invisible) so the
+    // transform comes off and text sharpens sooner.
+    const tiltEps = idle ? 0.05 : 0.01;
+    if ((hovering && !idle) || !settled(tiltX, tiltEps) || !settled(tiltY, tiltEps) || !settled(press, 0.0005)) {
       frame = requestAnimationFrame(tick);
     } else {
       stop();
@@ -1101,6 +1105,22 @@ function bindDirectionalShadow(card, glare) {
     card.style.setProperty("--shadow-x", `${(-x * 9).toFixed(2)}px`);
     card.style.setProperty("--shadow-y", `${(-y * 7).toFixed(2)}px`);
   };
+  // Idle return: 3D-transformed text loses subpixel antialiasing and looks
+  // soft while reading. After ~300ms without pointer movement, ease the
+  // tilt back to zero; once settled, stop() removes the inline transform
+  // (and the glare fades with .is-tilting), so text is sharp again. The
+  // next pointermove re-arms tracking.
+  const armIdle = () => {
+    clearTimeout(idleTimer);
+    idle = false;
+    idleTimer = setTimeout(() => {
+      if (!hovering || pressed) return;
+      idle = true;
+      tiltX.target = 0;
+      tiltY.target = 0;
+      start();
+    }, 300);
+  };
   const move = event => {
     if (event.pointerType !== "mouse" || !canMove()) return;
     if (!rect) {
@@ -1122,9 +1142,12 @@ function bindDirectionalShadow(card, glare) {
     tiltY.target = (nx - 0.5) * 2 * MAX_TILT;
     glare.style.setProperty("--glare-x", `${(nx * 100).toFixed(1)}%`);
     glare.style.setProperty("--glare-y", `${(ny * 100).toFixed(1)}%`);
+    armIdle();
     start();
   };
   const leave = () => {
+    clearTimeout(idleTimer);
+    idle = false;
     hovering = false;
     pressed = false;
     press.target = 1;
@@ -1139,6 +1162,8 @@ function bindDirectionalShadow(card, glare) {
   card.addEventListener("pointercancel", leave);
   card.addEventListener("pointerdown", event => {
     if (event.pointerType !== "mouse" || !canTilt()) return;
+    clearTimeout(idleTimer);
+    idle = false;
     pressed = true;
     press.target = 0.97;
     start();
