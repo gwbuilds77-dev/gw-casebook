@@ -925,8 +925,8 @@ function bindSummaryPreview(slot, card, viewport, summary, control, toggle, labe
   let timer = 0, motion = null, closing = false;
   const clearTimer = () => {clearTimeout(timer);timer=0;};
   const updateSummaryLabel = () => {
-    label.textContent=expanded?"收起摘要":desktopSummary.matches?"移入展開摘要":"展開完整摘要";
-    toggle.setAttribute("aria-label",expanded?"收起摘要":desktopSummary.matches?"移入或點擊展開完整摘要":"展開完整摘要");
+    label.textContent=expanded?"收起摘要":desktopSummary.matches?"展開摘要":"展開完整摘要";
+    toggle.setAttribute("aria-label",expanded?"收起摘要":desktopSummary.matches?"展開完整摘要":"展開完整摘要");
   };
   const refresh = () => {
     if (!slot.isConnected || expanded || closing) return;
@@ -1029,7 +1029,7 @@ function refreshSummaryPreviews(reset = false) {
 // `translate` carries the shift, the spring owns `transform`, so the hover
 // lift / press scale in CSS are disabled for .has-tilt cards.
 function bindDirectionalShadow(card, glare) {
-  const MAX_TILT = 5.5;          // degrees at the card edge
+  const MAX_TILT = 2.5;          // degrees at the card edge
   const STIFFNESS = 90;        // spring k
   const DAMPING = 2 * Math.sqrt(STIFFNESS) * 0.72;
   let frame = 0, rect, point;
