@@ -1,6 +1,7 @@
 {
   "id": "metr-anthropic-control",
   "date": "2026-12-22",
+  "evidence_type": "第三方評測",
   "category": "AI 新聞",
   "title": "861 次攻擊闖進 Anthropic 的監控系統——人類審核員那邊，一片安靜",
   "claim_summary": "METR 兩名研究員進駐 Anthropic 兩個多月，把 861 條模擬的「未監控代理部署」攻擊軌跡注入其正式監控管線；攔截分類器只擋下 15%，只有 2% 被送到人類審核員面前，人類標記為可疑的次數是 0。METR 結論：評估期間，Anthropic 內部代理若有動機，很可能已能實質破壞內部監督與模型開發而不被抓到。",

@@ -127,6 +127,7 @@ class SiteTest(unittest.TestCase):
                 for field in ("title", "category", "claim_summary", "evidence_quote_and_data",
                               "dumb_approach", "smart_takeaway", "limitations_and_risks"):
                     self.assertEqual(record[field], source[field].strip(), field)
+                self.assertEqual(record["evidence_type"], source.get("evidence_type", "未分類"))
                 if not record.get("is_example"):
                     self.assertEqual(record["source_url"], source["source_url"].strip())
                 self.assertEqual(len(record["story_blocks"]), len(source.get("story_blocks") or []))
@@ -148,6 +149,23 @@ class SiteTest(unittest.TestCase):
                     self.assertTrue(0 < block["width"] <= 1200)
                     self.assertGreater(block["height"], 0)
 
+    def test_article_pages(self):
+        from html import escape
+        sitemap = ElementTree.fromstring(self.get(SITE + "assets/sitemap.xml"))
+        urls = {node.text for node in sitemap.findall(".//{*}loc")}
+        self.assertEqual(len(urls), len(self.cases) + 1)
+        for case in self.cases:
+            url = SITE + "assets/articles/" + case["id"] + ".html"
+            self.assertIn(url, urls)
+            html = self.get(url).decode()
+            self.assertIn(f'<link rel="canonical" href="{url}">', html)
+            self.assertIn(f'<meta property="og:url" content="{url}"', html)
+            self.assertIn('<h1>' + escape(case["title"]) + '</h1>', html)
+            self.assertIn(escape(case["claim_summary"]), html)
+            schema = json.loads(html.split('type="application/ld+json">')[1].split("</script>")[0])
+            self.assertEqual(schema["headline"], case["title"])
+            self.assertEqual(schema["mainEntityOfPage"], url)
+
     def test_feed(self):
         channel = ElementTree.fromstring(self.get(SITE + "assets/feed.xml")).find("channel")
         self.assertEqual(channel.findtext("link"), SITE)
@@ -156,7 +174,7 @@ class SiteTest(unittest.TestCase):
         for item, case in zip(items, self.cases):
             with self.subTest(case=case["id"]):
                 link = SITE + "?case=" + case["id"]
-                self.assertEqual(item.findtext("link"), link)
+                self.assertEqual(item.findtext("link"), SITE + "assets/articles/" + case["id"] + ".html")
                 self.assertEqual(item.findtext("guid"), link)
                 self.assertEqual(item.findtext("title"), case["title"])
                 self.assertEqual(item.findtext("description"), case["claim_summary"])

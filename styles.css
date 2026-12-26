@@ -2322,3 +2322,93 @@ html[data-theme="dark"] .case-card {
   .controls-bar.is-stuck::before {transform:none;}
   .case-card {translate:0 0;}
 }
+
+/* Reading and discovery */
+.static-mode > :not(#static-story) { display: none; }
+.static-story { width: min(90%, 44rem); margin: 3rem auto; overflow-wrap: anywhere; }
+.static-story img { max-width: 100%; }
+.static-story p { white-space: pre-line; line-height: 1.9; }
+.discovery, .case-actions, #pair-bar, .pair-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.discovery { margin: 0 0 .9rem; }
+.discovery select, .discovery button, #pair-bar button, .pair-tools button, .case-actions button {
+  cursor: pointer;
+  font: 600 .875rem var(--font-sans);
+  min-height: 44px;
+  padding: .45rem .75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.case-actions { margin-top: auto; gap: .15rem; }
+.case-actions span {
+  margin-right: auto;
+  font-size: .8rem;
+  color: var(--color-ink-muted);
+}
+.case-actions button { border-color: transparent; padding-inline: .38rem; background: transparent; }
+.case-actions + .case-card__footer { margin-top: -.55rem; }
+.case-actions button:disabled, #pair-start:disabled { opacity: .55; cursor: default; }
+.case-actions button:enabled:hover, .discovery button:hover, .pair-tools button:hover,
+#pair-bar button:enabled:hover { border-color: var(--color-alert); color: var(--color-alert-deep); }
+.case-actions [aria-pressed=true], .discovery [aria-pressed=true] {
+  color: var(--color-alert-deep);
+  background: var(--color-alert-soft);
+}
+#related { margin-top: 2rem; border-top: 2px solid; padding-top: 1rem; }
+#related h3, #pair-title { font: 700 1.15rem var(--font-serif); margin: 0 auto 0 0; }
+#related a { display: block; padding: .85rem 0; border-bottom: 1px solid var(--color-rule); font-weight: 600; }
+#related small { color: var(--color-alert-deep); display: block; }
+#related a:hover, #pair-table a, .static-story a { text-decoration: underline; text-underline-offset: .2em; }
+#pair-bar {
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 96%;
+  justify-content: center;
+  padding: .45rem .7rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  box-shadow: 0 4px 20px #0003;
+  border-radius: var(--radius-sm);
+  font-size: .875rem;
+}
+html:has(#pair-bar:not([hidden])) { scroll-padding-bottom: 6rem; }
+#pair-dialog {
+  width: min(96vw, 60rem);
+  max-width: 96vw;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+}
+#pair-dialog[open] { display: flex; flex-direction: column; }
+#pair-dialog::backdrop { background: #0009; }
+.pair-tools { padding: .6rem; border-bottom: 2px solid; }
+.pair-scroll { overflow: auto; overscroll-behavior: contain; }
+#pair-table { width: 100%; table-layout: fixed; border-spacing: 0; overflow-wrap: anywhere; }
+#pair-table :is(th, td) { padding: .85rem; vertical-align: top; text-align: left; }
+#pair-table thead { position: sticky; top: 0; background: var(--color-surface); font-family: var(--font-serif); }
+#pair-table thead a { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+#pair-table thead a:focus { display: block; }
+#pair-table tbody th { background: var(--color-paper-deep); color: var(--color-alert-deep); padding-block: .45rem; }
+#pair-table td { white-space: pre-line; line-height: 1.8; }
+#pair-table td + td, #pair-table th + th { border-left: 1px solid var(--color-rule); }
+@media (max-width: 520px) {
+  #pair-table { font-size: .9rem; }
+  #pair-table :is(th, td) { padding: .55rem; }
+  .pair-tools button, .discovery button, .discovery select { padding-inline: .45rem; }
+  #pair-title { font-size: 1rem; }
+}
+#pair-table a, .static-story a { color: var(--color-alert-deep); }

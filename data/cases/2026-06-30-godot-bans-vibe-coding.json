@@ -1,6 +1,7 @@
 {
   "id": "godot-bans-vibe-coding",
   "date": "2026-06-30",
+  "evidence_type": "官方公告",
   "category": "程式與開發",
   "title": "揭露用 AI 的合併只佔 1.27%，Godot 卻還是禁了 vibe coding",
   "claim_summary": "開源遊戲引擎 Godot 宣布收緊貢獻政策：自主 AI agent 與 vibe coding 直接封鎖，程式必須人類撰寫，AI 只准做程式補全、regex、尋找取代等雜事且須揭露。理由不是占比，而是生成變便宜後，審查成本與士氣損耗全轉嫁給志工維護者。",
