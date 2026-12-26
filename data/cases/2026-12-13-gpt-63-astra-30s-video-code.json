@@ -1,0 +1,86 @@
+{
+  "id": "gpt-63-astra-30s-video-code",
+  "date": "2026-12-13",
+  "category": "程式與開發",
+  "title": "GPT-6.3 Astra 寫 2,453 行程式做 30 秒影片，播放時卻大翻車？",
+  "claim_summary": "Simon Willison 自報用 GPT-6.3 Astra Ultra 以 2,453 行程式碼加 6 張生成圖做出 30 秒動畫影片，工程量不小；但同一模型做 Blender 鴞鸚鵡時首幀羽毛細緻、播放卻臉身脫節，鏡頭外根本沒建完，遊戲畫面還跟別人的撞衫。數據為作者自報，未經第三方獨立驗證。",
+  "evidence_quote_and_data": "原文引句（Astra 自述，Willison 轉引）：\"I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.\" Willison 計數：\"It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript.\"（合計 2,453 行）Blender 實驗：\"I was impressed by the initial frame—really great feathers!—but when I clicked “play”, the face started moving in a way that didn’t seem to connect with the body.\" 檔案大小：\"I opened up the Blender file it had created (130MB! presumably because of all those feathers) and found that it had only bothered with the areas of the bird that would be in the shot\" 記憶注入：\"the ChatGPT memory feature had injected notes about pelicans on bicycles (and an alarmingly long list of other pieces of personal context) invisibly into the conversation without me asking it to.\" 遊戲撞衫，David Cramer 原話：\"I've seen a half dozen that look like this today\"。提示詞全文：\"Make the most AI-slop video you possibly can\"。方案背景：\"I'm on the $200/month OpenAI plan\"，實驗多用 Ultra 模式。",
+  "dumb_approach": "只看首幀截圖就判定模型會做 3D 影片；拿程式碼行數當品質證明；開著記憶功能做測試，還以為鵜鶘是模型自己想到的創意。",
+  "smart_takeaway": "驗收影片要完整播放、轉角度看鏡頭外有沒有建完，並要求交出原始碼或專案檔自己打開檢查；做對照測試前先關記憶或開新帳號，排除個人脈絡被悄悄塞進提示；看到好看的遊戲畫面，先找幾款別人用同模型做的比一比，撞衫程度就是模板化程度。",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證。實驗多用 Ultra 模式、每月 200 美元方案，低階方案或免費額度能否複現未測。image_gen 工具未揭露底層影像模型版本，作者僅推測是 ChatGPT Images 2.6。130MB 檔案成因是作者推測（presumably），未證實。遊戲美學雷同為作者與 David Cramer 的軼事觀察，無系統性抽樣。30 秒 slop 影片本身是故意做爛且成功完成，翻車的是 Blender 鴞鸚鵡那支，標題的對比需讀內文才完整。",
+  "source_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+  "source_label": "Simon Willison 部落格本人實測（自報）",
+  "verified_date": "2026-12-27",
+  "published_at": "2026-12-27T02:39:24+08:00",
+  "tools": [
+    "GPT-6.3 Astra Ultra",
+    "ChatGPT Work",
+    "Codex",
+    "Blender",
+    "C++",
+    "Python",
+    "JavaScript"
+  ],
+  "tags": [
+    "影片生成",
+    "3D建模",
+    "程式碼",
+    "記憶功能",
+    "首幀陷阱"
+  ],
+  "evidence_type": "當事人自述",
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "“I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.”"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 12 月 13 日，Simon Willison 在部落格發了這篇實測，GPT-6.3 Astra 全面開放才約 48 小時。他照抄 Matthew Berman 的提示詞：Make the most AI-slop video you possibly can（做一支最 AI 垃圾感的影片）。在 ChatGPT iOS app 開新 Work 工作階段，選 **GPT-6.3 Astra Ultra**。"
+    },
+    {
+      "type": "paragraph",
+      "text": "OpenAI 今年稍早退役了影片模型 Sora，所以這支 30 秒影片是寫出來的。Astra 先生成 **6 張三格連環圖**，再寫程式把圖動起來：眼淚有流體模擬，錢幣全用程式畫，鵜鶘的腿切出來變形假裝踩踏板。他把腳本上傳 GitHub 自己數過：**C++ 1,635 行、Python 660 行、JavaScript 158 行，合計 2,453 行**。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/gpt-63-astra-30s-video-code/pelican-triptych.webp",
+      "alt": "Astra 生成的三格連環圖：鵜鶘涉水騎車、給哭泣小貓看手機、小貓含淚舉起愛心徽章",
+      "caption": "Astra 生成的參考圖之一，每張都是三格連環畫，程式再把格子裡的東西動起來。",
+      "credit": "Simon Willison 部落格原文圖片",
+      "credit_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+      "type": "heading",
+      "text": "鵜鶘為什麼騎腳踏車？"
+    },
+    {
+      "type": "paragraph",
+      "text": "劇情是小貓生日零個讚，哭到淹了杜拜，肌肉鵜鶘騎車來救。為什麼是鵜鶘？不是模型從權重學到他那個有名的測試題。是 ChatGPT 的記憶功能在他沒開口時，**把「鵜鶘騎腳踏車」的筆記和一長串個人脈絡悄悄塞進對話**。他寫得很直白：到現在還是不喜歡這個功能。模型卻講成貼心彩蛋：拿你的舊對話加戲，你還不知道加了什麼。"
+    },
+    {
+      "type": "heading",
+      "text": "首幀很好，按下播放就露餡"
+    },
+    {
+      "type": "paragraph",
+      "text": "翻車的是另一支。Willison 開 Codex，要 Astra 用 Blender 做極寫實的鴞鸚鵡（kakapo）3D 短片。**首幀羽毛細緻到讓他印象深刻；按下播放，臉在動，卻跟身體接不起來。**他打開檔案，**130MB**，推測是羽毛太多。往鏡頭外看就懂了：模型只做了會入鏡的部位，下半身是一塊光滑深色殼，沒有腿，也沒有腳。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/gpt-63-astra-30s-video-code/kakapo-blender.webp",
+      "alt": "Blender 裡的鴞鸚鵡模型：上半身羽毛細緻，下半身是未建完的光滑深色殼，沒有腿腳",
+      "caption": "Blender 檔案裡的鴞鸚鵡：羽毛只長在鏡頭看得到的地方，下半身沒建完。",
+      "credit": "Simon Willison 部落格原文圖片",
+      "credit_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+    },
+    {
+      "type": "paragraph",
+      "text": "遊戲也有同樣的味道。他讓 Astra 改造 Battle Drones，起始畫面有模有樣；David Cramer 貼出自己用 Astra 做的遊戲圖，說「I've seen a half dozen that look like this today」（今天已看過半打長這樣的）。Willison 結論：Astra 做遊戲有很明顯的偏好美學，看過幾款就認得出來。"
+    },
+    {
+      "type": "paragraph",
+      "text": "三件事放一起看：故意做爛的 30 秒影片，用 2,453 行程式硬幹成功；要它做真的，首幀唬得住人，動起來、轉角度就穿幫；換個人做遊戲，長相還撞衫。成本也要算：實驗多用 Ultra，Willison 在每月 200 美元方案上，說 6.3 額度是 6.2 的 3 倍，預算沒爆。低階方案跑不跑得出來，這篇沒測。"
+    }
+  ]
+}
