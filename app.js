@@ -13,6 +13,7 @@ const LUCIDE_PATHS = {
     "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
     "m9 12 2 2 4-4",
   ],
+  star: ["m12 2 3.1 6.3 7 .9-5.1 4.9 1.2 6.9-6.2-3.3-6.2 3.3 1.2-6.9-5.1-4.9 7-.9Z"],
   "arrow-right": ["M5 12h14", "m12 5 7 7-7 7"],
   "arrow-up-right": ["M7 7h10v10", "M7 17 17 7"],
   "play-circle": ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M10 8l6 4-6 4V8Z"],
@@ -239,6 +240,8 @@ function updateReaderButtons(record) {
 
 function renderTimeline(record) {
   const panel = document.querySelector("#timeline");
+  panel.classList.remove("timeline-drawing");
+  timelineDrawVersion++;
   panel.hidden = !record.updates.length;
   panel.open = Boolean(unseen(record));
   const latest = record.updates.at(-1);
@@ -278,7 +281,7 @@ function topicLink(label, count) {
   link.onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || els.dialog.open) return;
     event.preventDefault();
-    setTag(tagKey(label) === activeTag ? "" : label);
+    setTag(tagKey(label) === activeTag ? "" : label, true, link);
   };
   return link;
 }
@@ -292,7 +295,10 @@ function renderTagIndex() {
   if (!matches.length) tagIndex.textContent = "找不到符合的標籤";
 }
 
-function setTag(value, push = true) {
+function setTag(value, push = true, trigger = null) {
+  // Measure before the index/card is replaced; the animated copy is decorative.
+  const origin = push && value && trigger && canMove() ? trigger.getBoundingClientRect() : null;
+  clearDiscoveryFlights("tag");
   activeTag = tagKey(value);
   if (push) history.pushState(null, "", tagHref(value));
   tagPanel.open = false;
@@ -305,7 +311,11 @@ function setTag(value, push = true) {
   renderCases();
   if (push) {
     (activeTag ? selectedTag : tagPanel.querySelector("summary")).focus({preventScroll:true});
-    document.querySelector("#cases-section").scrollIntoView({block:"start"});
+    document.querySelector("#cases-section").scrollIntoView({block:"start", ...(origin ? {behavior:"instant"} : {})});
+    if (origin && activeTag) {
+      const target = selectedTag.getBoundingClientRect();
+      if (visibleRect(target)) flyDiscovery(origin, target, "#" + displayTag, "tag", selectedTag);
+    }
   }
 }
 
@@ -325,6 +335,14 @@ function initReading() {
     record.updates ||= [];
     record._revision = JSON.stringify([record.updates.length, record.updates.at(-1)]);
   }
+  const timeline = document.querySelector("#timeline");
+  timeline.ontoggle = () => {
+    if (timeline.open && !timeline.hidden) scheduleTimelineDraw();
+    else {
+      timelineDrawVersion++;
+      timeline.classList.remove("timeline-drawing");
+    }
+  };
   tagSearch.oninput = renderTagIndex;
   tagPanel.onkeydown = event => {
     if (event.key === "Escape") {
@@ -371,15 +389,20 @@ function element(tag, text) {
 function updateActions() {
   savedFilter.setAttribute("aria-pressed", String(savedOnly));
   document.querySelector("#saved-note").hidden = !savedOnly;
-  savedFilter.textContent = `我的收藏 · ${state.cases.filter(c => saved.has(c.id)).length}`;
+  const count = savedFilter.querySelector(".saved-total");
+  count.textContent = String(state.cases.filter(c => saved.has(c.id)).length);
   for (const button of document.querySelectorAll("[data-save], [data-pair]")) {
     const isSave = button.hasAttribute("data-save");
     const active = isSave ? saved.has(button.dataset.save) : pair.includes(button.dataset.pair);
     button.setAttribute("aria-pressed", String(active));
-    button.textContent = isSave ? (active ? "★ 已收藏" : "☆ 收藏") : (active ? "✓ 已選" : "＋ 對照");
+    if (isSave) button.querySelector(".save-label").textContent = active ? "已收藏" : "收藏";
+    else button.textContent = active ? "✓ 已選" : "＋ 對照";
     button.disabled = !isSave && !active && pair.length === 2;
   }
   pairBar.hidden = !pair.length;
+  pairBar.querySelectorAll(".pair-slot").forEach((slot, index) => {
+    slot.classList.toggle("is-filled", Boolean(pair[index]));
+  });
   document.querySelector("#pair-start").disabled = pair.length !== 2;
   document.querySelector("#pair-count").textContent = pair.length === 1 ? "再選一篇對照" : "已選兩篇";
 }
@@ -387,11 +410,14 @@ function updateActions() {
 function actionsFor(record, allowPair) {
   const row = document.createElement("div");
   row.className = "case-actions";
-  const save = element("button", "收藏");
+  const save = element("button", "");
+  save.append(createLucideIcon("star", "lucide--xs", "save-star"), element("span", "收藏"));
+  save.lastElementChild.className = "save-label";
   save.dataset.save = record.id;
   save.setAttribute("aria-label", "收藏 " + record.title);
   save.onclick = () => {
-    if (saved.has(record.id)) saved.delete(record.id);
+    const adding = !saved.has(record.id);
+    if (!adding) saved.delete(record.id);
     else saved.add(record.id);
     try {
       localStorage.setItem(savedKey, JSON.stringify([...saved]));
@@ -403,6 +429,15 @@ function actionsFor(record, allowPair) {
       renderCases();
       if (!els.dialog.open) savedFilter.focus();
     } else updateActions();
+    if (canMove()) {
+      const count = savedFilter.querySelector(".saved-total");
+      pulseDiscovery(count, [{opacity:.35,transform:"translateY(4px)"},{opacity:1,transform:"none"}], 190);
+      // Re-rendering a saved-only list may remove the original control.
+      const icon = save.isConnected ? save.querySelector(".save-star") : null;
+      if (icon) pulseDiscovery(icon, adding
+        ? [{transform:"scale(.78)"},{transform:"scale(1.32) rotate(8deg)",offset:.46},{transform:"none"}]
+        : [{transform:"none"},{transform:"scale(.78)",offset:.45},{transform:"none"}], adding ? 360 : 220);
+    }
   };
   row.append(element("span", record.evidence_type), save);
   if (allowPair) {
@@ -410,8 +445,19 @@ function actionsFor(record, allowPair) {
     select.dataset.pair = record.id;
     select.setAttribute("aria-label", "對照 " + record.title);
     select.onclick = () => {
-      pair = pair.includes(record.id) ? pair.filter(id => id !== record.id) : [...pair, record.id];
+      const adding = !pair.includes(record.id);
+      if (adding && pair.length >= 2) return;
+      const origin = adding && canMove() ? select.getBoundingClientRect() : null;
+      const first = !pair.length;
+      pair = adding ? [...pair, record.id] : pair.filter(id => id !== record.id);
+      clearDiscoveryFlights("paper");
       updateActions();
+      if (origin) {
+        const slot = pairBar.querySelectorAll(".pair-slot")[pair.indexOf(record.id)];
+        const target = slot.getBoundingClientRect();
+        if (first) pulseDiscovery(pairBar, [{translate:"0 9px",opacity:0},{translate:"0 0",opacity:1}], 240);
+        flyDiscovery(origin, target, record.title, "paper", slot);
+      }
     };
     row.append(select);
   }
@@ -434,15 +480,15 @@ function showRelated(record) {
   }).filter(m => m.score).sort((a, b) => b.score - a.score).slice(0, 3);
   section.hidden = !matches.length;
   for (const {c, reason} of matches) {
-    const link = element("a", c.title);
-    link.prepend(element("small", reason));
+    const link = element("a", "");
+    const title = element("span", c.title);
+    title.className = "related-title";
+    link.append(element("small", reason), title);
     link.href = caseHref(c.id);
     link.onclick = event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      openCaseModal(c.id, {syncUrl: false});
-      history.replaceState(history.state, "", link.href);
-      els.dialogCloseBtn.focus({preventScroll:true});
+      navigateRelated(c.id, link.href);
     };
     section.append(link);
   }
@@ -519,6 +565,7 @@ function bindDiscovery() {
   document.querySelector("#pair-clear").onclick = () => {
     const first = document.querySelector('[data-pair][aria-pressed="true"]');
     pair = [];
+    clearDiscoveryFlights("paper");
     updateActions();
     (first || savedFilter).focus();
   };
@@ -803,6 +850,71 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 const motionEase = "cubic-bezier(0.22, 1, 0.36, 1)";
 const canMove = () => !motionPreference.matches && typeof Element.prototype.animate === "function";
 const visibleRect = (r) => r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+
+// Discovery motions are visual only: state, navigation, and storage commit immediately.
+const discoveryFlights = new Map();
+const discoveryPulses = new WeakMap();
+function pulseDiscovery(element, frames, duration) {
+  if (!element || !canMove()) return;
+  discoveryPulses.get(element)?.cancel();
+  const animation = element.animate(frames, {duration, easing:motionEase});
+  discoveryPulses.set(element, animation);
+}
+function clearDiscoveryFlights(kind = null) {
+  for (const [animation, group] of discoveryFlights) {
+    if (!kind || group === kind) animation.cancel();
+  }
+}
+function flyDiscovery(source, target, label, kind, destination) {
+  if (!canMove() || !visibleRect(source) || !visibleRect(target) || !target.width || !target.height) return;
+  // Fixed, text-only ghosts avoid cloning interactive elements or the 3D card.
+  const ghost = element("div", label);
+  ghost.className = "discovery-flight discovery-flight--" + kind;
+  ghost.setAttribute("aria-hidden", "true");
+  const paper = kind === "paper";
+  const width = paper ? 96 : Math.min(Math.max(source.width, 42), innerWidth - 24);
+  const height = paper ? 48 : Math.max(source.height, 24);
+  const left = source.left + source.width / 2 - width / 2;
+  const top = source.top + source.height / 2 - height / 2;
+  Object.assign(ghost.style, {left:left+"px", top:top+"px", width:width+"px", height:height+"px"});
+  document.body.append(ghost);
+  const dx = target.left + target.width / 2 - left - width / 2;
+  const dy = target.top + target.height / 2 - top - height / 2;
+  const scale = Math.min(1, target.width / width, target.height / height);
+  const transform = `translate(${dx}px,${dy}px) scale(${scale})`;
+  clearDiscoveryFlights(kind);
+  const animation = ghost.animate([
+    {transform:"none",opacity:.92},
+    {transform,opacity:.9,offset:.85},
+    {transform,opacity:0}
+  ], {duration:paper ? 400 : 330,easing:motionEase,fill:"forwards"});
+  discoveryFlights.set(animation, kind);
+  animation.finished.then(() => {
+    if (destination.isConnected && visibleRect(destination.getBoundingClientRect())) {
+      pulseDiscovery(destination, paper
+        ? [{transform:"scale(.86)"},{transform:"scale(1.1)",offset:.55},{transform:"none"}]
+        : [{opacity:.65},{opacity:1}], 190);
+    }
+  }).catch(()=>{}).finally(() => {ghost.remove(); discoveryFlights.delete(animation);});
+}
+window.addEventListener("resize", () => clearDiscoveryFlights());
+motionPreference.addEventListener?.("change", () => clearDiscoveryFlights());
+
+let timelineDrawVersion = 0;
+function scheduleTimelineDraw() {
+  const version = ++timelineDrawVersion;
+  const panel = document.querySelector("#timeline");
+  if (!canMove() || panel.hidden || !panel.open) return;
+  const draw = () => {
+    if (version !== timelineDrawVersion || !canMove() || !els.dialog.open || readerClosing || panel.hidden || !panel.open) return;
+    panel.classList.remove("timeline-drawing");
+    // The native details stays fully accessible and the entries never disappear.
+    void panel.offsetWidth;
+    panel.classList.add("timeline-drawing");
+  };
+  if (readerMotion?.playState === "running") readerMotion.finished.then(draw).catch(()=>{});
+  else requestAnimationFrame(draw);
+}
 
 // A stable grid slot contains the original article; desktop expansion is lifted
 // out of flow. Touch / narrow layouts expand in place. No duplicate article.
@@ -1418,6 +1530,29 @@ function setReaderView(record, checkOnly) {
 let readerOrigin = null;
 let readerMotion = null;
 let readerClosing = false;
+let relatedMotion = null;
+function cancelRelatedMotion() {
+  relatedMotion?.cancel();
+  relatedMotion = null;
+}
+function navigateRelated(caseId, href) {
+  cancelRelatedMotion();
+  const navigate = () => {
+    openCaseModal(caseId, {syncUrl:false});
+    history.replaceState(history.state, "", href);
+    els.dialogCloseBtn.focus({preventScroll:true});
+    if (canMove()) relatedMotion = els.dialogBody.animate([
+      {opacity:.35,transform:"translateY(4px)"},{opacity:1,transform:"none"}
+    ], {duration:220,easing:motionEase});
+  };
+  if (!canMove() || readerClosing) { navigate(); return; }
+  const from = state.activeCaseId;
+  const fade = els.dialogBody.animate([{opacity:1},{opacity:.15}], {duration:95,easing:"ease-in",fill:"forwards"});
+  relatedMotion = fade;
+  fade.finished.then(() => {
+    if (relatedMotion === fade && els.dialog.open && !readerClosing && state.activeCaseId === from) navigate();
+  }).catch(()=>{});
+}
 function readerTransform(origin) {
   if (!origin?.isConnected) return "translateY(14px) scale(.98)";
   const source = origin.getBoundingClientRect();
@@ -1500,6 +1635,7 @@ function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = nu
     return;
   }
   hideMissingCaseBanner();
+  cancelRelatedMotion();
   if (readerClosing) {
     readerClosing = false;
     readerMotion?.cancel();
@@ -1523,6 +1659,7 @@ function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = nu
   }
   setReaderView(record, checkOnly);
   if (opening) animateReaderOpen();
+  if (document.querySelector("#timeline").open) scheduleTimelineDraw();
   beginEditorialHighlights();
   // Do not redraw SVG strokes while the large reader is moving.
   animateVerifiedMark(opening ? 380 : 0);
@@ -1530,6 +1667,7 @@ function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = nu
 
 function closeCaseModal() {
   if (!els.dialog.open || readerClosing) return;
+  cancelRelatedMotion();
   if (!canMove()) { els.dialog.close(); return; }
   // Close smoothly even if the opening animation has not finished.
   const style = getComputedStyle(els.dialog);
@@ -1553,6 +1691,8 @@ function closeCaseModal() {
 function handleDialogClose() {
   if (els.dialog.open) return;
   readerClosing = false;
+  cancelRelatedMotion();
+  timelineDrawVersion++;
   readerMotion?.cancel();
   els.dialog.classList.remove("motion-reader","motion-closing","motion-compositing");
   readerOrigin = null;
