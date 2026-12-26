@@ -1253,6 +1253,40 @@ html.theme-animating .site-footer {
   max-width: 36rem;
 }
 
+.site-footer__contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.84rem;
+  color: var(--color-ink-muted);
+}
+
+.site-footer__contact-label {
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.site-footer__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer__contact a:hover {
+  color: var(--color-alert-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.saved-note {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
 .site-footer__meta {
   display: flex;
   flex-direction: column;

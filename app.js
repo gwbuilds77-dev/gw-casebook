@@ -162,6 +162,7 @@ function element(tag, text) {
 
 function updateActions() {
   savedFilter.setAttribute("aria-pressed", String(savedOnly));
+  document.querySelector("#saved-note").hidden = !savedOnly;
   savedFilter.textContent = `我的收藏 · ${state.cases.filter(c => saved.has(c.id)).length}`;
   for (const button of document.querySelectorAll("[data-save], [data-pair]")) {
     const isSave = button.hasAttribute("data-save");
