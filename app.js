@@ -1029,7 +1029,7 @@ function refreshSummaryPreviews(reset = false) {
 // `translate` carries the shift, the spring owns `transform`, so the hover
 // lift / press scale in CSS are disabled for .has-tilt cards.
 function bindDirectionalShadow(card, glare) {
-  const MAX_TILT = 5.5;          // degrees at the card edge
+  const MAX_TILT = 2.5;          // degrees at the card edge
   const STIFFNESS = 90;        // spring k
   const DAMPING = 2 * Math.sqrt(STIFFNESS) * 0.72;
   let frame = 0, rect, point;
