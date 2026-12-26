@@ -518,44 +518,37 @@ html.theme-animating .site-footer {
 
 .masthead__title {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.55rem, 5.8vw, 4.15rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.025em;
+  min-width: 0;
 }
 
 .masthead__home-link {
-  position: relative;
-  display: inline-block;
+  display: block;
+  width: min(100%, clamp(17rem, 32vw, 26rem));
   color: var(--color-ink);
-  text-decoration: none;
-  padding-bottom: 0.35rem;
 }
 
-.hand-underline {
-  position: absolute;
-  left: -2%;
-  bottom: -0.06em;
-  width: 104%;
-  height: 0.24em;
-  color: var(--color-alert-deep);
-  pointer-events: none;
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-/* Draw-in editorial brush stroke once on initial load */
-.hand-underline path {
-  stroke-dasharray: 220;
-  stroke-dashoffset: 0;
-  animation: draw-stroke 700ms var(--ease-editorial) both;
+[data-theme="dark"] #proof-stroke {
+  fill: #ff5241;
 }
 
-@keyframes draw-stroke {
-  from {
-    stroke-dashoffset: 220;
+@media (prefers-reduced-motion: no-preference) {
+  .brand-logo {
+    --proof-animation: gw-proof;
   }
-  to {
-    stroke-dashoffset: 0;
+
+  #proof-stroke {
+    animation: var(--proof-animation, none) 580ms var(--ease-editorial) 120ms backwards;
+  }
+
+  @keyframes gw-proof {
+    from { clip-path: inset(100% 0 0) fill-box; }
+    to { clip-path: inset(0) fill-box; }
   }
 }
 
@@ -1407,11 +1400,10 @@ html.theme-animating .site-footer {
 }
 
 .site-footer__wordmark {
-  display: inline-block;
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 900;
-  margin-bottom: 0.25rem;
+  display: block;
+  width: min(100%, 10rem);
+  height: auto;
+  margin-bottom: 0.55rem;
 }
 
 .site-footer__note {
