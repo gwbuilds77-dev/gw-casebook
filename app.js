@@ -925,8 +925,8 @@ function bindSummaryPreview(slot, card, viewport, summary, control, toggle, labe
   let timer = 0, motion = null, closing = false;
   const clearTimer = () => {clearTimeout(timer);timer=0;};
   const updateSummaryLabel = () => {
-    label.textContent=expanded?"收起摘要":desktopSummary.matches?"移入展開摘要":"展開完整摘要";
-    toggle.setAttribute("aria-label",expanded?"收起摘要":desktopSummary.matches?"移入或點擊展開完整摘要":"展開完整摘要");
+    label.textContent=expanded?"收起摘要":desktopSummary.matches?"展開摘要":"展開完整摘要";
+    toggle.setAttribute("aria-label",expanded?"收起摘要":desktopSummary.matches?"展開完整摘要":"展開完整摘要");
   };
   const refresh = () => {
     if (!slot.isConnected || expanded || closing) return;
