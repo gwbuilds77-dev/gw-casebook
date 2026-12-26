@@ -1,0 +1,84 @@
+{
+  "id": "instacart-ai-pricing-experiment",
+  "date": "2025-12-09",
+  "category": "其他",
+  "title": "同一籃菜，價格卻不一樣——Instacart 這項 AI 實驗後來停了",
+  "claim_summary": "Instacart 說價格實驗的差異小到可忽略，Consumer Reports 找 437 名志工同時買同一籃菜實測：約四分之三商品不同價，同一籃最高差近 10 美元。調查刊出後，Instacart 停掉同時間不同價的技術；但沒有證據顯示價格依個人資料而定，年差 1,200 美元也是推估，不是實付。",
+  "evidence_quote_and_data": "2025 年 9 月 437 名志工分四組，同時在 Safeway 與 Target 選購相同 18–20 件商品（另有華盛頓特區實體測試與 11 月擴大至 Albertsons、Costco、Kroger、Sprouts 的測試）。約四分之三商品不同人不同價，同一商品最多五種價格，單件價差 0.07–2.56 美元、最高 23%。西雅圖 Safeway 同一籃總價 114.34–123.93 美元，只有 8% 拿到最低總價；五次測試最便宜與最貴購物車平均差約 7%。年約 1,200 美元為依四口之家支出推估，非實付。原文引句：「shoppers are not aware that they’re in an experiment」（Instacart 材料自述）；「smart rounding」為其內部名稱。2025-12-22 更新：Instacart 停止提供同時間不同價技術。無證據價格依個人資料；Eversight 銷售 +1–3%、增量毛利 +2–5% 為公司宣稱（自報）。",
+  "dumb_approach": "只看自己手機上的價格，以為人人同價；看到原價被劃掉、折扣很大就下單，不比結帳總價。原價本身也可能是分組給的假數字，折扣感是做出來的。",
+  "smart_takeaway": "買菜平台先比總價，不比折扣：同時間用另一個帳號或裝置對同一籃菜，價差立刻現形。能去實體店就去，店內標價通常人人相同；非用平台不可時，看單位價格、自己列清單，別被原價錨定。",
+  "limitations_and_risks": "志工只放進購物車截圖、未實際結帳，年差 1,200 美元是推估。志工樣本不具代表性、規模不足以驗證個人資料與價格的關聯，調查未找到依個人資料定價的證據。Eversight 成效數字為 Instacart 自報，未經第三方驗證。同時間不同價技術已於 2025 年 12 月停止，本篇為歷史事件，不代表目前仍在進行；其他形式的定價實驗是否繼續，原文未證實。",
+  "source_url": "https://www.consumerreports.org/money/questionable-business-practices/instacart-ai-pricing-experiment-inflating-grocery-bills-a1142182490/",
+  "source_label": "Consumer Reports",
+  "verified_date": "2026-12-27",
+  "published_at": "2026-12-27T02:39:24+08:00",
+  "tools": [
+    "Instacart",
+    "Eversight"
+  ],
+  "tags": [
+    "演算法定價",
+    "Instacart",
+    "價格實驗",
+    "消費者調查"
+  ],
+  "evidence_type": "第三方評測",
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "同一時間，同一籃菜"
+    },
+    {
+      "type": "paragraph",
+      "text": "2025 年 9 月，437 名志工分四組上線。同一時間。同一家店。買同一份清單，18 到 20 件商品，Safeway 和 Target。Consumer Reports（消費者報告）想確認一件事：大家看到的價格，是同一個嗎？不是。"
+    },
+    {
+      "type": "paragraph",
+      "text": "約**四分之三**的商品，不同人看到不同價。同一件商品最多出現**五種價格**，單件價差從 0.07 美元到 2.56 美元，最高差到 **23%**。西雅圖一間 Safeway，同一籃菜總價落在 **114.34 到 123.93 美元**之間，差了快 10 美元。只有 **8%** 的人拿到最低總價。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/instacart-ai-pricing-experiment/instacart-pricing-hero.webp",
+      "alt": "同一袋雜貨，不同購物者看到 114.34 到 123.93 美元不等的總價",
+      "caption": "同一籃菜，五個人五個總價。西雅圖 Safeway 實測範圍 114.34–123.93 美元。",
+      "credit": "Consumer Reports, Getty Images",
+      "credit_url": "https://www.consumerreports.org/money/questionable-business-practices/instacart-ai-pricing-experiment-inflating-grocery-bills-a1142182490/"
+    },
+    {
+      "type": "paragraph",
+      "text": "這不是系統出錯。Instacart 在給零售商和投資人的材料裡介紹過這套定價實驗，自己寫了一句："
+    },
+    {
+      "type": "quote",
+      "text": "“shoppers are not aware that they’re in an experiment”（購物者不知道自己在實驗裡。）"
+    },
+    {
+      "type": "paragraph",
+      "text": "公司回應說，實驗只在 10 家合作零售商進行，影響有限，多數人看到的是標準價，平均不會多付。CR 五次測試算出來的是另一回事：最便宜和最貴的購物車，平均差了總價的**約 7%**。拿四口之家一年的買菜支出去推，價差一年可達約 **1,200 美元**。是推估，不是實付。志工只把商品放進購物車截圖，沒有真的結帳。"
+    },
+    {
+      "type": "heading",
+      "text": "假的原價，真的分組"
+    },
+    {
+      "type": "paragraph",
+      "text": "手法不只一種。西雅圖 Safeway 的 Premium 鹽味餅乾，特價人人都是 3.99 美元，原價卻有人看到 5.93、有人 5.99、有人 6.69。折扣看起來不一樣大，付的錢一樣。俄亥俄州一間 Target，志工被分進四種購物車，總價 84.43 到 90.47 美元。Instacart 內部把這類手法叫「smart rounding」，2023 年給股東的信寫得很白：用機器學習依價格敏感度定價，提高購買意願。"
+    },
+    {
+      "type": "heading",
+      "text": "沒有證據的那一塊"
+    },
+    {
+      "type": "paragraph",
+      "text": "很多人第一反應是：它是不是看我的資料定價？這次調查沒找到證據。Instacart 說分組隨機，依商品類別和地點，不用個人或人口資料。CR 也承認樣本不夠大、志工組成不具代表性，驗不出個人資料和價格之間的關聯。專家擔心的是下一步。Instacart 2022 年買下 AI 公司 Eversight，宣稱這套工具能讓零售商銷售額增加 1–3%、增量毛利增加 2–5%（自報，未經第三方驗證）。專家警告：工具就位後，要不要拿個人資料定價，只差一個開關。"
+    },
+    {
+      "type": "heading",
+      "text": "調查刊出後，停了"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇調查 2025 年 12 月 9 日刊出。12 月 22 日 CR 更新：Instacart 已停止提供讓零售商在同一時間、對同一商品收不同價的技術。先前它也停掉 Costco 和 Target 兩處的實驗。Target 跟它甚至沒有合作關係，價格是它抓公開售價再加價，實驗照樣跑。所以這是已經結束的實驗。留下的問題比較實際：下次你看到的價格跟別人不一樣，你看得出來嗎？"
+    }
+  ]
+}
