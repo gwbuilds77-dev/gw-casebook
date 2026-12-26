@@ -3,11 +3,11 @@
   "date": "2025-06-03",
   "category": "教育",
   "title": "49 分鐘的 AI 家教，進步是 60 分鐘課堂的兩倍多——差別不在時間",
-  "claim_summary": "哈佛最大物理課 194 名學生交叉隨機試驗：同一教材，一週在課堂主動學習、一週在家用客製 AI 家教。AI 組學習增益中位數是課堂組兩倍多，花的時間還更少（中位數 49 分鐘 vs 課堂 60 分鐘）。關鍵不在模型，在設計：AI 家教被工程化成照教學研究最佳實務運作，而不是放任聊天。",
-  "evidence_quote_and_data": "原文：\"We find that students learn significantly more in less time when using the AI tutor, compared with the in-class active learning.\"；\"The median learning gains for students, relative to the pre-test baseline (M = 2.75, N = 316), in the AI-tutored group were over double those for students in the in-class active learning group.\"（後測中位數 AI 組 4.5、課堂組 3.5，p < 10⁻⁸）；\"The median time on task for students in the AI group was 49 minutes.\"（70% 學生不到 60 分鐘）效應量線性迴歸 0.63、分位數迴歸 0.73–1.3 個標準差；83% 學生認為 AI 解釋不輸甚至優於人類教師。",
+  "claim_summary": "哈佛最大物理課 194 名學生交叉隨機試驗：同一教材，一週在課堂主動學習、一週在家用客製 AI 家教。AI 組學習增益中位數是課堂組兩倍多，花的時間中位數 49 分鐘（平台紀錄），課堂組可用學習時間估計 60 分鐘，兩個時間量法不同。關鍵不在模型，在設計：AI 家教被工程化成照教學研究最佳實務運作，而不是放任聊天。",
+  "evidence_quote_and_data": "原文：\"We find that students learn significantly more in less time when using the AI tutor, compared with the in-class active learning.\"；\"The median learning gains for students, relative to the pre-test baseline (M = 2.75, N = 316), in the AI-tutored group were over double those for students in the in-class active learning group.\"（後測中位數 AI 組 4.5、課堂組 3.5，p < 10⁻⁸）；\"The median time on task for students in the AI group was 49 minutes.\"（平台紀錄中位數，70% 學生不到 60 分鐘、約三成超過 60 分鐘）；課堂 60 分鐘是估算，原文「we assume 60 minutes spent on learning」（75 分鐘扣前後測 15 分鐘），兩者量法不同。超過兩倍指相對前測的學習增益效應量線性迴歸 0.63、分位數迴歸 0.73–1.3 個標準差；83% 學生認為 AI 解釋不輸甚至優於人類教師。",
   "dumb_approach": "把通用聊天機器人直接丟給學生當家教，以為能回答問題就等於能教。原文直言這類工具是設計來 helpful、不是 promote learning，無引導使用讓學生不經批判思考就完成作業——正是站內 PNAS 那篇練習漲 48%、考試跌 17% 的同一個坑。",
   "smart_takeaway": "先把教學法工程化再上 AI：系統提示寫入主動學習、認知負荷管理、成長心態；多步驟題目用平台強制依序鷹架（光靠提示詞靠不住，AI 會跳步）；每題預先寫好逐步詳解餵給模型防幻覺；保留 AI 獨有優勢——即時個人化回饋與自訂步調。課堂時間留給高階解題與專題。",
-  "limitations_and_risks": "單一課程、單一學校、兩個物理主題（表面張力、流體流動），且是首次接觸新教材階段，作者明言不預設在複雜綜合與高階批判思考情境也贏；成效可能依賴高品質教學影片、GPT-4 等級模型、專家逐題寫的提示與鷹架平台，前置成本不低，不是開個聊天視窗就複製得了。非自報（同儕審查 RCT）。",
+  "limitations_and_risks": "49 分鐘為平台紀錄中位數、60 分鐘為研究者估算，時間比較量法不同；單一課程、單一學校、兩個物理主題（表面張力、流體流動），且是首次接觸新教材階段，作者明言不預設在複雜綜合與高階批判思考情境也贏；成效可能依賴高品質教學影片、GPT-4 等級模型、專家逐題寫的提示與鷹架平台，前置成本不低，不是開個聊天視窗就複製得了。非自報（同儕審查 RCT）。",
   "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/",
   "source_label": "Scientific Reports 同儕審查論文（PMC 全文）",
   "verified_date": "2026-12-25",
@@ -38,7 +38,7 @@
     },
     {
       "type": "paragraph",
-      "text": "結果不太客氣。後測中位數，AI 組 4.5 分，課堂組 3.5 分；相對前測基準 2.75，AI 組的學習增益中位數是課堂組的**兩倍多**。而且 AI 組花的時間更少：中位數 **49 分鐘**，課堂是實打實的 **60 分鐘**，70% 的學生在一小時內完成。論文的結論句寫得很白："
+      "text": "結果不太客氣。後測中位數，AI 組 4.5 分，課堂組 3.5 分；相對前測基準 2.75，AI 組的學習增益中位數是課堂組的**兩倍多**。時間要講清楚量法：AI 組是平台紀錄，中位數 **49 分鐘**、約三成超過 60 分鐘；課堂組的 **60 分鐘是估算**——75 分鐘扣掉前後測 15 分鐘，研究者假設剩下都用在學習。兩個數字不是同一把尺。論文的結論句寫得很白："
     },
     {
       "type": "quote",
@@ -48,7 +48,7 @@
       "type": "image",
       "src": "assets/cases/harvard-ai-tutor/learning-gains-fig1.webp",
       "alt": "學習增益對比圖：AI 組與課堂組後測及前測基準線",
-      "caption": "論文 Fig. 1：AI 組學習增益中位數是課堂組兩倍多。",
+      "caption": "論文 Fig. 1：相對前測，AI 組學習增益中位數是課堂組兩倍多。",
       "credit": "Scientific Reports／PMC（CC BY-NC-ND）",
       "credit_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/"
     },

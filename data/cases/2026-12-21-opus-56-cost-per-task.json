@@ -3,11 +3,11 @@
   "date": "2026-12-21",
   "category": "AI 新聞",
   "title": "同樣分數，一個收 3.35 美元，另一個收 32.63——貴的那個貴在哪？",
-  "claim_summary": "第三方評測 Artificial Analysis 實測 Claude Opus 5.6：與前冠軍 Fable 5.2 同分時，每任務成本只要約一成；連 low 檔都贏上一代 max。定價表沒變，省錢來自每任務用更少 token。但辦公知識工作評測反而退步。",
-  "evidence_quote_and_data": "原文：\"Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task\"（$3.35 vs $32.63，兩者同分 62）；\"the savings come from using fewer tokens per task\"。Opus 5.6 max 65 分登頂 Intelligence Index v5.1，高前冠軍 3 分；low 檔 59 分贏 Opus 5.5 max 的 55 分，成本 $1.42 vs $12.22。定價不變：Opus 5.6 $4/$20、Sonnet 5.6 $2/$10（每 1M token）。反面：AA-Briefcase 1758 Elo 輸 Opus 5.5 的 1789 且在信賴區間外；幻覺率 50% 降至 31%。方法頁：https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
+  "claim_summary": "第三方評測 Artificial Analysis 實測 Claude Opus 5.6：與前冠軍 Fable 5.2 同分時，每任務成本估計只要約一成（評測估算，非一般任務帳單保證）；連 low 檔都贏上一代 max。定價表沒變，省錢來自每任務用更少 token。但辦公知識工作評測反而退步。",
+  "evidence_quote_and_data": "原文：\"Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task\"（$3.35 vs $32.63，兩者同分 62）；\"the savings come from using fewer tokens per task\"。Opus 5.6 max 65 分登頂 Intelligence Index v5.1，高前冠軍 3 分；low 檔 59 分贏 Opus 5.5 max 的 55 分，成本 $1.42 vs $12.22。定價不變：Opus 5.6 $4/$20、Sonnet 5.6 $2/$10（每 1M token）。反面（比較對象皆 Opus 5.5、皆用 max）：AA-Briefcase Elo 1,758 輸 Opus 5.5 的 1,789 且在信賴區間外；AA-Omniscience 幻覺率 Opus 5.6 為 31%、Opus 5.5 為 50%。原文指數為 v5.1，動態指數頁已有新版，保留當時版本與設定；成本為該版評測估算（3.35 約為 32.63 的 10.3%），無法保證一般任務帳單相同。方法頁：https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index",
   "dumb_approach": "只比每百萬 token 定價表選模型，或無腦全開 max 檔，以為分數最高就最划算。",
   "smart_takeaway": "用自己的任務量每完成一件事花多少錢；effort 從 low/xhigh 起跳、失敗才升檔；辦公文件類任務另行驗收；幻覺率降到三成仍不能省事實查核。",
-  "limitations_and_risks": "複合指數為 AA 自家權重（9 項評測加權），部分子評測為私有題集；每任務成本綁 AA 任務組合與 2026-12-21 定價快照，不等於實際帳單；effort 檔位跨廠商不可直接對照；跑分開啟 Anthropic default fallback。",
+  "limitations_and_risks": "複合指數為 AA 自家權重（9 項評測加權），部分子評測為私有題集；每任務成本為評測估算，綁 AA 任務組合、Intelligence Index v5.1 與 2026-12-21 定價快照，不等於實際帳單；effort 檔位跨廠商不可直接對照；跑分開啟 Anthropic default fallback。",
   "source_url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
   "source_label": "Artificial Analysis 第三方實測",
   "verified_date": "2026-12-25",
@@ -51,7 +51,7 @@
     },
     {
       "type": "paragraph",
-      "text": "AA 沒有只報喜。辦公知識工作的 AA-Briefcase，Opus 5.6 只有 1758 Elo，**輸給上一代的 1789 且在信賴區間外**；幻覺率從 50% 降到 **31%**，進步很大，但三成的意思是事實查核一步都不能省。"
+      "text": "AA 沒有只報喜。辦公知識工作的 AA-Briefcase，Opus 5.6 只有 1,758 Elo，**輸給 Opus 5.5 的 1,789 且在信賴區間外**；AA-Omniscience 幻覺率 Opus 5.6 為 **31%**、Opus 5.5 為 50%（皆用 max），進步很大，但三成的意思是事實查核一步都不能省。"
     },
     {
       "type": "image",
@@ -67,7 +67,7 @@
     },
     {
       "type": "paragraph",
-      "text": "笨做法是**只比定價表**或無腦全開 max。好做法是量**每完成一件事花多少錢**，effort 從低檔起跳、失敗才升檔，辦公文件類任務另行驗收。限制：指數是 AA 自家 9 項評測加權、部分題集私有，成本綁他們的任務組合與 12 月 21 日定價快照，不等於你的帳單；effort 檔位跨廠商也不能直接對照。"
+      "text": "笨做法是**只比定價表**或無腦全開 max。好做法是量**每完成一件事花多少錢**，effort 從低檔起跳、失敗才升檔，辦公文件類任務另行驗收。限制：指數是 AA 自家 9 項評測加權、部分題集私有，成本是評測估算，綁他們的任務組合、指數 v5.1 與 12 月 21 日定價快照，不等於你的帳單；effort 檔位跨廠商也不能直接對照。"
     }
   ]
 }

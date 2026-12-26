@@ -2,18 +2,17 @@
   "id": "teacher-ai-motivation-drop-turkey-rct",
   "date": "2026-06-25",
   "category": "教育",
-  "title": "193 位老師拿到 AI，學生成績沒變——但這個變了",
-  "claim_summary": "土耳其私立學校鏈隨機分派教師使用客製 AI 教學助理後，學生內在動機下降 0.11 個標準差，平均學業表現沒有改變；原本表現較弱教師的學生，成績與信心都顯著下降。省下備課工夫的是老師，承受代價的可能是學生。",
-  "evidence_quote_and_data": "論文摘要：「Providing teachers with AI reduced student intrinsic motivation by 0.11 standard deviations, with students rating AI-assisted courses as less enjoyable, less interesting, and less important.」「AI did not affect average academic performance, but among students of lower-performing teachers, it significantly reduced both academic performance and students' confidence.」樣本佐證 Knowledge at Wharton 2026-12-08：「The yearlong study spanned 2,816 students and 193 teachers across 11 subjects in 14 schools.」https://knowledge.wharton.upenn.edu/article/students-lose-motivation-when-teachers-use-ai/ Hechinger 2026-07-13：「Over 10 weeks, teachers primarily used the tool to generate lecture notes, assignments and exams.」https://hechingerreport.org/proof-points-ai-in-teaching/",
+  "title": "193 位老師分兩組，成績沒拉開——但這個變了",
+  "claim_summary": "土耳其私立學校鏈 193 位教師隨機分兩組，只有實驗組取得客製 AI 教學助理與訓練；之後，學生內在動機下降 0.11 個標準差，平均學業表現沒有改變；原本表現較弱教師的學生，成績與信心都顯著下降。省下備課工夫的是老師，承受代價的可能是學生。",
+  "evidence_quote_and_data": "論文摘要：「Providing teachers with AI reduced student intrinsic motivation by 0.11 standard deviations, with students rating AI-assisted courses as less enjoyable, less interesting, and less important.」「AI did not affect average academic performance, but among students of lower-performing teachers, it significantly reduced both academic performance and students' confidence.」193 是兩組教師總人數，Wharton 原文：「The scholars divided them into two groups.」實驗組取得客製工具與訓練，對照組照常上課；對照組未獲研究團隊提供工具，不能推斷全程沒用其他 AI。樣本佐證 Knowledge at Wharton 2026-12-08：「The yearlong study spanned 2,816 students and 193 teachers across 11 subjects in 14 schools.」https://knowledge.wharton.upenn.edu/article/students-lose-motivation-when-teachers-use-ai/ Hechinger 2026-07-13：「Over 10 weeks, teachers primarily used the tool to generate lecture notes, assignments and exams.」https://hechingerreport.org/proof-points-ai-in-teaching/",
   "dumb_approach": "以為老師省時間＝教學自動變好，把講義、作業、考卷整包交給 AI 生成，成品看起來完整就直接用，不換例子、不改語氣、不核對難度；原本較弱的老師最容易原封不動端上桌。",
   "smart_takeaway": "AI 產出只當第一稿，老師親改三件事：換學生認得的生活例子、加入自己的講法與提問、逐題核對數字與難度。學校導入同時量學生動機、信心與外部考試成績，優先陪跑原本表現較弱的教師。",
-  "limitations_and_risks": "SSRN 工作論文未經同儕審查；僅土耳其一條私立學校鏈、2025 春季一學期、一種客製工具。對照組仍可自行用其他 AI，比的是拿到客製助理對照常。無教室觀察與教材分析，「失去個人聲音」是作者解釋非證明機制。動機降幅 0.11 標準差屬 modest，傷害集中次群體仍需複製。",
+  "limitations_and_risks": "SSRN 工作論文未經同儕審查，稿件日期與模型精確版本本次未核對；僅土耳其一條私立學校鏈、一種客製工具，工具使用期 10 週（Wharton 以一學年描述整體研究，勿混寫成全年持續使用）。對照組未獲研究團隊提供工具，但仍可自行用其他 AI，比的是拿到客製助理對照常。無教室觀察與教材分析，「失去個人聲音」是作者解釋非證明機制。動機降幅 0.11 標準差屬 modest，傷害集中次群體仍需複製。",
   "source_url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7007339",
   "source_label": "SSRN 工作論文（未經同儕審查）＋ Hechinger Report、Knowledge at Wharton 查核報導",
   "verified_date": "2026-12-26",
   "published_at": "2026-12-26T01:46:54+08:00",
   "tools": [
-    "GPT-4o",
     "客製AI教學助理"
   ],
   "tags": [
@@ -31,7 +30,7 @@
     },
     {
       "type": "paragraph",
-      "text": "這篇論文寫於 **2026 年 6 月 25 日**，同年 7 月 20 日張貼到 SSRN，標題直接不客氣：**Generative AI Can Harm Teaching**。Hechinger Report 在 2026 年 7 月 13 日先報導了這份草稿，華頓商學院自家媒體 Knowledge at Wharton 則在 2026 年 12 月 8 日跟進。作者是賓州大學華頓商學院的 Alp Sungu、Benjamin Lira 與 Angela Duckworth，他們問了一個很少人問的問題：大家都在研究學生用 AI 會不會變笨，那**老師用 AI** 呢？"
+      "text": "這篇 SSRN 工作論文（未經同儕審查）標題直接不客氣：**Generative AI Can Harm Teaching**。Hechinger Report 在 2026 年 7 月 13 日報導了這份草稿，華頓商學院自家媒體 Knowledge at Wharton 則在 2026 年 12 月 8 日跟進。作者是賓州大學華頓商學院的 Alp Sungu、Benjamin Lira 與 Angela Duckworth，他們問了一個很少人問的問題：大家都在研究學生用 AI 會不會變笨，那**老師用 AI** 呢？"
     },
     {
       "type": "heading",
@@ -39,7 +38,7 @@
     },
     {
       "type": "paragraph",
-      "text": "研究在土耳其一條私立國高中學校鏈進行，時間是 2025 年春季。193 位老師、**2,816 名學生**、14 所學校、11 個科目，教師被隨機分派：一組拿到依土耳其國家課程客製的 AI 教學助理加訓練，另一組照常教。10 週裡，老師主要拿它生成講義、作業和考卷。換句話說，這不是實驗室裡的假想情境，就是每天備課桌上發生的事。"
+      "text": "研究在土耳其一條私立國高中學校鏈進行，時間是 2025 年春季。193 位老師是**兩組總人數**，連同 **2,816 名學生**、14 所學校、11 個科目隨機分派：只有實驗組拿到依土耳其國家課程客製的 AI 教學助理加訓練，對照組照常教（未獲研究團隊工具，不代表全程沒用其他 AI）。10 週工具使用期裡，實驗組老師主要拿它生成講義、作業和考卷。換句話說，這不是實驗室裡的假想情境，就是每天備課桌上發生的事。"
     },
     {
       "type": "paragraph",

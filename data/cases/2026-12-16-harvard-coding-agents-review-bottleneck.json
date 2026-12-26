@@ -2,12 +2,12 @@
   "id": "harvard-coding-agents-review-bottleneck",
   "date": "2026-12-16",
   "category": "程式與開發",
-  "title": "程式碼多 44%，完成工作卻沒跟上：655 家公司卡在哪一步？",
-  "claim_summary": "企業導入 AI 編碼代理 12 個月後，程式碼產出大幅上升，但完成的工作量只小幅上升且統計不穩固；省下的寫碼時間被更長的程式碼審查吃掉，瓶頸從寫移到審。",
-  "evidence_quote_and_data": "「covering 445M work events — GitHub coding activity, Jira issues, and Google Calendar events — for 720,542 workers at 655 firms」「AI agents lead to larger additional increases in all three measures — 44.0% for lines of code, 36.0% for commits, and 35.7% for pull requests opened」「increases of 13.7% on Jira issues and 18.0% on Jira epics, both of which are marginally insignificant」「after adoption of AI agents, the average time from the code's review submission to its merge increases by 56.1%」「only about 62.7% of the additional pull requests opened following agent adoption are merged, well below the 86.1% of pull requests merged at baseline」「while AI tools substantially raise measures of intermediate code output, these gains do not translate into proportional changes in software output or employment」2026-12-16 版，舊版 718 家數字已作廢不用。",
+  "title": "送審件數多 35.7%，交付卻沒跟上：655 家公司卡在哪一步？",
+  "claim_summary": "企業導入 AI 編碼代理 12 個月後，每人每月開出的 PR 估計多 35.7%，但完成的工作量只小幅上升且統計不穩固；從送審到合併的經過時間估計多了 56.1%（含排隊等待），瓶頸從寫移到審。",
+  "evidence_quote_and_data": "「covering 445M work events — GitHub coding activity, Jira issues, and Google Calendar events — for 720,542 workers at 655 firms」「AI agents lead to larger additional increases in all three measures — 44.0% for lines of code, 36.0% for commits, and 35.7% for pull requests opened」；44.0% 作者明寫「this estimate is also marginally insignificant」，以 PR +35.7%／提交 +36.0% 為主要支柱「increases of 13.7% on Jira issues and 18.0% on Jira epics, both of which are marginally insignificant」「after adoption of AI agents, the average time from the code's review submission to its merge increases by 56.1%」（送審到合併的經過時間，含等待排隊，不能解讀為審查者實際多花 56.1% 工時）「only about 62.7% of the additional pull requests opened following agent adoption are merged（62.7% 的分母是新增的 PR）, well below the 86.1% of pull requests merged at baseline」「while AI tools substantially raise measures of intermediate code output, these gains do not translate into proportional changes in software output or employment」2026-12-16 版，舊版 718 家數字已作廢不用。",
   "dumb_approach": "把程式碼行數、commit 數當生產力指標，只看產量儀表板就宣布提速；以為寫碼變快產出與人力需求等比例跟著變，忽略審查、測試、部署才是上限。",
-  "smart_takeaway": "導入前先量審查容量：追蹤 PR 送審到合併時間、退回率、每件留言數與實際結案量，不只看行數；把省下的寫碼人力排進審查（模型估計審查勞動 +43.4%、寫碼 −22.7%），用較小變更批次降審查負擔，每季重測。",
-  "limitations_and_risks": "未經同儕審查的工作論文，結論未經第三方驗證；資料來自單一平台 Jellyfish 同意研究的客戶，未必代表所有企業；44.0% 與 13.7% 邊際顯著/不顯著，不能讀成產出完全沒增加；完成工作以 Jira 計數不量品質營收；資料止於 2026-08；就業估計噪音大。",
+  "smart_takeaway": "導入前先量審查容量：追蹤 PR 送審到合併時間、退回率、每件留言數與實際結案量，不只看行數；把省下的寫碼人力排進審查（模型推估審查勞動 +43.4%、寫碼 −22.7%，非直接量測），用較小變更批次降審查負擔，每季重測。",
+  "limitations_and_risks": "未經同儕審查的工作論文，結論未經第三方驗證；資料來自單一平台 Jellyfish 同意研究的客戶，未必代表所有企業；44.0% 程式碼行數為 marginally insignificant，Jira issues +13.7% 與 epics +18.0% 均有統計不確定性（摘要與正文對前者顯著性措辭有落差），不能讀成產出完全沒增加；+56.1% 為含排隊的經過時間、非審查工時；人力調配 −22.7%／+43.4% 為模型推估；完成工作以 Jira 計數不量品質營收；資料止於 2026-08；就業估計噪音大。",
   "source_url": "https://fion.ac/jellyfish.pdf",
   "source_label": "Harvard University 工作論文（Chen & Stratton，未經同儕審查）",
   "verified_date": "2026-12-26",
@@ -49,7 +49,7 @@
     },
     {
       "type": "paragraph",
-      "text": "論文把工具分兩代。**助理**（assistants）是打字時跳出建議的那種；**代理**（agents）是能接下任務、自己改多個檔案、跑測試再修正的那種。兩代的結果差很多，這也是這篇研究最容易被二手報導講混的地方。導入代理 12 個月後，企業的程式碼行數估計增加 **44.0%**，commit 增加 36.0%，送審的 pull request 增加 35.7%。寫碼這一關，確實變快了。"
+      "text": "論文把工具分兩代。**助理**（assistants）是打字時跳出建議的那種；**代理**（agents）是能接下任務、自己改多個檔案、跑測試再修正的那種。兩代的結果差很多，這也是這篇研究最容易被二手報導講混的地方。導入代理 12 個月後，每人每月開出的 pull request 估計多 **35.7%**，commit 增加 36.0%。程式碼行數估增 44.0%，但作者明寫這個估計 **marginally insignificant**，統計上站不穩，先別拿它當招牌。送審量這一關，確實變多了。"
     },
     {
       "type": "heading",
@@ -61,7 +61,7 @@
     },
     {
       "type": "paragraph",
-      "text": "時間花去哪了？審查。程式碼從送審到合併的平均時間增加 **56.1%**，每件變更收到的留言數增加 38.6%。新增送審的 pull request 裡，只有約 **62.7%** 最後被合併，遠低於導入前的 86.1%。"
+      "text": "時間花去哪了？排隊加審查。程式碼從送審到合併的**經過時間**估計增加 **56.1%**——這含等待排隊，不能讀成審查者實際多花 56.1% 工時。每件變更收到的留言數增加 38.6%。新增送審的 pull request 裡（分母是新增的 PR），只有約 **62.7%** 最後被合併，遠低於導入前的 86.1%。"
     },
     {
       "type": "paragraph",
@@ -73,7 +73,7 @@
     },
     {
       "type": "paragraph",
-      "text": "翻成白話：**中間產物變多了，最終產出和人力沒有等比例變**。工程師本來就只有 30–40% 的時間在寫程式，其餘在審查、開會、規劃；把寫碼加速，只是把更多工作推到下一個關口。研究模型還估計，企業實際上把人力往審查挪：審查勞動增加 43.4%，寫碼勞動減少 22.7%。就業方面，作者明說無法把顯著變化歸因於 AI。"
+      "text": "翻成白話：**中間產物變多了，最終產出和人力沒有等比例變**。工程師本來就只有 30–40% 的時間在寫程式，其餘在審查、開會、規劃；把寫碼加速，只是把更多工作推到下一個關口。研究模型還推估（非直接量測），企業把人力往審查挪：審查勞動 +43.4%，寫碼勞動 −22.7%。就業方面，作者明說無法把顯著變化歸因於 AI。"
     },
     {
       "type": "heading",
