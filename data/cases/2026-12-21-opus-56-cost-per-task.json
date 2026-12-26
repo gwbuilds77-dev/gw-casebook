@@ -1,6 +1,7 @@
 {
   "id": "opus-56-cost-per-task",
   "date": "2026-12-21",
+  "evidence_type": "第三方評測",
   "category": "AI 新聞",
   "title": "同樣分數，一個收 3.35 美元，另一個收 32.63——貴的那個貴在哪？",
   "claim_summary": "第三方評測 Artificial Analysis 實測 Claude Opus 5.6：與前冠軍 Fable 5.2 同分時，每任務成本估計只要約一成（評測估算，非一般任務帳單保證）；連 low 檔都贏上一代 max。定價表沒變，省錢來自每任務用更少 token。但辦公知識工作評測反而退步。",

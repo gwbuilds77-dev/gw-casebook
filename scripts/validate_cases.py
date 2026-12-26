@@ -37,6 +37,7 @@ OPTIONAL_TEXT_FIELDS = (
     "source_url",
     "video_url",
     "source_label",
+    "evidence_type",
     "verified_date",
     "published_at",
 )
@@ -268,6 +269,12 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
         errors.append(f"{path}: 'video_url' 必須是有效的 http:// 或 https:// 網址（實際：{video_url!r}）。")
     normalized["video_url"] = video_url
 
+    evidence_types = ['同儕審查', '工作論文／預印本', '第三方評測', '官方公告', '媒體報導', '當事人自述']
+    evidence = raw.get("evidence_type", "未分類")
+    if "evidence_type" in raw and evidence not in evidence_types:
+        errors.append(f"{path}: evidence_type 請選用 {'、'.join(evidence_types)}。")
+    normalized["evidence_type"] = evidence
+
     # source_label optional text.
     source_label_raw = raw.get("source_label")
     if source_label_raw is None:
@@ -394,6 +401,9 @@ def run(cases_dir: Path, output_path: Path, build: bool) -> int:
         )
         print(f"已產生索引檔：{output_path}")
 
+        from article_pages import build_articles
+        build_articles(cases_dir.parent.parent, cases, SITE_URL)
+
         # RSS feed: written into assets/ because the Pages deploy copies
         # the whole assets/ directory (feed.xml at repo root would not
         # be copied). Same sort order as the site listing.
@@ -420,7 +430,7 @@ def build_feed(cases: list[dict[str, Any]]) -> str:
         items.append(
             "    <item>\n"
             f"      <title>{xml_escape(item['title'])}</title>\n"
-            f"      <link>{xml_escape(link)}</link>\n"
+            f"      <link>{SITE_URL}assets/articles/{item['id']}.html</link>\n"
             f"      <guid isPermaLink=\"true\">{xml_escape(link)}</guid>\n"
             f"      <description>{xml_escape(item['claim_summary'])}</description>\n"
             f"      <category>{xml_escape(item['category'])}</category>\n"

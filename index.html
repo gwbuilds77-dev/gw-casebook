@@ -312,6 +312,11 @@
       </section>
 
       <section id="cases-section" class="container cases-section" aria-label="案例列表">
+        <div class="discovery">
+          <select id="evidence-filter" aria-label="證據類型"><option value="">全部證據類型</option></select>
+          <button id="saved-filter" aria-pressed="false" title="收藏保存在這個瀏覽器">我的收藏</button>
+          <small id="storage-note" role="status" hidden>瀏覽器未開放儲存，收藏僅限本次瀏覽。</small>
+        </div>
         <div class="results-bar">
           <p id="results-summary" class="results-summary mono" role="status" aria-live="polite" aria-atomic="true">
             正在載入案例索引…
@@ -398,6 +403,23 @@
       </svg>
     </button>
 
+    <div id="pair-bar" hidden>
+      <span id="pair-count" role="status"></span>
+      <button id="pair-start" disabled>開始對照</button>
+      <button id="pair-clear">清除</button>
+    </div>
+    <dialog id="pair-dialog" aria-labelledby="pair-title">
+      <div class="pair-tools">
+        <h2 id="pair-title">案例對照</h2>
+        <button id="pair-copy">複製對照連結</button>
+        <button id="pair-close" autofocus>關閉</button>
+      </div>
+      <input id="pair-url" aria-label="請手動複製對照連結" readonly hidden>
+      <div class="pair-scroll" tabindex="0" role="region" aria-label="兩篇案例逐項對照">
+        <table id="pair-table" aria-label="案例對照"></table>
+      </div>
+    </dialog>
+
     <dialog id="case-dialog" class="case-dialog" aria-labelledby="dialog-title">
       <div class="case-dialog__panel">
         <div class="case-dialog__topbar">
@@ -429,6 +451,7 @@
             <span id="reader-source-label" hidden></span>
           </div>
 
+          <div id="reader-actions"></div>
           <div id="dialog-taxonomy" class="taxonomy-row" hidden></div>
 
           <section id="dialog-story" class="story" aria-label="雜誌故事" hidden></section>
@@ -499,6 +522,7 @@
             </h3>
             <p id="dialog-risk" class="detail-text"></p>
           </section>
+          <section id="related" aria-label="相關案例"></section>
         </div>
 
         <footer class="case-dialog__footer">

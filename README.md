@@ -78,3 +78,10 @@ python3 -m http.server 8000
 1. 前往 Repository 的 **Settings → Pages**。
 2. **Build and deployment → Source** 選擇 **GitHub Actions**。
 3. 建議於 **Settings → Branches / Rulesets** 保護 `main`，並將 Required status check 設為 `validate`。
+
+## 閱讀與對照
+
+- Muse 上稿時可在單篇 JSON 填入 `evidence_type`，依支撐文章核心結論的主要證據選一種「同儕審查」、「工作論文／預印本」、「第三方評測」、「官方公告」、「媒體報導」或「當事人自述」。未填會顯示「未分類」。例如媒體專訪中由受訪者自行提供的成效數據歸入「當事人自述」。這是來源分類，不代表可信度評分。
+- 相關案例依共用標籤、工具、分類和證據類型排序，最多三篇。收藏僅存於目前瀏覽器。先在卡片選兩篇，再按「開始對照」即可複製分享連結，格式為 `?compare=<id>,<id>`。
+- 執行 `python3 scripts/validate_cases.py --build` 會一併產生 `assets/articles/<id>.html` 與 `assets/sitemap.xml`，由既有 Pages 流程打包。單篇含靜態內文、canonical、社群摘要與 Article 結構化資料。RSS 以新頁面為連結，保留原本 GUID。舊版 `?case=<id>` 和 `?case=<id>&view=check` 仍可使用。
+- 用 `python3 -m unittest discover -s tests` 檢查建置產物與 RSS。

@@ -132,21 +132,217 @@ function safeHttpUrl(value) {
   }
 }
 
-// Share only the requested case, never the visitor's search or tracking parameters.
+// Keep resource links stable when navigating between the archive and article paths.
+const root = new URL("./", import.meta.url);
+for (const link of document.querySelectorAll('a[href^="."], link[href^="."]')) {
+  link.href = new URL(link.getAttribute("href"), document.baseURI).href;
+}
+const evidenceFilter = document.querySelector("#evidence-filter");
+const savedFilter = document.querySelector("#saved-filter");
+const pairDialog = document.querySelector("#pair-dialog");
+const pairBar = document.querySelector("#pair-bar");
+const savedKey = "gw-casebook-saved";
+let savedOnly = false;
+let pair = [];
+
+function readSaved() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(savedKey));
+    if (Array.isArray(ids)) return new Set(ids);
+  } catch { /* Storage may be blocked. Keep an in-memory list. */ }
+  return new Set();
+}
+let saved = readSaved();
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function updateActions() {
+  savedFilter.setAttribute("aria-pressed", String(savedOnly));
+  savedFilter.textContent = `我的收藏 · ${state.cases.filter(c => saved.has(c.id)).length}`;
+  for (const button of document.querySelectorAll("[data-save], [data-pair]")) {
+    const isSave = button.hasAttribute("data-save");
+    const active = isSave ? saved.has(button.dataset.save) : pair.includes(button.dataset.pair);
+    button.setAttribute("aria-pressed", String(active));
+    button.textContent = isSave ? (active ? "★ 已收藏" : "☆ 收藏") : (active ? "✓ 已選" : "＋ 對照");
+    button.disabled = !isSave && !active && pair.length === 2;
+  }
+  pairBar.hidden = !pair.length;
+  document.querySelector("#pair-start").disabled = pair.length !== 2;
+  document.querySelector("#pair-count").textContent = pair.length === 1 ? "再選一篇對照" : "已選兩篇";
+}
+
+function actionsFor(record, allowPair) {
+  const row = document.createElement("div");
+  row.className = "case-actions";
+  const save = element("button", "收藏");
+  save.dataset.save = record.id;
+  save.setAttribute("aria-label", "收藏 " + record.title);
+  save.onclick = () => {
+    if (saved.has(record.id)) saved.delete(record.id);
+    else saved.add(record.id);
+    try {
+      localStorage.setItem(savedKey, JSON.stringify([...saved]));
+    } catch {
+      if (els.dialog.open) row.querySelector("span").textContent = "收藏僅限本次瀏覽";
+      document.querySelector("#storage-note").hidden = false;
+    }
+    if (savedOnly) {
+      renderCases();
+      if (!els.dialog.open) savedFilter.focus();
+    } else updateActions();
+  };
+  row.append(element("span", record.evidence_type), save);
+  if (allowPair) {
+    const select = element("button", "對照");
+    select.dataset.pair = record.id;
+    select.setAttribute("aria-label", "對照 " + record.title);
+    select.onclick = () => {
+      pair = pair.includes(record.id) ? pair.filter(id => id !== record.id) : [...pair, record.id];
+      updateActions();
+    };
+    row.append(select);
+  }
+  return row;
+}
+
+function showRelated(record) {
+  const section = document.querySelector("#related");
+  section.replaceChildren(element("h3", "相關案例"));
+  const normalize = value => foldSearch(value).replace(/\s/g, "");
+  const tags = (record.tags || []).map(normalize);
+  const tools = (record.tools || []).map(normalize);
+  const matches = state.cases.filter(c => c.id !== record.id && !c.is_example).map(c => {
+    const shared = (c.tags || []).filter(tag => tags.includes(normalize(tag)));
+    const tool = (c.tools || []).find(t => tools.includes(normalize(t)));
+    const category = c.category === record.category && c.category !== "其他";
+    const evidence = c.evidence_type === record.evidence_type && c.evidence_type !== "未分類";
+    const score = shared.length * 5 + (tool ? 3 : 0) + (category ? 2 : 0) + Number(evidence);
+    return {c, score, reason: shared[0] || tool || (category ? c.category : c.evidence_type)};
+  }).filter(m => m.score).sort((a, b) => b.score - a.score).slice(0, 3);
+  section.hidden = !matches.length;
+  for (const {c, reason} of matches) {
+    const link = element("a", c.title);
+    link.prepend(element("small", reason));
+    link.href = caseHref(c.id);
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openCaseModal(c.id, {syncUrl: false});
+      history.replaceState(history.state, "", link.href);
+      els.dialogCloseBtn.focus({preventScroll:true});
+    };
+    section.append(link);
+  }
+}
+
+function pairHref() {
+  const url = new URL(root);
+  url.searchParams.set("compare", pair.join(","));
+  return url.href;
+}
+
+function showPair() {
+  const records = pair.map(id => state.cases.find(c => c.id === id));
+  const table = document.querySelector("#pair-table");
+  table.replaceChildren();
+  const header = table.createTHead().insertRow();
+  for (const [index, record] of records.entries()) {
+    const cell = document.createElement("th");
+    cell.scope = "col";
+    cell.id = "pair-" + index;
+    const link = element("a", record.title);
+    link.href = caseHref(record.id);
+    cell.append(link);
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  for (const [label, field] of [["證據類型", "evidence_type"], ["來源", "source_label"],
+    ["查核日期", "verified_date"], ["摘要", "claim_summary"], ["關鍵證據", "evidence_quote_and_data"],
+    ["常見誤區", "dumb_approach"], ["更好的做法", "smart_takeaway"], ["限制與風險", "limitations_and_risks"]]) {
+    const group = element("th", label);
+    group.colSpan = 2;
+    group.id = "field-" + field;
+    body.insertRow().append(group);
+    const row = body.insertRow();
+    for (const [index, record] of records.entries()) {
+      const cell = row.insertCell();
+      cell.setAttribute("headers", "pair-" + index + " " + group.id);
+      if (field === "source_label" && safeHttpUrl(record.source_url)) {
+        const link = element("a", record[field] || "查看來源");
+        link.href = safeHttpUrl(record.source_url);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        cell.append(link);
+      } else appendRichText(cell, record[field] || "未提供");
+    }
+  }
+  document.querySelector("#pair-copy").textContent = "複製對照連結";
+  document.querySelector("#pair-url").hidden = true;
+  pairDialog.showModal();
+  table.parentElement.scrollTop = 0;
+}
+
+function bindDiscovery() {
+  evidenceFilter.onchange = () => renderCases({animate:true});
+  savedFilter.onclick = () => {
+    savedOnly = !savedOnly;
+    renderCases({animate:true});
+  };
+  window.addEventListener("storage", event => {
+    if (event.key !== savedKey && event.key !== null) return;
+    saved = readSaved();
+    if (savedOnly) renderCases();
+    else updateActions();
+  });
+  document.querySelector("#pair-clear").onclick = () => {
+    const first = document.querySelector('[data-pair][aria-pressed="true"]');
+    pair = [];
+    updateActions();
+    (first || savedFilter).focus();
+  };
+  document.querySelector("#pair-start").onclick = () => {
+    history.pushState({fromPairList:true}, "", pairHref());
+    showPair();
+  };
+  document.querySelector("#pair-close").onclick = () => pairDialog.close();
+  pairDialog.onclose = () => {
+    if (!new URLSearchParams(location.search).has("compare")) return;
+    if (history.state?.fromPairList) history.back();
+    else history.replaceState(null, "", root);
+  };
+  document.querySelector("#pair-copy").onclick = async event => {
+    const button = event.currentTarget;
+    try {
+      await navigator.clipboard.writeText(pairHref());
+      button.textContent = "已複製連結";
+    } catch {
+      const field = document.querySelector("#pair-url");
+      field.hidden = false;
+      field.value = pairHref();
+      field.select();
+    }
+  };
+}
+
 function caseHref(id, checkOnly = false) {
-  const url = new URL(window.location.href);
-  url.search = "";
-  url.hash = "";
+  if (!checkOnly) return new URL("assets/articles/" + id + ".html", root).href;
+  const url = new URL(root);
   url.searchParams.set("case", id);
-  if (checkOnly) url.searchParams.set("view", "check");
+  url.searchParams.set("view", "check");
   return url.href;
 }
 
 function clearCaseUrl() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete("case");
-  if (url.searchParams.get("view") === "check") url.searchParams.delete("view");
-  history.replaceState(null, "", url);
+  history.replaceState(null, "", root);
+}
+
+function articleId() {
+  return new URLSearchParams(location.search).get("case") ||
+    location.pathname.match(/\/assets\/articles\/([a-z0-9-]+)\.html$/)?.[1];
 }
 
 function foldSearch(value) {
@@ -182,6 +378,8 @@ function getFilteredCases() {
     .map((term) => term.replace(/^#(?=.)/, ""));
   return state.cases.filter((item) =>
     (state.activeCategory === "全部" || item.category === state.activeCategory) &&
+    (!savedOnly || saved.has(item.id)) &&
+    (!evidenceFilter.value || evidenceFilter.value === item.evidence_type) &&
     terms.every((term) => item._searchText.includes(term)),
   );
 }
@@ -281,6 +479,7 @@ function createCaseCard(record, index) {
     card.appendChild(chipRow);
   }
 
+  card.append(actionsFor(record, true));
   const footer = document.createElement("div");
   footer.className = "case-card__footer";
 
@@ -322,6 +521,7 @@ function createCaseCard(record, index) {
 
   // Preserve text selection, video links and native open-in-new-tab gestures.
   card.addEventListener("click", (event) => {
+    if (event.target.closest("button")) return;
     const link = event.target.closest("a");
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
         (link && link !== articleLink && link !== checkLink) ||
@@ -456,6 +656,7 @@ function renderCases({animate = false} = {}) {
     }
   }
 
+  updateActions();
   const keyword = state.query.trim();
   const scope = state.activeCategory === "全部" ? "全部分類" : state.activeCategory;
   els.resultsSummary.textContent = keyword
@@ -598,7 +799,7 @@ function renderStory(record) {
         img.width = block.width;
         img.height = block.height;
       }
-      img.src = block.src;
+      img.src = new URL(block.src, root).href;
       img.alt = typeof block.alt === "string" ? block.alt : "";
       img.loading = "lazy";
       img.decoding = "async";
@@ -712,7 +913,34 @@ function hideMissingCaseBanner() {
   els.missingCaseBanner.hidden = true;
 }
 
-const homeTitle = document.title;
+const homeTitle = document.body.dataset.homeTitle || document.title;
+const homeSummary = document.body.dataset.homeSummary || document.querySelector('meta[name="description"]').content;
+
+function updatePageInfo(record, checkOnly = false) {
+  const title = record ? record.title + " · GW Casebook" : homeTitle;
+  const summary = record ? record.claim_summary : homeSummary;
+  const url = record ? caseHref(record.id) : root.href;
+  document.title = (checkOnly ? "查核卡｜" : "") + title;
+  const fields = {"og:title": title, "twitter:title": title, "description": summary,
+    "og:description": summary, "twitter:description": summary, "og:url": url,
+    "og:type": record ? "article" : "website"};
+  for (const [key, value] of Object.entries(fields)) {
+    document.querySelector(`meta[name="${key}"], meta[property="${key}"]`).content = value;
+  }
+  const schema = document.querySelector('script[type="application/ld+json"]');
+  if (schema && JSON.parse(schema.textContent).mainEntityOfPage !== url) schema.remove();
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!record) {
+    canonical?.remove();
+    return;
+  }
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.append(canonical);
+  }
+  canonical.href = url;
+}
 
 function setReaderView(record, checkOnly) {
   state.checkOnly = checkOnly;
@@ -722,7 +950,7 @@ function setReaderView(record, checkOnly) {
   els.dialogStory.hidden = !showStory;
   els.dialogTaxonomy.hidden = checkOnly || !els.dialogTaxonomy.childElementCount;
   els.dialogView.textContent = checkOnly ? "讀完整故事" : "只看查核卡";
-  document.title = `${checkOnly ? "查核卡｜" : ""}${record.title} · GW Casebook`;
+  updatePageInfo(record, checkOnly);
   resetCopyButton();
   els.dialogBody.scrollTop = checkOnly ? 0 : state.storyScroll;
   window.requestAnimationFrame(updateReadingProgress);
@@ -823,6 +1051,9 @@ function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = nu
   state.activeCaseId = record.id;
   state.storyScroll = 0;
   populateDialog(record);
+  document.querySelector("#reader-actions").replaceChildren(actionsFor(record, false));
+  showRelated(record);
+  updateActions();
   if (syncUrl) {
     history.pushState({ fromCaseList: true }, "", caseHref(caseId, checkOnly));
   }
@@ -867,17 +1098,31 @@ function handleDialogClose() {
   readerOrigin = null;
   resetEditorialHighlights();
   state.activeCaseId = null;
-  document.title = homeTitle;
+  updatePageInfo();
   resetCopyButton();
   // A Back navigation already removed the case. Never send a direct visitor away.
-  if (!new URLSearchParams(location.search).has("case")) return;
+  if (!articleId()) return;
   if (history.state?.fromCaseList) history.back();
   else clearCaseUrl();
 }
 
 function syncReaderFromUrl() {
   const params = new URLSearchParams(location.search);
-  const id = params.get("case");
+  const id = articleId();
+  if (params.has("compare") && !id) {
+    const ids = params.get("compare").split(",");
+    if (ids.length === 2 && ids[0] !== ids[1] && ids.every(id => state.cases.some(c => c.id === id))) {
+      pair = ids;
+      updateActions();
+      showPair();
+      return;
+    }
+    els.missingCaseText.textContent = "這組對照連結不完整或案例已下架，請重新選擇兩篇案例。";
+    els.missingCaseBanner.hidden = false;
+    clearCaseUrl();
+    return;
+  }
+  if (pairDialog.open) pairDialog.close();
   if (id) {
     openCaseModal(id, { checkOnly: params.get("view") === "check", syncUrl: false });
   } else {
@@ -981,6 +1226,8 @@ function bindEvents() {
   });
 
   els.resetFiltersBtn.addEventListener("click", () => {
+    savedOnly = false;
+    evidenceFilter.value = "";
     state.query = "";
     els.searchInput.value = "";
     syncSearchState();
@@ -1085,7 +1332,7 @@ async function loadCases() {
   const controls = [...els.categoryTabs, els.searchInput];
   for (const control of controls) control.disabled = true;
   try {
-    const response = await fetch("./data/cases.json", { cache: "no-store" });
+    const response = await fetch(new URL("data/cases.json", root), { cache: "no-store" });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -1108,6 +1355,12 @@ async function loadCases() {
       els.indexUpdatedAt.textContent = `共 ${state.cases.length} 筆資料`;
     }
 
+    document.querySelector("#static-story")?.remove();
+    document.body.classList.remove("static-mode");
+    evidenceFilter.length = 1;
+    for (const type of new Set(state.cases.map(c => c.evidence_type))) {
+      evidenceFilter.add(new Option(type, type));
+    }
     updateCategoryCounts();
     syncTabIndicator();
     renderCases();
@@ -1207,6 +1460,7 @@ function initThemeSwitch() {
 }
 
 initThemeSwitch();
+bindDiscovery();
 bindEvents();
 els.retryLoad.addEventListener("click", loadCases);
 const copyFeed = document.getElementById("copy-feed");
