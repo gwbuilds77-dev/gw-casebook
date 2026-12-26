@@ -62,6 +62,12 @@ def build_cards(root, cases):
             if len(balanced) != len(lines):
                 break
             lines = balanced
+        # Keep a short lead-in intact when the headline has a colon.
+        lead, separator, rest = case["title"].partition("：")
+        if separator and 520 < face.getlength(lead + separator) <= 1050:
+            tail = lines_for(rest, face)
+            if len(tail) + 1 == len(lines):
+                lines = [lead + separator, *tail]
         for i, line in enumerate(lines):
             y = 360 + (i - (len(lines) - 1) / 2) * size * 1.35
             draw.text((67, round(y)), line, INK, face, anchor="lm")
