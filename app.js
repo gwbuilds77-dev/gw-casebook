@@ -463,7 +463,30 @@ function createCaseCard(record, index) {
   summary.className = "case-card__summary";
   summary.textContent = record.claim_summary;
 
-  card.append(meta, title, summary);
+  const summaryViewport = document.createElement("div");
+  summaryViewport.className = "summary-viewport";
+  summaryViewport.id = `summary-${record.id}`;
+  summaryViewport.append(summary);
+  const summaryControl = document.createElement("div");
+  summaryControl.className = "summary-control";
+  summaryControl.hidden = true;
+  const summaryToggle = document.createElement("button");
+  summaryToggle.type = "button";
+  summaryToggle.className = "summary-toggle";
+  summaryToggle.setAttribute("aria-controls", summaryViewport.id);
+  summaryToggle.setAttribute("aria-expanded", "false");
+  const summaryToggleText = document.createElement("span");
+  summaryToggleText.textContent = "展開完整摘要";
+  const chevron = document.createElementNS(SVG_NS, "svg");
+  chevron.setAttribute("viewBox","0 0 24 24");
+  chevron.setAttribute("aria-hidden","true");
+  chevron.setAttribute("class","summary-chevron");
+  const arrow = document.createElementNS(SVG_NS,"path");
+  arrow.setAttribute("d","m6 9 6 6 6-6");
+  chevron.append(arrow);
+  summaryToggle.append(summaryToggleText,chevron);
+  summaryControl.append(summaryToggle);
+  card.append(meta, title, summaryViewport, summaryControl);
 
   const tools = Array.isArray(record.tools) ? record.tools : [];
   const tags = Array.isArray(record.tags) ? record.tags : [];
@@ -538,13 +561,125 @@ function createCaseCard(record, index) {
   });
 
   bindDirectionalShadow(card);
-  return card;
+  const slot = document.createElement("div");
+  slot.className = "case-card-slot";
+  slot.append(card);
+  bindSummaryPreview(slot, card, summaryViewport, summary, summaryControl, summaryToggle, summaryToggleText);
+  return slot;
 }
 
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const motionEase = "cubic-bezier(0.22, 1, 0.36, 1)";
 const canMove = () => !motionPreference.matches && typeof Element.prototype.animate === "function";
 const visibleRect = (r) => r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+
+// A stable grid slot contains the original article; desktop expansion is lifted
+// out of flow. Touch / narrow layouts expand in place. No duplicate article.
+const desktopSummary = window.matchMedia("(min-width:821px) and (any-hover:hover) and (any-pointer:fine)");
+let activeSummary = null;
+function bindSummaryPreview(slot, card, viewport, summary, control, toggle, label) {
+  let expanded = false, pinned = false, over = false, blocked = false;
+  let timer = 0, motion = null, closing = false;
+  const clearTimer = () => {clearTimeout(timer);timer=0;};
+  const updateSummaryLabel = () => {
+    label.textContent=expanded?"收起摘要":desktopSummary.matches?"移入展開摘要":"展開完整摘要";
+    toggle.setAttribute("aria-label",expanded?"收起摘要":desktopSummary.matches?"移入或點擊展開完整摘要":"展開完整摘要");
+  };
+  const refresh = () => {
+    if (!slot.isConnected || expanded || closing) return;
+    updateSummaryLabel();
+    const overflowing = summary.scrollHeight > summary.clientHeight + 1;
+    control.hidden = !overflowing;
+    card.classList.toggle("has-summary-overflow",overflowing);
+  };
+  const release = () => {
+    slot.classList.remove("summary-floating");
+    slot.style.removeProperty("--summary-slot-height");
+    card.style.removeProperty("--summary-card-height");
+  };
+  const finish = (target) => {
+    viewport.style.removeProperty("height");
+    if (!target) {
+      card.classList.remove("summary-expanding");
+      closing=false;
+      release();
+      refresh();
+    }
+  };
+  const setExpanded = (target, instant = false) => {
+    clearTimer();
+    if (target && control.hidden) return;
+    if (expanded===target && !closing) return;
+    const start = viewport.getBoundingClientRect().height;
+    motion?.cancel();motion=null;
+    expanded=target;
+    if (target) {
+      if(desktopSummary.matches && activeSummary && activeSummary!==api) activeSummary.close(true);
+      activeSummary=desktopSummary.matches ? api : null;
+      if(desktopSummary.matches && !slot.classList.contains("summary-floating")) {
+        // Slot itself never translates; keep its fractional height to avoid even
+        // a subpixel shift in later rows when the article floats.
+        const heldHeight=slot.getBoundingClientRect().height;
+        slot.style.setProperty("--summary-slot-height",heldHeight+"px");
+        card.style.setProperty("--summary-card-height",heldHeight+"px");
+        slot.classList.add("summary-floating");
+      }
+      card.classList.add("summary-expanded","summary-expanding");
+      closing=false;
+    } else {
+      if (activeSummary===api) activeSummary=null;
+      closing=true;
+      card.classList.remove("summary-expanded");
+      // Keep unclamped text while the viewport shrinks; clamp at completion.
+      card.classList.add("summary-expanding");
+    }
+    toggle.setAttribute("aria-expanded",String(target));
+    updateSummaryLabel();
+    const lines=Number.parseFloat(getComputedStyle(viewport).getPropertyValue("--summary-lines")) || 2;
+    const lineHeight=Number.parseFloat(getComputedStyle(summary).lineHeight);
+    const destination=target?summary.scrollHeight:Math.min(summary.scrollHeight,lines*lineHeight);
+    viewport.style.height=destination+"px";
+    if(instant || !canMove() || Math.abs(start-destination)<1) {finish(target);return;}
+    const anim=viewport.animate([{height:start+"px"},{height:destination+"px"}],{duration:target?280:230,easing:motionEase});
+    motion=anim;
+    anim.finished.then(()=>{if(motion===anim){motion=null;finish(target);}}).catch(()=>{});
+  };
+  const api={
+    refresh,
+    close(instant=false){pinned=false;setExpanded(false,instant);},
+    dismiss(){pinned=false;blocked=true;setExpanded(false);},
+    dispose(){clearTimer();motion?.cancel();if(activeSummary===api)activeSummary=null;}
+  };
+  slot.summaryPreview=api;
+  slot.addEventListener("pointerenter",event=>{
+    if(event.pointerType!=="mouse" || !desktopSummary.matches) return;
+    over=true;
+    if(!blocked&&!expanded&&!control.hidden) timer=setTimeout(()=>{if(over&&!blocked)setExpanded(true)},320);
+  });
+  slot.addEventListener("pointerleave",()=>{
+    over=false;blocked=false;clearTimer();
+    if(expanded&&!pinned&&desktopSummary.matches) setExpanded(false);
+  });
+  toggle.addEventListener("click",event=>{
+    event.stopPropagation();
+    if(expanded){pinned=false;blocked=true;setExpanded(false);}
+    else {pinned=true;blocked=false;setExpanded(true);}
+  });
+  slot.addEventListener("focusout",event=>{
+    if(desktopSummary.matches && pinned && !slot.contains(event.relatedTarget)){
+      pinned=false;if(!over&&expanded)setExpanded(false);
+    }
+  });
+  slot.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&expanded){event.stopPropagation();pinned=false;blocked=true;setExpanded(false);toggle.focus({preventScroll:true});}
+  });
+}
+function refreshSummaryPreviews(reset = false) {
+  for(const slot of els.casesGrid.children){
+    if(reset)slot.summaryPreview?.close(true);
+    slot.summaryPreview?.refresh();
+  }
+}
 
 // 19: translate the entire card, including its border, and keep the shadow attached.
 function bindDirectionalShadow(card) {
@@ -598,6 +733,7 @@ function animateRemoval(card, rect) {
   for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) ghost.style.removeProperty(property);
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;
+  ghost.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
   Object.assign(ghost.style, {position:"fixed", top:rect.top+"px", left:rect.left+"px",
     width:rect.width+"px", height:rect.height+"px", margin:"0", zIndex:"3"});
   document.body.append(ghost);
@@ -615,13 +751,16 @@ function renderCases({animate = false} = {}) {
   const before = new Map();
   if (moving) {
     const remaining = new Set(filtered.map(record => record.id));
-    for (const card of els.casesGrid.children) {
+    for (const slot of els.casesGrid.children) {
+      slot.summaryPreview?.close(true);
+      const card = slot.firstElementChild;
       const rect = card.getBoundingClientRect();
       before.set(card.dataset.caseId, rect);
       if (!remaining.has(card.dataset.caseId) && visibleRect(rect)) animateRemoval(card, rect);
     }
   }
   els.casesGrid.classList.toggle("motion-layout", moving);
+  for (const slot of els.casesGrid.children) slot.summaryPreview?.dispose();
   els.casesGrid.replaceChildren();
   els.casesGrid.classList.toggle("is-searching", Boolean(state.query.trim()));
 
@@ -636,9 +775,11 @@ function renderCases({animate = false} = {}) {
       fragment.appendChild(createCaseCard(record, index));
     });
     els.casesGrid.appendChild(fragment);
+    refreshSummaryPreviews();
     if (moving) {
       let incomingIndex = 0;
-      for (const card of els.casesGrid.children) {
+      for (const slot of els.casesGrid.children) {
+        const card = slot.firstElementChild;
         const rect = card.getBoundingClientRect();
         if (!visibleRect(rect)) continue;
         const previous = before.get(card.dataset.caseId);
@@ -1204,6 +1345,16 @@ function bindEvents() {
   }
   document.fonts?.ready.then(syncTabIndicator);
   window.addEventListener("resize",syncTabIndicator,{passive:true});
+  let summaryResizeFrame=0;
+  window.addEventListener("resize",()=>{
+    cancelAnimationFrame(summaryResizeFrame);
+    summaryResizeFrame=requestAnimationFrame(()=>refreshSummaryPreviews(true));
+  },{passive:true});
+  document.fonts?.ready.then(()=>refreshSummaryPreviews());
+  desktopSummary.addEventListener?.("change", () => refreshSummaryPreviews(true));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !els.dialog.open && !pairDialog.open) activeSummary?.dismiss();
+  });
   for (const tab of els.categoryTabs) {
     tab.addEventListener("click", () => {
       setActiveCategory(tab.dataset.category || "全部");
