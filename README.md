@@ -85,3 +85,32 @@ python3 -m http.server 8000
 - 相關案例依共用標籤、工具、分類和證據類型排序，最多三篇。收藏僅存於目前瀏覽器。先在卡片選兩篇，再按「開始對照」即可複製分享連結，格式為 `?compare=<id>,<id>`。
 - 執行 `python3 scripts/validate_cases.py --build` 會一併產生 `assets/articles/<id>.html` 與 `assets/sitemap.xml`，由既有 Pages 流程打包。單篇含靜態內文、canonical、社群摘要與 Article 結構化資料。RSS 以新頁面為連結，保留原本 GUID。舊版 `?case=<id>` 和 `?case=<id>&view=check` 仍可使用。
 - 用 `python3 -m unittest discover -s tests` 檢查建置產物與 RSS。
+
+## 標籤、閱讀紀錄與進度追蹤
+
+- 點文章或卡片上的標籤會開啟同標籤案例。首頁「探索標籤」支援搜尋與全站篇數，合併大小寫、全半形和空白差異。分享 `?tag=獨立遊戲` 只帶標籤。
+- 開啟全文即記為已讀，只看查核卡不計。可標回未讀，或在「最近讀過」清空紀錄。收藏、追蹤不會一併刪除。閱讀時間與追蹤存在本機瀏覽器，沒有帳號、跨裝置同步或站外通知。
+- 有後續進度時，Muse 查證後在原 JSON 的 `updates` 陣列末端追加一筆，按事件日期由舊到新排列。每筆都要有可點擊的來源。只填已發生的事件，勿將預計日期寫成已完成。保留原 ID，依實際複核情形更新 `verified_date`。範例取自特斯拉案例。
+
+```json
+"updates": [
+  {
+    "date": "2026-12-24",
+    "summary": "交通部核定 TAD 國內道路測試計畫，尚未開放一般車主使用。",
+    "source_url": "https://www.cna.com.tw/news/ahel/202612240227.aspx"
+  }
+]
+```
+
+- 新增進度或改動最新一筆，曾開啟全文或按下追蹤的讀者下次載入會看到「有新進度」。開啟全文會展開時間軸並清除提示。修正錯字或只改查核日期不觸發。沒有進度資料的案例仍能追蹤。
+
+## 分享圖卡
+
+GitHub Pages 建置時安裝 Pillow 與 fonts-noto-cjk，使用既有品牌圖示輸出 1200 × 630 PNG。圖卡檔名含內容摘要，文章 OG、Twitter、Article 及下載按鈕共用同一張。所有產物都在 assets 內，無須提交。首頁沿用全站分享圖。
+
+一般本機預覽仍可用原指令，缺少繪圖環境會沿用全站圖並隱藏下載。若要在 Ubuntu 重現正式建置，安裝 fonts-noto-cjk 與 Python 套件 `Pillow>=11,<14` 後執行以下指令。
+
+```bash
+GW_REQUIRE_CARDS=1 python3 scripts/validate_cases.py --build
+GW_REQUIRE_CARDS=1 python3 -m unittest discover -s tests
+```

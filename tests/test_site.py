@@ -3,6 +3,8 @@
 import datetime as dt
 import json
 import shutil
+import struct
+import re
 import subprocess
 import sys
 import tempfile
@@ -165,6 +167,46 @@ class SiteTest(unittest.TestCase):
             schema = json.loads(html.split('type="application/ld+json">')[1].split("</script>")[0])
             self.assertEqual(schema["headline"], case["title"])
             self.assertEqual(schema["mainEntityOfPage"], url)
+
+    def test_share_cards(self):
+        cards = [c.get("share_card") for c in self.cases]
+        if not any(cards):
+            self.skipTest("Preview without card renderer")
+        self.assertEqual(len(set(cards)), len(self.cases))
+        for case in self.cases:
+            image = SITE + case["share_card"]
+            png = self.get(image)
+            self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))
+            html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
+            for key in ("og:image", "twitter:image"):
+                self.assertRegex(html, rf'"{key}"\s+content="{re.escape(image)}"')
+            schema = json.loads(html.split('type="application/ld+json">')[1].split("</script>")[0])
+            self.assertEqual(schema["image"], image)
+
+    def test_milestones(self):
+        from html import escape
+        for case in self.cases:
+            if not case["updates"]:
+                continue
+            html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
+            for entry in case["updates"]:
+                self.assertIn(escape(entry["summary"]), html)
+                self.assertIn(escape(entry["source_url"]), html)
+
+    def test_invalid_milestones(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            from validate_cases import validate_updates
+        finally:
+            sys.path.pop(0)
+        valid = dict(date="2026-12-24", summary="事件", source_url="https://example.org/")
+        for invalid in [None, {}, [1], [{}], [dict(valid, date="2026-02-30")],
+                        [dict(valid, source_url="file:///bad")], [dict(valid, summary=" ")],
+                        [valid, dict(valid, date="2025-01-01")]]:
+            errors = []
+            validate_updates(invalid, "test", errors)
+            self.assertTrue(errors, invalid)
 
     def test_feed(self):
         channel = ElementTree.fromstring(self.get(SITE + "assets/feed.xml")).find("channel")

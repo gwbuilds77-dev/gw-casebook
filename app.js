@@ -145,6 +145,214 @@ const savedKey = "gw-casebook-saved";
 let savedOnly = false;
 let pair = [];
 
+// Only article IDs, reading times and the last seen timeline revision stay on this device.
+const readingKey = "gw-casebook-reading-v1";
+const readingFilter = document.querySelector("#reading-filter");
+const tagPanel = document.querySelector("#tag-panel");
+const tagSearch = document.querySelector("#tag-search");
+const tagIndex = document.querySelector("#tag-index");
+const selectedTag = document.querySelector("#selected-tag");
+const tagKey = value => foldSearch(value).replace(/\s+/g, "");
+const tagsByKey = new Map();
+const recordsById = new Map();
+let activeTag = "";
+let reading = readActivity();
+
+function readActivity() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(readingKey));
+    if (Array.isArray(rows)) return new Map(rows.filter(row =>
+      Array.isArray(row) && typeof row[0] === "string" && row[1] &&
+      typeof row[1] === "object" && !Array.isArray(row[1])));
+  } catch { /* Private browsing may block storage. */ }
+  return new Map();
+}
+
+function writeActivity() {
+  try {
+    localStorage.setItem(readingKey, JSON.stringify([...reading]));
+  } catch {
+    document.querySelector("#activity-warning").hidden = false;
+    document.querySelector("#reader-warning").hidden = false;
+  }
+}
+
+function unseen(record) {
+  const entry = reading.get(record.id);
+  return entry && entry.revision !== record._revision && record.updates.length > 0;
+}
+
+function matchesReading(record) {
+  const entry = reading.get(record.id);
+  switch (readingFilter.value) {
+    case "read": return Boolean(entry?.at);
+    case "unread": return !entry?.at;
+    case "following": return Boolean(entry?.following);
+    case "new": return unseen(record);
+    case "timeline": return record.updates.length > 0;
+    default: return true;
+  }
+}
+
+function updateReadingLabels() {
+  const count = state.cases.filter(unseen).length;
+  const notice = document.querySelector("#new-updates");
+  notice.hidden = !count;
+  notice.textContent = `有新進度 · ${count}`;
+  const clear = document.querySelector("#forget-reading");
+  clear.hidden = readingFilter.value !== "read" || !state.cases.some(c => reading.get(c.id)?.at);
+  document.querySelector("#activity-note").hidden = !readingFilter.value;
+  for (const slot of els.casesGrid.children) {
+    const badge = slot.querySelector(".reading-badge");
+    const record = recordsById.get(slot.firstElementChild.dataset.caseId);
+    const entry = reading.get(record.id);
+    badge.classList.toggle("has-update", Boolean(unseen(record)));
+    badge.textContent = unseen(record) ? "有新進度" : entry?.at ? "已讀" : "未讀";
+    if (readingFilter.value === "read" && entry?.at) {
+      badge.textContent = new Date(entry.at).toLocaleString("zh-TW", {
+        month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit"
+      });
+    }
+  }
+}
+
+function changeActivity(record, changes) {
+  const previous = reading.get(record.id) || {revision:record._revision};
+  const next = {...previous, ...changes};
+  if (next.at || next.following) reading.set(record.id, next);
+  else reading.delete(record.id);
+  writeActivity();
+  updateReaderButtons(record);
+  updateReadingLabels();
+}
+
+function updateReaderButtons(record) {
+  const entry = reading.get(record.id);
+  const follow = document.querySelector("#follow-case");
+  follow.textContent = entry?.following ? "✓ 追蹤中" : "追蹤進度";
+  follow.setAttribute("aria-pressed", String(Boolean(entry?.following)));
+  follow.onclick = () => changeActivity(record, {following: !entry?.following});
+  const mark = document.querySelector("#mark-case");
+  mark.textContent = entry?.at ? "標為未讀" : "標為已讀";
+  mark.onclick = () => changeActivity(record, entry?.at ? {at:0} : {at:Date.now(), revision:record._revision});
+}
+
+function renderTimeline(record) {
+  const panel = document.querySelector("#timeline");
+  panel.hidden = !record.updates.length;
+  panel.open = Boolean(unseen(record));
+  const latest = record.updates.at(-1);
+  panel.querySelector("summary").textContent = latest ? "案例進度 · " + latest.date : "";
+  const list = panel.querySelector("ol");
+  list.replaceChildren();
+  for (const item of [...record.updates].reverse()) {
+    const row = element("li", "");
+    const link = element("a", "查看來源");
+    link.href = safeHttpUrl(item.source_url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    row.append(element("time", item.date), element("p", item.summary), link);
+    list.append(row);
+  }
+  const card = document.querySelector("#download-card");
+  card.hidden = !record.share_card;
+  if (record.share_card) {
+    card.href = new URL(record.share_card, root).href;
+    card.download = "GW-" + record.id + ".png";
+  }
+  updateReaderButtons(record);
+}
+
+function tagHref(value) {
+  const url = new URL(root);
+  if (value) url.searchParams.set("tag", value);
+  return url.href;
+}
+
+function topicLink(label, count) {
+  const link = element("a", "#" + label);
+  link.href = tagHref(label);
+  link.className = "meta-chip topic";
+  if (count) link.append(element("span", String(count)));
+  if (tagKey(label) === activeTag) link.setAttribute("aria-current", "true");
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || els.dialog.open) return;
+    event.preventDefault();
+    setTag(tagKey(label) === activeTag ? "" : label);
+  };
+  return link;
+}
+
+function renderTagIndex() {
+  tagIndex.replaceChildren();
+  const term = tagKey(tagSearch.value.replace(/^#/, ""));
+  const matches = [...tagsByKey.entries()].filter(([key]) => key.includes(term));
+  matches.sort((a,b) => b[1].count - a[1].count || a[1].label.localeCompare(b[1].label,"zh-TW"));
+  for (const [, {label, count}] of matches) tagIndex.append(topicLink(label, count));
+  if (!matches.length) tagIndex.textContent = "找不到符合的標籤";
+}
+
+function setTag(value, push = true) {
+  activeTag = tagKey(value);
+  if (push) history.pushState(null, "", tagHref(value));
+  tagPanel.open = false;
+  tagSearch.value = "";
+  selectedTag.hidden = !activeTag;
+  const displayTag = tagsByKey.get(activeTag)?.label || value;
+  selectedTag.textContent = "#" + displayTag + " ×";
+  selectedTag.setAttribute("aria-label", "移除標籤 " + displayTag);
+  renderTagIndex();
+  renderCases();
+  if (push) {
+    (activeTag ? selectedTag : tagPanel.querySelector("summary")).focus({preventScroll:true});
+    document.querySelector("#cases-section").scrollIntoView({block:"start"});
+  }
+}
+
+function initReading() {
+  tagsByKey.clear();
+  recordsById.clear();
+  for (const record of state.cases) {
+    recordsById.set(record.id, record);
+    record._tags = new Set();
+    for (const label of record.tags || []) {
+      const key = tagKey(label);
+      if (record._tags.has(key)) continue;
+      record._tags.add(key);
+      if (!tagsByKey.has(key)) tagsByKey.set(key, {label, count:0});
+      tagsByKey.get(key).count++;
+    }
+    record.updates ||= [];
+    record._revision = JSON.stringify([record.updates.length, record.updates.at(-1)]);
+  }
+  tagSearch.oninput = renderTagIndex;
+  tagPanel.onkeydown = event => {
+    if (event.key === "Escape") {
+      tagPanel.open = false;
+      tagPanel.querySelector("summary").focus();
+    }
+  };
+  selectedTag.onclick = () => setTag("");
+  readingFilter.onchange = () => renderCases();
+  document.querySelector("#new-updates").onclick = () => {
+    readingFilter.value = "new";
+    renderCases();
+    readingFilter.focus();
+  };
+  document.querySelector("#forget-reading").onclick = () => {
+    if (!confirm("清除此瀏覽器的全部閱讀紀錄？收藏與追蹤會保留。")) return;
+    for (const [id, entry] of reading) {
+      if (entry.following) reading.set(id, {...entry, at:0});
+      else reading.delete(id);
+    }
+    writeActivity();
+    readingFilter.value = "";
+    renderCases();
+    readingFilter.focus();
+  };
+  setTag(new URLSearchParams(location.search).get("tag") || "", false);
+}
+
 function readSaved() {
   try {
     const ids = JSON.parse(localStorage.getItem(savedKey));
@@ -288,12 +496,21 @@ function showPair() {
 }
 
 function bindDiscovery() {
+  document.addEventListener("click", event => {
+    if (tagPanel.open && !tagPanel.contains(event.target)) tagPanel.open = false;
+  });
   evidenceFilter.onchange = () => renderCases({animate:true});
   savedFilter.onclick = () => {
     savedOnly = !savedOnly;
     renderCases({animate:true});
   };
   window.addEventListener("storage", event => {
+    if (event.key === readingKey || event.key === null) {
+      reading = readActivity();
+      if (state.activeCaseId) updateReaderButtons(state.cases.find(c => c.id === state.activeCaseId));
+      if (readingFilter.value && !els.dialog.open) renderCases();
+      else updateReadingLabels();
+    }
     if (event.key !== savedKey && event.key !== null) return;
     saved = readSaved();
     if (savedOnly) renderCases();
@@ -356,6 +573,7 @@ function normalizeForSearch(record) {
     record.category,
     record.title,
     record.claim_summary,
+    ...(record.updates || []).map(entry => entry.summary),
     record.evidence_quote_and_data,
     record.dumb_approach,
     record.smart_takeaway,
@@ -377,12 +595,15 @@ function normalizeForSearch(record) {
 function getFilteredCases() {
   const terms = foldSearch(state.query).trim().split(/\s+/)
     .map((term) => term.replace(/^#(?=.)/, ""));
-  return state.cases.filter((item) =>
+  const results = state.cases.filter((item) =>
+    matchesReading(item) && (!activeTag || item._tags.has(activeTag)) &&
     (state.activeCategory === "全部" || item.category === state.activeCategory) &&
     (!savedOnly || saved.has(item.id)) &&
     (!evidenceFilter.value || evidenceFilter.value === item.evidence_type) &&
     terms.every((term) => item._searchText.includes(term)),
   );
+  if (readingFilter.value === "read") results.sort((a,b) => reading.get(b.id).at - reading.get(a.id).at);
+  return results;
 }
 
 function updateCategoryCounts() {
@@ -418,9 +639,10 @@ function createCategoryPillContent(element, category) {
 }
 
 function createChip(text, isTool = false) {
+  if (!isTool) return topicLink(text);
   const chip = document.createElement("span");
-  chip.className = isTool ? "meta-chip meta-chip--tool" : "meta-chip";
-  chip.textContent = isTool ? text : `#${text}`;
+  chip.className = "meta-chip meta-chip--tool";
+  chip.textContent = text;
   return chip;
 }
 
@@ -437,6 +659,9 @@ function createCaseCard(record, index) {
   catLabel.className = "category-label";
   createCategoryPillContent(catLabel, record.category);
   meta.appendChild(catLabel);
+  const badge = element("small", "");
+  badge.className = "reading-badge";
+  meta.append(badge);
 
   if (record.is_example) {
     const badge = document.createElement("span");
@@ -799,6 +1024,7 @@ function renderCases({animate = false} = {}) {
   }
 
   updateActions();
+  updateReadingLabels();
   const keyword = state.query.trim();
   const scope = state.activeCategory === "全部" ? "全部分類" : state.activeCategory;
   els.resultsSummary.textContent = keyword
@@ -1063,7 +1289,8 @@ function updatePageInfo(record, checkOnly = false) {
   const summary = record ? record.claim_summary : homeSummary;
   const url = record ? caseHref(record.id) : root.href;
   document.title = (checkOnly ? "查核卡｜" : "") + title;
-  const fields = {"og:title": title, "twitter:title": title, "description": summary,
+  const image = new URL(record?.share_card || "assets/og-image.png", root).href;
+  const fields = {"og:image": image, "twitter:image": image, "og:title": title, "twitter:title": title, "description": summary,
     "og:description": summary, "twitter:description": summary, "og:url": url,
     "og:type": record ? "article" : "website"};
   for (const [key, value] of Object.entries(fields)) {
@@ -1092,6 +1319,7 @@ function setReaderView(record, checkOnly) {
   els.dialogStory.hidden = !showStory;
   els.dialogTaxonomy.hidden = checkOnly || !els.dialogTaxonomy.childElementCount;
   els.dialogView.textContent = checkOnly ? "讀完整故事" : "只看查核卡";
+  if (!checkOnly) changeActivity(record, {at:Date.now(), revision:record._revision});
   updatePageInfo(record, checkOnly);
   resetCopyButton();
   els.dialogBody.scrollTop = checkOnly ? 0 : state.storyScroll;
@@ -1194,6 +1422,7 @@ function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = nu
   state.storyScroll = 0;
   populateDialog(record);
   document.querySelector("#reader-actions").replaceChildren(actionsFor(record, false));
+  renderTimeline(record);
   showRelated(record);
   updateActions();
   if (syncUrl) {
@@ -1240,6 +1469,14 @@ function handleDialogClose() {
   readerOrigin = null;
   resetEditorialHighlights();
   state.activeCaseId = null;
+  if (readingFilter.value) {
+    const triggerId = document.activeElement.closest(".case-card")?.dataset.caseId;
+    renderCases();
+    if (triggerId) {
+      const remaining = [...els.casesGrid.querySelectorAll(".case-card")].find(c => c.dataset.caseId === triggerId);
+      (remaining?.querySelector(".case-card__title a") || readingFilter).focus({preventScroll:true});
+    }
+  }
   updatePageInfo();
   resetCopyButton();
   // A Back navigation already removed the case. Never send a direct visitor away.
@@ -1265,6 +1502,8 @@ function syncReaderFromUrl() {
     return;
   }
   if (pairDialog.open) pairDialog.close();
+  const tag = params.get("tag") || "";
+  if (!id && tagKey(tag) !== activeTag) setTag(tag, false);
   if (id) {
     openCaseModal(id, { checkOnly: params.get("view") === "check", syncUrl: false });
   } else {
@@ -1379,6 +1618,8 @@ function bindEvents() {
 
   els.resetFiltersBtn.addEventListener("click", () => {
     savedOnly = false;
+    readingFilter.value = "";
+    if (activeTag) setTag("");
     evidenceFilter.value = "";
     state.query = "";
     els.searchInput.value = "";
@@ -1515,7 +1756,7 @@ async function loadCases() {
     }
     updateCategoryCounts();
     syncTabIndicator();
-    renderCases();
+    initReading();
 
     for (const control of controls) control.disabled = false;
     syncReaderFromUrl();
