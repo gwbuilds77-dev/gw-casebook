@@ -297,7 +297,7 @@
       <section id="cases-section" class="container cases-section" aria-label="案例列表">
         <div class="discovery">
           <select id="evidence-filter" aria-label="證據類型"><option value="">全部證據類型</option></select>
-          <button id="saved-filter" aria-pressed="false" title="收藏保存在這個瀏覽器">我的收藏</button>
+          <button id="saved-filter" aria-pressed="false" title="收藏保存在這個瀏覽器">我的收藏 · <span class="saved-total">0</span></button>
           <select id="reading-filter" aria-label="閱讀與追蹤">
             <option value="">全部閱讀狀態</option>
             <option value="unread">未讀</option>
@@ -427,6 +427,7 @@
     </button>
 
     <div id="pair-bar" hidden>
+      <span class="pair-slots" aria-hidden="true"><span class="pair-slot"></span><span class="pair-slot"></span></span>
       <span id="pair-count" role="status"></span>
       <button id="pair-start" disabled>開始對照</button>
       <button id="pair-clear">清除</button>
