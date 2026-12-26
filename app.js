@@ -1532,9 +1532,11 @@ async function loadCases() {
 }
 
 
-// --- Theme switch: sliding pill (light/dark) + separate system button ---
+// --- Reading theme: explicit light / dark / system choices ---
 const THEME_KEY = "gw-casebook-theme";
 const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+let themeRequest = 0;
+let activeThemeTransition = null;
 
 function currentThemeMode() {
   const mode = document.documentElement.dataset.themeMode;
@@ -1551,28 +1553,53 @@ function applyTheme(mode, animate) {
   }
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.themeMode = mode;
-  const toggle = document.getElementById("theme-toggle");
-  if (toggle) toggle.setAttribute("aria-checked", String(dark));
-  const systemBtn = document.getElementById("theme-system-btn");
-  if (systemBtn) systemBtn.setAttribute("aria-pressed", String(mode === "system"));
+  for (const button of document.querySelectorAll("[data-theme-choice]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === mode));
+  }
+  updateSystemThemeLabel();
 }
 
-function saveThemeMode(mode) {
+function updateSystemThemeLabel() {
+  const systemBtn = document.querySelector('[data-theme-choice="system"]');
+  if (systemBtn) {
+    const label = `跟隨系統主題（目前：${themeMedia.matches ? "深色" : "淺色"}）`;
+    systemBtn.setAttribute("aria-label", label);
+    systemBtn.title = label;
+  }
+}
+
+function saveThemeMode(mode, trigger) {
+  const request = ++themeRequest;
+  activeThemeTransition?.skipTransition();
+  activeThemeTransition = null;
   try {
     localStorage.setItem(THEME_KEY, mode);
   } catch (e) {}
-  const toggle = document.getElementById("theme-toggle");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (document.startViewTransition && toggle && !reduceMotion) {
-    const rect = toggle.getBoundingClientRect();
+  const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
+  const samePalette = dark === (document.documentElement.dataset.theme === "dark");
+  // Selecting the same visible palette only changes the mode indicator.
+  if (samePalette) {
+    applyTheme(mode, false);
+    return;
+  }
+  if (document.startViewTransition && trigger && !reduceMotion) {
+    const rect = trigger.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const radius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
     );
-    const transition = document.startViewTransition(() => applyTheme(mode, false));
+    const transition = document.startViewTransition(() => {
+      if (request === themeRequest) applyTheme(mode, false);
+    });
+    activeThemeTransition = transition;
+    transition.finished.catch(() => {}).finally(() => {
+      if (activeThemeTransition === transition) activeThemeTransition = null;
+    });
     transition.ready.then(() => {
+      if (request !== themeRequest) return;
       document.documentElement.animate(
         {
           clipPath: [
@@ -1588,25 +1615,18 @@ function saveThemeMode(mode) {
       );
     }).catch(() => {});
   } else {
-    applyTheme(mode, true);
+    applyTheme(mode, !reduceMotion);
   }
 }
 
 function initThemeSwitch() {
   applyTheme(currentThemeMode(), false);
-  const toggle = document.getElementById("theme-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const darkNow = document.documentElement.dataset.theme === "dark";
-      saveThemeMode(darkNow ? "light" : "dark");
-    });
-  }
-  const systemBtn = document.getElementById("theme-system-btn");
-  if (systemBtn) {
-    systemBtn.addEventListener("click", () => saveThemeMode("system"));
+  for (const button of document.querySelectorAll("[data-theme-choice]")) {
+    button.addEventListener("click", () => saveThemeMode(button.dataset.themeChoice, button));
   }
   themeMedia.addEventListener("change", () => {
-    if (currentThemeMode() === "system") applyTheme("system", true);
+    if (currentThemeMode() === "system") applyTheme("system", !motionPreference.matches);
+    else updateSystemThemeLabel();
   });
 }
 
