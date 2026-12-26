@@ -1533,11 +1533,14 @@ async function loadCases() {
 }
 
 
-// --- Reading theme: explicit light / dark / system choices ---
+// --- Reading theme: draggable light/dark lever and system choice ---
 const THEME_KEY = "gw-casebook-theme";
 const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
 let themeRequest = 0;
 let activeThemeTransition = null;
+let themeDelay = 0;
+let selectedThemeMode = currentThemeMode();
+let cancelThemeDrag = () => {};
 
 function currentThemeMode() {
   const mode = document.documentElement.dataset.themeMode;
@@ -1554,14 +1557,16 @@ function applyTheme(mode, animate) {
   }
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.themeMode = mode;
-  for (const button of document.querySelectorAll("[data-theme-choice]")) {
-    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === mode));
-  }
+  document.documentElement.dataset.switchState = dark ? "dark" : "light";
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) toggle.setAttribute("aria-checked", String(dark));
+  const systemBtn = document.getElementById("theme-system-btn");
+  if (systemBtn) systemBtn.setAttribute("aria-pressed", String(mode === "system"));
   updateSystemThemeLabel();
 }
 
 function updateSystemThemeLabel() {
-  const systemBtn = document.querySelector('[data-theme-choice="system"]');
+  const systemBtn = document.getElementById("theme-system-btn");
   if (systemBtn) {
     const label = `跟隨系統主題（目前：${themeMedia.matches ? "深色" : "淺色"}）`;
     systemBtn.setAttribute("aria-label", label);
@@ -1569,65 +1574,156 @@ function updateSystemThemeLabel() {
   }
 }
 
-function saveThemeMode(mode, trigger) {
-  const request = ++themeRequest;
+function cancelThemeChange() {
+  clearTimeout(themeDelay);
+  themeDelay = 0;
   activeThemeTransition?.skipTransition();
   activeThemeTransition = null;
+  return ++themeRequest;
+}
+
+function saveThemeMode(mode, trigger) {
+  const request = cancelThemeChange();
+  selectedThemeMode = mode;
   try {
     localStorage.setItem(THEME_KEY, mode);
   } catch (e) {}
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const reduceMotion = motionPreference.matches;
   const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
   const samePalette = dark === (document.documentElement.dataset.theme === "dark");
-  // Selecting the same visible palette only changes the mode indicator.
-  if (samePalette) {
-    applyTheme(mode, false);
-    return;
-  }
-  if (document.startViewTransition && trigger && !reduceMotion) {
-    const rect = trigger.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
-    const radius = Math.hypot(
-      Math.max(x, window.innerWidth - x),
-      Math.max(y, window.innerHeight - y)
-    );
-    const transition = document.startViewTransition(() => {
-      if (request === themeRequest) applyTheme(mode, false);
-    });
-    activeThemeTransition = transition;
-    transition.finished.catch(() => {}).finally(() => {
-      if (activeThemeTransition === transition) activeThemeTransition = null;
-    });
-    transition.ready.then(() => {
-      if (request !== themeRequest) return;
-      document.documentElement.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${radius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 680,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-          pseudoElement: "::view-transition-new(root)",
-        }
+  // Move the physical lever first, then reveal the newly resolved page palette.
+  document.documentElement.dataset.switchState = dark ? "dark" : "light";
+
+  const commit = () => {
+    if (request !== themeRequest) return;
+    if (samePalette || reduceMotion) {
+      applyTheme(mode, false);
+      return;
+    }
+    if (document.startViewTransition && trigger) {
+      const rect = trigger.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      const radius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
       );
-    }).catch(() => {});
-  } else {
-    applyTheme(mode, !reduceMotion);
+      try {
+        const transition = document.startViewTransition(() => {
+          if (request === themeRequest) applyTheme(mode, false);
+        });
+        activeThemeTransition = transition;
+        transition.finished.catch(() => {}).finally(() => {
+          if (activeThemeTransition === transition) activeThemeTransition = null;
+        });
+        transition.ready.then(() => {
+          if (request !== themeRequest) return;
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${radius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 680,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        }).catch(() => {});
+      } catch {
+        applyTheme(mode, true);
+      }
+    } else {
+      applyTheme(mode, true);
+    }
+  };
+  if (!samePalette && !reduceMotion) themeDelay = setTimeout(commit, 160);
+  else commit();
+}
+
+function bindThemeLever(button) {
+  const thumb=button.querySelector(".hybrid-thumb");
+  let drag=null, ignorePointerClick=false;
+  const clamp=(n,max)=>Math.max(0,Math.min(max,n));
+  function clearGesture(restore=false){
+    if(!drag)return;
+    const {id}=drag;
+    drag=null;
+    // Commit the current visual position before re-enabling the spring.
+    if(button.classList.contains("is-dragging"))getComputedStyle(thumb).transform;
+    button.classList.remove("is-dragging");
+    button.style.removeProperty("--drag-x");
+    delete button.dataset.dragSide;
+    if(button.hasPointerCapture(id))button.releasePointerCapture(id);
+    if(restore)applyTheme(selectedThemeMode, false);
   }
+  cancelThemeDrag=()=>clearGesture(true);
+  button.addEventListener("pointerdown",event=>{
+    if(!event.isPrimary||event.button!==0||drag)return;
+    const track=button.getBoundingClientRect(), handle=thumb.getBoundingClientRect();
+    const origin=track.left+button.clientLeft+thumb.offsetLeft;
+    const travel=Math.max(0,button.clientWidth-thumb.offsetWidth-2*thumb.offsetLeft);
+    if(travel<=0)return;
+    const onThumb=event.clientX>=handle.left&&event.clientX<=handle.right;
+    const offset=onThumb?event.clientX-handle.left:thumb.offsetWidth/2;
+    ignorePointerClick=false;
+    drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,origin,travel,offset,track,moved:false,x:clamp(handle.left-origin,travel)};
+    try{button.setPointerCapture(event.pointerId)}catch{}
+  });
+  function move(event){
+    if(!drag||event.pointerId!==drag.id)return;
+    if(!drag.moved){
+      if(Math.abs(event.clientX-drag.startX)<4)return;
+      drag.moved=true;
+      cancelThemeChange();
+      button.classList.add("is-dragging");
+    }
+    drag.x=clamp(event.clientX-drag.origin-drag.offset,drag.travel);
+    button.style.setProperty("--drag-x",drag.x+"px");
+    button.dataset.dragSide=drag.x>=drag.travel/2?"dark":"light";
+  }
+  button.addEventListener("pointermove",move);
+  button.addEventListener("pointerup",event=>{
+    if(!drag||event.pointerId!==drag.id)return;
+    const g=drag;move(event);
+    const outside=event.clientX<g.track.left||event.clientX>g.track.right||event.clientY<g.track.top||event.clientY>g.track.bottom;
+    const target=g.moved?(g.x>=g.travel/2?"dark":"light"):(event.clientX>=g.track.left+g.track.width/2?"dark":"light");
+    ignorePointerClick=true;
+    clearGesture();
+    if(g.moved||!outside)saveThemeMode(target,button);
+    else applyTheme(selectedThemeMode, false);
+  });
+  button.addEventListener("pointercancel",event=>{if(drag?.id===event.pointerId){ignorePointerClick=true;clearGesture(true);}});
+  button.addEventListener("lostpointercapture",event=>{if(drag?.id===event.pointerId)clearGesture(true);});
+  button.onclick=event=>{
+    // Pointer-up already made a selection; keyboard and assistive clicks still toggle.
+    if(event.detail>0&&ignorePointerClick){ignorePointerClick=false;return;}
+    if(event.detail===0){saveThemeMode(document.documentElement.dataset.switchState==="dark"?"light":"dark",button);return;}
+    const track=button.getBoundingClientRect();
+    saveThemeMode(event.clientX>=track.left+track.width/2?"dark":"light",button);
+  };
 }
 
 function initThemeSwitch() {
-  applyTheme(currentThemeMode(), false);
-  for (const button of document.querySelectorAll("[data-theme-choice]")) {
-    button.addEventListener("click", () => saveThemeMode(button.dataset.themeChoice, button));
-  }
+  applyTheme(selectedThemeMode, false);
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) bindThemeLever(toggle);
+  const systemBtn = document.getElementById("theme-system-btn");
+  if (systemBtn) systemBtn.addEventListener("click", () => {
+    cancelThemeDrag();
+    saveThemeMode("system", systemBtn);
+  });
   themeMedia.addEventListener("change", () => {
-    if (currentThemeMode() === "system") applyTheme("system", !motionPreference.matches);
-    else updateSystemThemeLabel();
+    cancelThemeDrag();
+    if (selectedThemeMode === "system") {
+      cancelThemeChange();
+      applyTheme("system", !motionPreference.matches);
+    } else {
+      updateSystemThemeLabel();
+    }
   });
 }
 
