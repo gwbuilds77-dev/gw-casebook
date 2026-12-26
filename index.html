@@ -298,6 +298,26 @@
         <div class="discovery">
           <select id="evidence-filter" aria-label="證據類型"><option value="">全部證據類型</option></select>
           <button id="saved-filter" aria-pressed="false" title="收藏保存在這個瀏覽器">我的收藏</button>
+          <select id="reading-filter" aria-label="閱讀與追蹤">
+            <option value="">全部閱讀狀態</option>
+            <option value="unread">未讀</option>
+            <option value="read">最近讀過</option>
+            <option value="following">追蹤中</option>
+            <option value="new">有新進度</option>
+            <option value="timeline">附時間軸</option>
+          </select>
+          <details id="tag-panel">
+            <summary>探索標籤</summary>
+            <div class="topic-browser">
+              <input id="tag-search" type="search" aria-label="搜尋標籤" placeholder="搜尋標籤，例如 AI 家教">
+              <div id="tag-index"></div>
+            </div>
+          </details>
+          <button id="selected-tag" hidden></button>
+          <button id="new-updates" hidden></button>
+          <small id="activity-note" hidden>紀錄與追蹤只存在這個瀏覽器。下次回訪可查看新進度。</small>
+          <button id="forget-reading" hidden>清除閱讀紀錄</button>
+          <small id="activity-warning" role="status" hidden>瀏覽器未開放儲存，閱讀紀錄與追蹤僅限本次瀏覽。</small>
           <small id="storage-note" role="status" hidden>瀏覽器未開放儲存，收藏僅限本次瀏覽。</small>
           <small id="saved-note" class="saved-note" hidden>收藏存在這台裝置的瀏覽器，清瀏覽器資料或換裝置會消失。</small>
         </div>
@@ -455,6 +475,13 @@
           </div>
 
           <div id="reader-actions"></div>
+          <div class="reading-tools">
+            <button id="follow-case" aria-pressed="false">追蹤進度</button>
+            <button id="mark-case">標為未讀</button>
+            <a id="download-card" hidden download>下載分享圖卡 ↓</a>
+          </div>
+          <small id="reader-warning" role="status" hidden>閱讀紀錄與追蹤僅限本次瀏覽。</small>
+          <details id="timeline" hidden><summary>案例進度</summary><ol></ol></details>
           <div id="dialog-taxonomy" class="taxonomy-row" hidden></div>
 
           <section id="dialog-story" class="story" aria-label="雜誌故事" hidden></section>

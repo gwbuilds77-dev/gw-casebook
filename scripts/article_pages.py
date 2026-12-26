@@ -10,6 +10,12 @@ def static_article(case):
              '<a href="../../">← GW Casebook</a>',
              f'<h1>{escape(case["title"])}</h1>',
              f'<p>{escape(case["category"])} · {escape(case["evidence_type"])}</p>']
+    if case["updates"]:
+        parts.append("<h2>案例進度</h2>")
+        for entry in reversed(case["updates"]):
+            parts.append(f'<p>{entry["date"]} · {escape(entry["summary"])} '
+                         f'<a href="{escape(entry["source_url"])}" target="_blank" '
+                         'rel="noopener noreferrer">來源</a></p>')
     for block in case.get("story_blocks", []):
         if block["type"] == "image":
             parts.append(
@@ -44,9 +50,10 @@ def build_articles(root: Path, cases, site):
         urls.append(url)
         title = case["title"] + " · GW Casebook"
         summary = case["claim_summary"]
+        image = site + case.get("share_card", "assets/og-image.png")
         schema = {"@context": "https://schema.org", "@type": "Article",
                   "headline": case["title"], "description": summary, "inLanguage": "zh-Hant",
-                  "mainEntityOfPage": url, "image": site + "assets/og-image.png",
+                  "mainEntityOfPage": url, "image": image,
                   "publisher": {"@type": "Organization", "name": "GW Casebook"}}
         if case.get("published_at"):
             schema["datePublished"] = case["published_at"]
@@ -54,7 +61,7 @@ def build_articles(root: Path, cases, site):
         page = template.replace('href="./', 'href="../../').replace('src="./', 'src="../../')
         page = re.sub(r"<title>.*?</title>", lambda _: f"<title>{escape(title)}</title>", page)
         for key, value in {"description": summary, "og:title": title, "og:type": "article",
-                           "og:url": url, "og:description": summary, "twitter:title": title,
+                           "og:image": image, "twitter:image": image, "og:url": url, "og:description": summary, "twitter:title": title,
                            "twitter:description": summary}.items():
             pattern = rf'((?:name|property)="{key}"\s+content=")[^"]*"'
             page = re.sub(pattern, lambda m: m[1] + escape(value) + '"', page)

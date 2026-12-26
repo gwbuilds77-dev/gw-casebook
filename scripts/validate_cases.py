@@ -44,7 +44,7 @@ OPTIONAL_TEXT_FIELDS = (
 
 OPTIONAL_LIST_FIELDS = ("tools", "tags")
 
-ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks"}
+ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks", "updates"}
 
 STORY_TEXT_TYPES = ("heading", "paragraph", "quote")
 STORY_IMAGE_FIELDS = ("src", "alt", "caption", "credit", "credit_url")
@@ -180,6 +180,32 @@ def validate_story_blocks(value: Any, case_id: str, cases_dir: Path, path: Path,
         else:
             errors.append(f"{path}: '{label}.type' 未定義（實際：{block_type!r}），僅允許 heading、paragraph、quote、image。")
     return normalized_blocks
+
+
+def validate_updates(entries, path, errors):
+    """Each milestone needs its own source. Input order is chronological."""
+    if not isinstance(entries, list):
+        errors.append(f"{path}: updates 必須是陣列")
+        return []
+    result = []
+    for index, entry in enumerate(entries):
+        prefix = f"{path}: updates[{index}]"
+        if not isinstance(entry, dict) or set(entry) != {"date", "summary", "source_url"} or not all(
+            isinstance(v, str) and v.strip() for v in entry.values()
+        ):
+            errors.append(f"{prefix} 請填入 date、summary、source_url 三個文字欄位")
+            continue
+        clean = {k: v.strip() for k, v in entry.items()}
+        if not is_valid_iso_date(clean["date"]) or (result and clean["date"] < result[-1]["date"]):
+            errors.append(f"{prefix} 請按時間先後填寫有效日期 YYYY-MM-DD")
+        try:
+            valid = is_valid_http_url(clean["source_url"])
+        except ValueError:
+            valid = False
+        if not valid:
+            errors.append(f"{prefix} 需要有效的 HTTP(S) 來源")
+        result.append(clean)
+    return result
 
 
 def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
@@ -328,6 +354,7 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
         else:
             normalized[field] = []
 
+    normalized["updates"] = validate_updates(raw.get("updates", []), path, errors)
     normalized["story_blocks"] = validate_story_blocks(
         raw.get("story_blocks"), normalized["id"], path.parent, path, errors
     )
@@ -390,6 +417,8 @@ def run(cases_dir: Path, output_path: Path, build: bool) -> int:
 
     if build:
         output_path.parent.mkdir(parents=True, exist_ok=True)
+        from share_cards import build_cards
+        build_cards(cases_dir.parent.parent, cases)
         payload = {
             "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "count": len(cases),

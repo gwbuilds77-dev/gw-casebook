@@ -23,6 +23,18 @@
     "交通",
     "特斯拉"
   ],
+  "updates": [
+    {
+      "date": "2026-06-15",
+      "summary": "台灣特斯拉以 FSD（Supervised）名稱送件。",
+      "source_url": "https://www.cna.com.tw/news/ahel/202612240227.aspx"
+    },
+    {
+      "date": "2026-12-24",
+      "summary": "交通部核定 TAD 國內道路測試計畫，尚未開放一般車主使用。",
+      "source_url": "https://www.cna.com.tw/news/ahel/202612240227.aspx"
+    }
+  ],
   "story_blocks": [
     {
       "type": "heading",

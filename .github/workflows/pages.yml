@@ -30,7 +30,15 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Traditional Chinese card rendering tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          python3 -m pip install "Pillow>=11,<14"
+
       - name: Validate cases and build index
+        env:
+          GW_REQUIRE_CARDS: "1"
         run: python3 scripts/validate_cases.py --build
 
       - name: Prepare static site bundle
