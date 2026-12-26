@@ -1774,14 +1774,13 @@ async function loadCases() {
 }
 
 
-// --- Reading theme: draggable light/dark lever and system choice ---
+// --- Reading theme: click-to-toggle light/dark lever and system choice ---
 const THEME_KEY = "gw-casebook-theme";
 const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
 let themeRequest = 0;
 let activeThemeTransition = null;
 let themeDelay = 0;
 let selectedThemeMode = currentThemeMode();
-let cancelThemeDrag = () => {};
 
 function currentThemeMode() {
   const mode = document.documentElement.dataset.themeMode;
@@ -1885,80 +1884,19 @@ function saveThemeMode(mode, trigger) {
   else commit();
 }
 
-function bindThemeLever(button) {
-  const thumb=button.querySelector(".hybrid-thumb");
-  let drag=null, ignorePointerClick=false;
-  const clamp=(n,max)=>Math.max(0,Math.min(max,n));
-  function clearGesture(restore=false){
-    if(!drag)return;
-    const {id}=drag;
-    drag=null;
-    // Commit the current visual position before re-enabling the spring.
-    if(button.classList.contains("is-dragging"))getComputedStyle(thumb).transform;
-    button.classList.remove("is-dragging");
-    button.style.removeProperty("--drag-x");
-    delete button.dataset.dragSide;
-    if(button.hasPointerCapture(id))button.releasePointerCapture(id);
-    if(restore)applyTheme(selectedThemeMode, false);
-  }
-  cancelThemeDrag=()=>clearGesture(true);
-  button.addEventListener("pointerdown",event=>{
-    if(!event.isPrimary||event.button!==0||drag)return;
-    const track=button.getBoundingClientRect(), handle=thumb.getBoundingClientRect();
-    const origin=track.left+button.clientLeft+thumb.offsetLeft;
-    const travel=Math.max(0,button.clientWidth-thumb.offsetWidth-2*thumb.offsetLeft);
-    if(travel<=0)return;
-    const onThumb=event.clientX>=handle.left&&event.clientX<=handle.right;
-    const offset=onThumb?event.clientX-handle.left:thumb.offsetWidth/2;
-    ignorePointerClick=false;
-    drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,origin,travel,offset,track,moved:false,x:clamp(handle.left-origin,travel)};
-    try{button.setPointerCapture(event.pointerId)}catch{}
-  });
-  function move(event){
-    if(!drag||event.pointerId!==drag.id)return;
-    if(!drag.moved){
-      if(Math.abs(event.clientX-drag.startX)<4)return;
-      drag.moved=true;
-      cancelThemeChange();
-      button.classList.add("is-dragging");
-    }
-    drag.x=clamp(event.clientX-drag.origin-drag.offset,drag.travel);
-    button.style.setProperty("--drag-x",drag.x+"px");
-    button.dataset.dragSide=drag.x>=drag.travel/2?"dark":"light";
-  }
-  button.addEventListener("pointermove",move);
-  button.addEventListener("pointerup",event=>{
-    if(!drag||event.pointerId!==drag.id)return;
-    const g=drag;move(event);
-    const outside=event.clientX<g.track.left||event.clientX>g.track.right||event.clientY<g.track.top||event.clientY>g.track.bottom;
-    const target=g.moved?(g.x>=g.travel/2?"dark":"light"):(event.clientX>=g.track.left+g.track.width/2?"dark":"light");
-    ignorePointerClick=true;
-    clearGesture();
-    if(g.moved||!outside)saveThemeMode(target,button);
-    else applyTheme(selectedThemeMode, false);
-  });
-  button.addEventListener("pointercancel",event=>{if(drag?.id===event.pointerId){ignorePointerClick=true;clearGesture(true);}});
-  button.addEventListener("lostpointercapture",event=>{if(drag?.id===event.pointerId)clearGesture(true);});
-  button.onclick=event=>{
-    // Pointer-up already made a selection; keyboard and assistive clicks still toggle.
-    if(event.detail>0&&ignorePointerClick){ignorePointerClick=false;return;}
-    if(event.detail===0){saveThemeMode(document.documentElement.dataset.switchState==="dark"?"light":"dark",button);return;}
-    const track=button.getBoundingClientRect();
-    saveThemeMode(event.clientX>=track.left+track.width/2?"dark":"light",button);
-  };
-}
-
 function initThemeSwitch() {
   applyTheme(selectedThemeMode, false);
   const toggle = document.getElementById("theme-toggle");
-  if (toggle) bindThemeLever(toggle);
+  if (toggle) toggle.addEventListener("click", () => {
+    // The entire native button toggles; position of the click is irrelevant.
+    const dark = document.documentElement.dataset.switchState === "dark";
+    saveThemeMode(dark ? "light" : "dark", toggle);
+  });
   const systemBtn = document.getElementById("theme-system-btn");
   if (systemBtn) systemBtn.addEventListener("click", () => {
-    cancelThemeDrag();
     saveThemeMode("system", systemBtn);
   });
   themeMedia.addEventListener("change", () => {
-    cancelThemeDrag();
     if (selectedThemeMode === "system") {
       cancelThemeChange();
       applyTheme("system", !motionPreference.matches);
