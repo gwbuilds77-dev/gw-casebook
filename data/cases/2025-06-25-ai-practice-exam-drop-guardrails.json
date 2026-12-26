@@ -4,7 +4,7 @@
   "evidence_type": "同儕審查",
   "category": "教育",
   "title": "練習分數漲 48%，拿掉 AI 後考試反而低 17%——問題出在練習的方式",
-  "claim_summary": "土耳其一所高中近 1,000 名學生隨機分組：用一般聊天介面練數學，練習成績相對對照組大漲；拿掉 AI 閉卷考試，相對對照組反而更低。只給提示、不給答案的護欄版則沒有這個扣分。",
+  "claim_summary": "用 AI 練數學，練習分數相對對照組大漲 48%，拿掉 AI 閉卷考試卻反而低了 17%。土耳其近 1,000 名高中生隨機分三組：一般聊天介面直接給答案，學生自評完全沒察覺自己學得更差；只給提示、不給答案的護欄版練習漲 127%，考試與對照組無顯著差異。差別不在有沒有用 AI，而在練習時它替你做了多少——護欄版的代價，又付在哪裡？",
   "evidence_quote_and_data": "原文：\"students actually perform worse than those who never had access\"（表現比從未使用 AI 的學生更差）。約 50 個班級、近 1,000 名 9–11 年級學生、4 次 90 分鐘課隨機分三組（無 AI、GPT Base 一般介面、GPT Tutor 護欄版）。練習成績相對對照組：GPT Base +48%、GPT Tutor +127%；隨後閉卷考試：GPT Base −17%，GPT Tutor 與對照組無顯著差異。以上 +48%、+127%、−17% 皆為相對對照組的幅度。研究團隊另讓一般版模型重答 57 道練習題、每題 10 次，平均只答對 51%（\"a correct answer only 51% of the time on average\"），此比率衡量模型答題，與學生分數分開計算。佐證：https://knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/",
   "dumb_approach": "把整題貼給 AI、抄完答案就以為懂了；用練習當下的正確率判斷自己學會多少。研究裡學生自評完全沒察覺自己學得更差。",
   "smart_takeaway": "AI 只能給提示、不能給完整答案；先自己寫出嘗試再求助；學完立刻閉卷重做一題同型題驗收——練習分數不算數，沒 AI 時的分數才算。護欄的關鍵是老師預先把正確解法與常見錯誤寫進提示，讓 AI 不亂給回饋。",
