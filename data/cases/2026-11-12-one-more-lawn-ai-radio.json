@@ -18,13 +18,9 @@
     "ElevenLabs",
     "Steam"
   ],
-  "tags": [
-    "獨立遊戲",
-    "AI音樂",
-    "一人開發",
-    "娛樂",
-    "AI揭露"
-  ],
+  "tags": ["獨立遊戲", "影音創作", "AI 揭露"],
+  "entities": ["One More Lawn"],
+  "legacy_tags": ["AI音樂", "一人開發", "娛樂", "AI揭露"],
   "story_blocks": [
     {
       "type": "heading",

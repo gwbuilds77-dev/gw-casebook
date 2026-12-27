@@ -18,12 +18,9 @@
     "Claude",
     "Gmail"
   ],
-  "tags": [
-    "買車議價",
-    "AI 代理",
-    "競價",
-    "書面談判"
-  ],
+  "tags": ["議價與申訴", "價格比較", "個資風險"],
+  "entities": ["AJ Stuyvenberg"],
+  "legacy_tags": ["買車議價", "AI 代理", "競價", "書面談判"],
   "story_blocks": [
     {
       "type": "heading",

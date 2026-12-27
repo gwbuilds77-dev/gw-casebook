@@ -18,13 +18,9 @@
     "University of Maryland Virtual Study Assistant",
     "Canvas"
   ],
-  "tags": [
-    "AI 家教",
-    "隨機對照試驗",
-    "教師中介",
-    "數學練習",
-    "學習取代效應"
-  ],
+  "tags": ["AI 家教", "學習成效", "教學設計"],
+  "entities": ["Jing Liu"],
+  "legacy_tags": ["隨機對照試驗", "教師中介", "數學練習", "學習取代效應"],
   "story_blocks": [
     {
       "type": "heading",

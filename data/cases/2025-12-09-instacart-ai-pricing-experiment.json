@@ -16,12 +16,9 @@
     "Instacart",
     "Eversight"
   ],
-  "tags": [
-    "演算法定價",
-    "Instacart",
-    "價格實驗",
-    "消費者調查"
-  ],
+  "tags": ["價格比較", "消費者權益"],
+  "entities": ["Instacart"],
+  "legacy_tags": ["演算法定價", "Instacart", "價格實驗", "消費者調查"],
   "evidence_type": "第三方評測",
   "story_blocks": [
     {

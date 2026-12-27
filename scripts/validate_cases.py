@@ -17,6 +17,8 @@ from typing import Any
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
 
+from topics import add_related, check_topics
+
 SITE_URL = "https://gwbuilds77-dev.github.io/gw-casebook/"
 
 ALLOWED_CATEGORIES = ("教育", "程式與開發", "AI 新聞", "其他")
@@ -42,7 +44,7 @@ OPTIONAL_TEXT_FIELDS = (
     "published_at",
 )
 
-OPTIONAL_LIST_FIELDS = ("tools", "tags")
+OPTIONAL_LIST_FIELDS = ("tools", "tags", "entities", "legacy_tags")
 
 ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks", "updates"}
 
@@ -354,6 +356,7 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
         else:
             normalized[field] = []
 
+    check_topics(normalized, path, errors)
     normalized["updates"] = validate_updates(raw.get("updates", []), path, errors)
     normalized["story_blocks"] = validate_story_blocks(
         raw.get("story_blocks"), normalized["id"], path.parent, path, errors
@@ -419,6 +422,7 @@ def run(cases_dir: Path, output_path: Path, build: bool) -> int:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         from share_cards import build_cards
         build_cards(cases_dir.parent.parent, cases)
+        add_related(cases)
         payload = {
             "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "count": len(cases),

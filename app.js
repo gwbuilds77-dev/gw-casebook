@@ -332,6 +332,8 @@ function initReading() {
       if (!tagsByKey.has(key)) tagsByKey.set(key, {label, count:0});
       tagsByKey.get(key).count++;
     }
+    // Keep old shared links searchable without adding aliases to the topic index.
+    for (const label of record.legacy_tags || []) record._tags.add(tagKey(label));
     record.updates ||= [];
     record._revision = JSON.stringify([record.updates.length, record.updates.at(-1)]);
   }
@@ -467,19 +469,14 @@ function actionsFor(record, allowPair) {
 function showRelated(record) {
   const section = document.querySelector("#related");
   section.replaceChildren(element("h3", "相關案例"));
-  const normalize = value => foldSearch(value).replace(/\s/g, "");
-  const tags = (record.tags || []).map(normalize);
-  const tools = (record.tools || []).map(normalize);
-  const matches = state.cases.filter(c => c.id !== record.id && !c.is_example).map(c => {
-    const shared = (c.tags || []).filter(tag => tags.includes(normalize(tag)));
-    const tool = (c.tools || []).find(t => tools.includes(normalize(t)));
-    const category = c.category === record.category && c.category !== "其他";
-    const evidence = c.evidence_type === record.evidence_type && c.evidence_type !== "未分類";
-    const score = shared.length * 5 + (tool ? 3 : 0) + (category ? 2 : 0) + Number(evidence);
-    return {c, score, reason: shared[0] || tool || (category ? c.category : c.evidence_type)};
-  }).filter(m => m.score).sort((a, b) => b.score - a.score).slice(0, 3);
+  const matches = (record.related || []).filter(({id}) => recordsById.has(id));
   section.hidden = !matches.length;
-  for (const {c, reason} of matches) {
+  for (const {id, question} of matches) {
+    const c = recordsById.get(id);
+    const evidence = c.evidence_type === record.evidence_type
+      ? "同為" + c.evidence_type
+      : record.evidence_type + " → " + c.evidence_type;
+    const reason = question + " · " + evidence;
     const link = element("a", "");
     const title = element("span", c.title);
     title.className = "related-title";
@@ -634,6 +631,8 @@ function normalizeForSearch(record) {
       : []),
     ...(Array.isArray(record.tools) ? record.tools : []),
     ...(Array.isArray(record.tags) ? record.tags : []),
+    ...(record.entities || []),
+    ...(record.legacy_tags || []),
   ];
   // Keep field boundaries so two neighboring fields cannot form a false match.
   return parts.filter(Boolean).map((part) => foldSearch(part).replace(/\s+/g, "")).join(" ");

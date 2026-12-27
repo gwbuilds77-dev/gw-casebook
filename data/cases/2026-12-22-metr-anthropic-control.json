@@ -18,12 +18,9 @@
     "Anthropic 內部代理",
     "攔截分類器"
   ],
-  "tags": [
-    "AI 安全",
-    "代理監控",
-    "紅隊測試",
-    "第三方評測"
-  ],
+  "tags": ["代理監督"],
+  "entities": ["METR", "Anthropic"],
+  "legacy_tags": ["AI 安全", "代理監控", "紅隊測試", "第三方評測"],
   "story_blocks": [
     {
       "type": "heading",

@@ -17,12 +17,9 @@
     "Epoch Capabilities Index",
     "Benchmark Reviews"
   ],
-  "tags": [
-    "AI評測",
-    "基準測試",
-    "模型能力",
-    "數據查核"
-  ],
+  "tags": ["基準測試"],
+  "entities": ["Epoch"],
+  "legacy_tags": ["AI評測", "模型能力", "數據查核"],
   "story_blocks": [
     {
       "type": "heading",

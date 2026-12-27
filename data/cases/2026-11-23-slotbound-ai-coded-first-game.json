@@ -20,13 +20,9 @@
     "Lua",
     "ElevenLabs"
   ],
-  "tags": [
-    "獨立遊戲",
-    "Steam",
-    "一人開發",
-    "自動化測試",
-    "demo 驗證"
-  ],
+  "tags": ["獨立遊戲", "遊戲開發", "程式生成"],
+  "entities": ["Slotbound", "Steam"],
+  "legacy_tags": ["Steam", "一人開發", "自動化測試", "demo 驗證"],
   "story_blocks": [
     {
       "type": "heading",

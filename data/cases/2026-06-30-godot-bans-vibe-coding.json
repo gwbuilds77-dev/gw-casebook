@@ -18,14 +18,9 @@
     "Claude",
     "Grok"
   ],
-  "tags": [
-    "Godot",
-    "開源",
-    "遊戲引擎",
-    "vibe coding",
-    "PR 審查",
-    "維護者負擔"
-  ],
+  "tags": ["程式碼審查", "程式生成", "遊戲開發"],
+  "entities": ["Godot"],
+  "legacy_tags": ["Godot", "開源", "遊戲引擎", "vibe coding", "PR 審查", "維護者負擔"],
   "story_blocks": [
     {
       "type": "heading",

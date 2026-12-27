@@ -16,13 +16,9 @@
   "tools": [
     "Tesla TAD（FSD Supervised）"
   ],
-  "tags": [
-    "台灣在地",
-    "輔助駕駛",
-    "審驗",
-    "交通",
-    "特斯拉"
-  ],
+  "tags": ["台灣 AI 規範"],
+  "entities": ["Tesla", "特斯拉", "FSD", "交通部", "車安中心"],
+  "legacy_tags": ["台灣在地", "輔助駕駛", "審驗", "交通", "特斯拉"],
   "updates": [
     {
       "date": "2026-06-15",
