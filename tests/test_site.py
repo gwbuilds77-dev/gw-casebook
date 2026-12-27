@@ -133,6 +133,7 @@ class SiteTest(unittest.TestCase):
                 if not record.get("is_example"):
                     self.assertEqual(record["source_url"], source["source_url"].strip())
                 self.assertEqual(len(record["story_blocks"]), len(source.get("story_blocks") or []))
+                self.assertEqual(record["reader_takeaways"], source.get("reader_takeaways"))
 
     def test_story_images(self):
         for case in self.cases:
@@ -242,6 +243,56 @@ class SiteTest(unittest.TestCase):
                         [valid, dict(valid, date="2025-01-01")]]:
             errors = []
             validate_updates(invalid, "test", errors)
+            self.assertTrue(errors, invalid)
+
+    def test_reader_takeaways(self):
+        from html import escape
+        shown = [c for c in self.cases if c["reader_takeaways"]]
+        self.assertTrue(shown, "trial takeaways missing")
+        for case in shown:
+            html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
+            self.assertIn("讀完，帶走這三件事", html)
+            for key in ("proven", "not_proven", "first_step"):
+                self.assertIn(escape(case["reader_takeaways"][key]), html)
+            if case["reader_takeaways"].get("prompt"):
+                self.assertIn(escape(case["reader_takeaways"]["prompt"]), html)
+                self.assertIn("經 AI 實測至合格", html)
+                self.assertIn("用合成情境實測合格", html)
+                self.assertIn(case["reader_takeaways"]["prompt_tested"]["model"], html)
+                self.assertIn(case["reader_takeaways"]["prompt_tested"]["date"], html)
+        for case in self.cases:
+            if not case["reader_takeaways"]:
+                html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
+                self.assertNotIn("讀完，帶走這三件事", html)
+                break
+
+    def test_invalid_reader_takeaways(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        try:
+            from validate_cases import validate_reader_takeaways
+        finally:
+            sys.path.pop(0)
+        valid = dict(proven="a", not_proven="b", first_step="c")
+        errors = []
+        self.assertEqual(validate_reader_takeaways(valid, "test", errors), valid)
+        self.assertFalse(errors)
+        self.assertIsNone(validate_reader_takeaways(None, "test", errors))
+        tested = {"model": "Muse", "date": "2026-12-27"}
+        errors = []
+        self.assertEqual(
+            validate_reader_takeaways(dict(valid, prompt="p", prompt_tested=tested), "test", errors),
+            dict(valid, prompt="p", prompt_tested=tested))
+        self.assertFalse(errors)
+        for invalid in ["x", {}, dict(valid, extra="x"), dict(valid, proven=" "),
+                        {k: v for k, v in valid.items() if k != "not_proven"},
+                        dict(valid, prompt="x" * 501), dict(valid, first_step="x" * 261),
+                        dict(valid, prompt="p"),  # prompt without test record
+                        dict(valid, prompt_tested=tested),  # test record without prompt
+                        dict(valid, prompt="p", prompt_tested={"model": "Muse"}),
+                        dict(valid, prompt="p", prompt_tested={"model": " ", "date": "2026-12-27"}),
+                        dict(valid, prompt="p", prompt_tested={"model": "Muse", "date": "2026-02-30"})]:
+            errors = []
+            validate_reader_takeaways(invalid, "test", errors)
             self.assertTrue(errors, invalid)
 
     def test_feed(self):

@@ -46,7 +46,7 @@ OPTIONAL_TEXT_FIELDS = (
 
 OPTIONAL_LIST_FIELDS = ("tools", "tags", "entities", "legacy_tags")
 
-ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks", "updates"}
+ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks", "updates", "reader_takeaways"}
 
 STORY_TEXT_TYPES = ("heading", "paragraph", "quote")
 STORY_IMAGE_FIELDS = ("src", "alt", "caption", "credit", "credit_url")
@@ -210,6 +210,61 @@ def validate_updates(entries, path, errors):
     return result
 
 
+TAKEAWAY_LIMITS = {"proven": 220, "not_proven": 220, "first_step": 260, "prompt": 500}
+TAKEAWAY_KEYS = set(TAKEAWAY_LIMITS) | {"prompt_tested"}
+
+
+def validate_reader_takeaways(value, path, errors):
+    """Optional end-of-article block: what holds, what does not, first step.
+
+    All three lines travel together so a case never shows a conclusion
+    without its limit, or an action without either. The copyable prompt is
+    an untested editorial draft and stays optional.
+    """
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        errors.append(f"{path}: reader_takeaways 必須是物件。")
+        return None
+    unknown = sorted(set(value) - TAKEAWAY_KEYS)
+    if unknown:
+        errors.append(f"{path}: reader_takeaways 包含未定義欄位：{', '.join(unknown)}")
+    cleaned = {}
+    for field, limit in TAKEAWAY_LIMITS.items():
+        item = value.get(field)
+        if item is None and field == "prompt":
+            continue
+        if not isinstance(item, str) or not item.strip():
+            errors.append(f"{path}: reader_takeaways.{field} 必須是非空字串。")
+            continue
+        item = item.strip()
+        if len(item) > limit:
+            errors.append(f"{path}: reader_takeaways.{field} 請控制在 {limit} 字以內（實際 {len(item)} 字）。")
+        cleaned[field] = item
+    tested = value.get("prompt_tested")
+    if "prompt" in cleaned and tested is None:
+        errors.append(f"{path}: reader_takeaways.prompt 必須附 prompt_tested（實測模型與日期），沒測過的問法不要上架。")
+    if tested is not None:
+        if "prompt" not in cleaned:
+            errors.append(f"{path}: reader_takeaways.prompt_tested 只能跟 prompt 一起出現。")
+        elif not isinstance(tested, dict) or set(tested) != {"model", "date"}:
+            errors.append(f"{path}: reader_takeaways.prompt_tested 必須只有 model 與 date。")
+        else:
+            model, date = tested["model"], tested["date"]
+            if not isinstance(model, str) or not model.strip() or len(model.strip()) > 60:
+                errors.append(f"{path}: reader_takeaways.prompt_tested.model 必須是非空字串（60 字以內）。")
+            elif not isinstance(date, str) or not ISO_DATE_PATTERN.fullmatch(date):
+                errors.append(f"{path}: reader_takeaways.prompt_tested.date 必須是 YYYY-MM-DD。")
+            else:
+                try:
+                    dt.date.fromisoformat(date)
+                except ValueError:
+                    errors.append(f"{path}: reader_takeaways.prompt_tested.date 不是有效日期。")
+                else:
+                    cleaned["prompt_tested"] = {"model": model.strip(), "date": date}
+    return cleaned or None
+
+
 def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
     errors: list[str] = []
 
@@ -358,6 +413,7 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
 
     check_topics(normalized, path, errors)
     normalized["updates"] = validate_updates(raw.get("updates", []), path, errors)
+    normalized["reader_takeaways"] = validate_reader_takeaways(raw.get("reader_takeaways"), path, errors)
     normalized["story_blocks"] = validate_story_blocks(
         raw.get("story_blocks"), normalized["id"], path.parent, path, errors
     )
