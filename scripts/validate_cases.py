@@ -211,6 +211,7 @@ def validate_updates(entries, path, errors):
 
 
 TAKEAWAY_LIMITS = {"proven": 220, "not_proven": 220, "first_step": 260, "prompt": 500}
+TAKEAWAY_KEYS = set(TAKEAWAY_LIMITS) | {"prompt_tested"}
 
 
 def validate_reader_takeaways(value, path, errors):
@@ -225,7 +226,7 @@ def validate_reader_takeaways(value, path, errors):
     if not isinstance(value, dict):
         errors.append(f"{path}: reader_takeaways 必須是物件。")
         return None
-    unknown = sorted(set(value) - set(TAKEAWAY_LIMITS))
+    unknown = sorted(set(value) - TAKEAWAY_KEYS)
     if unknown:
         errors.append(f"{path}: reader_takeaways 包含未定義欄位：{', '.join(unknown)}")
     cleaned = {}
@@ -240,6 +241,27 @@ def validate_reader_takeaways(value, path, errors):
         if len(item) > limit:
             errors.append(f"{path}: reader_takeaways.{field} 請控制在 {limit} 字以內（實際 {len(item)} 字）。")
         cleaned[field] = item
+    tested = value.get("prompt_tested")
+    if "prompt" in cleaned and tested is None:
+        errors.append(f"{path}: reader_takeaways.prompt 必須附 prompt_tested（實測模型與日期），沒測過的問法不要上架。")
+    if tested is not None:
+        if "prompt" not in cleaned:
+            errors.append(f"{path}: reader_takeaways.prompt_tested 只能跟 prompt 一起出現。")
+        elif not isinstance(tested, dict) or set(tested) != {"model", "date"}:
+            errors.append(f"{path}: reader_takeaways.prompt_tested 必須只有 model 與 date。")
+        else:
+            model, date = tested["model"], tested["date"]
+            if not isinstance(model, str) or not model.strip() or len(model.strip()) > 60:
+                errors.append(f"{path}: reader_takeaways.prompt_tested.model 必須是非空字串（60 字以內）。")
+            elif not isinstance(date, str) or not ISO_DATE_PATTERN.fullmatch(date):
+                errors.append(f"{path}: reader_takeaways.prompt_tested.date 必須是 YYYY-MM-DD。")
+            else:
+                try:
+                    dt.date.fromisoformat(date)
+                except ValueError:
+                    errors.append(f"{path}: reader_takeaways.prompt_tested.date 不是有效日期。")
+                else:
+                    cleaned["prompt_tested"] = {"model": model.strip(), "date": date}
     return cleaned or None
 
 

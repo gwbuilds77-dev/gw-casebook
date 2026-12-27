@@ -121,6 +121,7 @@ const els = {
   takeawayPrompt: document.getElementById("takeaway-prompt"),
   takeawayCopy: document.getElementById("takeaway-copy"),
   takeawayCopyStatus: document.getElementById("takeaway-copy-status"),
+  takeawayTestNote: document.getElementById("takeaway-test-note"),
   dialogClaimSection: document.getElementById("dialog-claim-section"),
   dialogCheckcardHead: document.getElementById("dialog-checkcard-head"),
   dialogClaim: document.getElementById("dialog-claim"),
@@ -646,7 +647,7 @@ function normalizeForSearch(record) {
     record.dumb_approach,
     record.smart_takeaway,
     record.limitations_and_risks,
-    ...Object.values(record.reader_takeaways || {}),
+    ...Object.values(record.reader_takeaways || {}).filter(value => typeof value === "string"),
     record.source_label,
     record.source_url,
     ...(Array.isArray(record.story_blocks)
@@ -1491,6 +1492,8 @@ function populateDialog(record) {
     els.takeawayPromptWrap.hidden = !takeaways.prompt;
     els.takeawayPrompt.textContent = takeaways.prompt || "";
     els.takeawayCopyStatus.textContent = "";
+    els.takeawayTestNote.textContent = takeaways.prompt_tested
+      ? `${takeaways.prompt_tested.date} 以 ${takeaways.prompt_tested.model} 用合成情境實測合格：` : "";
   }
 
   const tools = Array.isArray(record.tools) ? record.tools : [];

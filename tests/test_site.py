@@ -257,7 +257,9 @@ class SiteTest(unittest.TestCase):
             if case["reader_takeaways"].get("prompt"):
                 self.assertIn(escape(case["reader_takeaways"]["prompt"]), html)
                 self.assertIn("經 AI 實測至合格", html)
-                self.assertIn("上架前已用合成情境實測", html)
+                self.assertIn("用合成情境實測合格", html)
+                self.assertIn(case["reader_takeaways"]["prompt_tested"]["model"], html)
+                self.assertIn(case["reader_takeaways"]["prompt_tested"]["date"], html)
         for case in self.cases:
             if not case["reader_takeaways"]:
                 html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
@@ -275,9 +277,20 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(validate_reader_takeaways(valid, "test", errors), valid)
         self.assertFalse(errors)
         self.assertIsNone(validate_reader_takeaways(None, "test", errors))
+        tested = {"model": "Muse", "date": "2026-12-27"}
+        errors = []
+        self.assertEqual(
+            validate_reader_takeaways(dict(valid, prompt="p", prompt_tested=tested), "test", errors),
+            dict(valid, prompt="p", prompt_tested=tested))
+        self.assertFalse(errors)
         for invalid in ["x", {}, dict(valid, extra="x"), dict(valid, proven=" "),
                         {k: v for k, v in valid.items() if k != "not_proven"},
-                        dict(valid, prompt="x" * 501), dict(valid, first_step="x" * 261)]:
+                        dict(valid, prompt="x" * 501), dict(valid, first_step="x" * 261),
+                        dict(valid, prompt="p"),  # prompt without test record
+                        dict(valid, prompt_tested=tested),  # test record without prompt
+                        dict(valid, prompt="p", prompt_tested={"model": "Muse"}),
+                        dict(valid, prompt="p", prompt_tested={"model": " ", "date": "2026-12-27"}),
+                        dict(valid, prompt="p", prompt_tested={"model": "Muse", "date": "2026-02-30"})]:
             errors = []
             validate_reader_takeaways(invalid, "test", errors)
             self.assertTrue(errors, invalid)
