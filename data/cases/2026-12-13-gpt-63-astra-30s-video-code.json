@@ -28,6 +28,10 @@
   "story_blocks": [
     {
       "type": "heading",
+      "text": "我先生成六張圖，再為這支 30 秒影片寫了一個 C++ 動畫引擎"
+    },
+    {
+      "type": "quote",
       "text": "“I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.”"
     },
     {

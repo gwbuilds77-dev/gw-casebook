@@ -22,11 +22,15 @@
   "story_blocks": [
     {
       "type": "heading",
+      "text": "「把生成式 AI 當家教，不要當捷徑」"
+    },
+    {
+      "type": "quote",
       "text": "「Use GenAI as a Tutor, Not a Shortcut」"
     },
     {
       "type": "paragraph",
-      "text": "這是第一組學生看到的標題。把生成式 AI 當家教，不要當捷徑。提醒就兩句，讀完按「I Understand」，結束。2026 年 11 月 28 日，Scientific Reports 刊出這項隨機對照試驗的 early version。場景是多倫多大學密西沙加分校 2025 年秋季的程式入門課 CSC108：全班 **1,024 人**隨機分四組，最後完成前測、教學、立即後測與期末延遲後測的，有 **431 人**。"
+      "text": "這是第一組學生看到的標題。提醒就兩句，讀完按「I Understand」，結束。2026 年 11 月 28 日，Scientific Reports 刊出這項隨機對照試驗的 early version。場景是多倫多大學密西沙加分校 2025 年秋季的程式入門課 CSC108：全班 **1,024 人**隨機分四組，最後完成前測、教學、立即後測與期末延遲後測的，有 **431 人**。"
     },
     {
       "type": "paragraph",
