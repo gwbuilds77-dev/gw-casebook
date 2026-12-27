@@ -12,4 +12,7 @@ _site/
 
 assets/articles/
 assets/sitemap.xml
+/index.html
+/sitemap.xml
+/llms.txt
 assets/cards/
