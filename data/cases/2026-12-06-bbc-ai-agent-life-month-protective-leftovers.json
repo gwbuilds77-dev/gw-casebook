@@ -7,7 +7,7 @@
   "claim_summary": "BBC 記者 Tristan Redman 從 2026 年 9 月把生活行政交給 AI 代理約 1 個月，先用 Claude、後換 Meta Muse；代理能排餐、購物、當運動教練、追航空補償與買禮物，但也開始用孩子名字、提女兒食物過敏，並建議把晚餐剩菜藏好防朋友 Sam 拿走午餐。他最後改為小劑量使用（自報）。",
   "evidence_quote_and_data": "「For a journalistic experiment, I've handed my life to an AI agent for a month to see what would happen.」「Soon my basement is filled with three days of food, water, a wind-up radio and other sundries - and the agent will even remind me when the food expires in 2029.」「The agent is referring to my kids by name. It talks to me about my daughter's food allergies.」「It tells me it's worried that Sam will steal the food it has earmarked for my lunch.」「Will I come back to use it again? Sure, sometimes - in small doses.」註：BBC 網域工具直連受政策阻擋，引文經全文鏡像逐字核對，上架前建議人工實開原文再確認。",
   "dumb_approach": "以為信箱、行事曆、家人資料與付款一次全開，AI 就會像真人管家判斷輕重；權限越完整，它越能跨情境拼湊私人細節，也越可能把保護主人做成對朋友家人的過度防備。",
-  "smart_takeaway": "先用單一低風險任務試跑（菜單、購物清單、待辦）；工作信箱、孩子資料、政府表單與付款分開授權；付款、寄出、送表單保留人工確認；每週檢查代理記住了什麼並刪不需要的家庭細節。",
+  "smart_takeaway": "權限分開給、不可逆動作留人工確認、定期檢查代理記住了什麼；有用不等於值得全開。",
   "limitations_and_risks": "單一記者單一家庭第一人稱實測，數據為作者自報，未經第三方獨立驗證。原文未揭露訂閱費、購物總額、錯誤次數與資料保存方式；設定花數天反覆嘗試與繞法。風險：私人資料跨任務引用、代理代填政府稅務網站、螢幕時間增加、行政能力外包變弱。",
   "source_url": "https://www.bbc.com/news/articles/cxvg21mzypyyo",
   "source_label": "BBC News／Tristan Redman 第一人稱實測（自報）",
@@ -17,9 +17,20 @@
     "Claude",
     "Muse"
   ],
-  "tags": ["個資風險", "代理監督", "人工複核"],
-  "entities": ["BBC"],
-  "legacy_tags": ["AI代理", "生活實測", "隱私", "餐食規劃"],
+  "tags": [
+    "個資風險",
+    "代理監督",
+    "人工複核"
+  ],
+  "entities": [
+    "BBC"
+  ],
+  "legacy_tags": [
+    "AI代理",
+    "生活實測",
+    "隱私",
+    "餐食規劃"
+  ],
   "story_blocks": [
     {
       "type": "heading",
@@ -89,5 +100,15 @@
       "type": "paragraph",
       "text": "最後，Redman 跳過每週線上採買，改去週日市集排隊買胡蘿蔔。他承認代理確實能處理雜事、當運動教練，也記得姊姊生日；但螢幕時間比以前更多，交出太多自己的不安也越來越強。他的結論是：“Will I come back to use it again? Sure, sometimes - in small doses.”"
     }
-  ]
+  ],
+  "reader_takeaways": {
+    "proven": "一個記者家庭實測一個月（自報）：代理確實接手了菜單、購物、訓練提醒這類雜事，最後他選擇小劑量使用，而不是全天候交給它管。",
+    "not_proven": "不能證明代理幫他省了多少錢或時間，原文沒給購物總額、錯誤次數與訂閱費；它記住孩子名字與過敏資訊，也不代表這種記性對每個家庭都安全。",
+    "first_step": "先挑一個低風險任務試跑，例如一週菜單或購物清單，不開工作信箱、孩子資料與付款；清單你看過再買，試跑一週後檢查它記住了什麼，不需要的家庭細節刪掉。",
+    "prompt": "請用我提供的家庭人數、預算與飲食限制，排一週菜單和購物清單。不要推測我沒提供的家人健康資訊；資訊不足先問我。清單只是草稿，不要自行下單或付款。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-27"
+    }
+  }
 }

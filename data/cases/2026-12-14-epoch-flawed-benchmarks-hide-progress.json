@@ -7,7 +7,7 @@
   "claim_summary": "Epoch AI 故意重做天真版能力指數：另納入 19 項評測，並移除 6 個有已知錯誤題目的分數上限。當時最強 Fable 5.2 從 172.43 降到 167.90 分（文中簡寫 172／168 為四捨五入）；Epoch 依歷史進步速度換算，約 4 分差距等於前沿模型約 3 個月的進步。問題不只在模型考幾分，也在考卷本身有沒有錯。",
   "evidence_quote_and_data": "「Fable 5.2, the most capable model at the time, scored 168 on the naïve ECI, compared with 172 on the true ECI.」「A 4-point gap is three months of progress」精確值：True ECI 172.43、Naive ECI 167.90，172／168 為四捨五入。方法：另納入 19 項 Benchmark Reviews 評為 Flawed 或 Not enough information 的評測，移除 6 個已知錯誤使滿分不可能的 score ceilings；兩版同 Bayesian ECI model、priors、settings 與錨點（Claude 3.5 Sonnet=130、GPT-5=150）；差距約四分之三來自移除上限。資料更新 2026-12-07。佐證：https://trustthebench.com/news/epoch-ai-flawed-benchmarks-eci",
   "dumb_approach": "看到綜合排行榜直接比名次分差，預設考題越多越準、100 分一定拿得到；不問題目有沒有錯誤、版本是否相同、幾分代表多少能力差距。",
-  "smart_takeaway": "看 AI 綜合分數先問三件事：基準有沒有品質審查、已知錯誤題是否設可達上限、錨點版本與資料截止日是什麼。分差換算幾個月進步當趨勢估計，不當實測時間。",
+  "smart_takeaway": "看 AI 綜合分數，先問考卷品質，再看分差；分差換算成幾個月進步只是趨勢估計，不當實測時間。",
   "limitations_and_risks": "Epoch 拿自家 ECI 做刻意劣化壓力測試，不是第三方審計，不能證明其他排行榜都錯 4 分；3 個月是趨勢換算估計非實測。資料至 2026-12-07，Fable 5.2 為當時最強。ECI 為抽象綜合分數，不能換算省多少時間成本。",
   "source_url": "https://epoch.ai/data-insights/naive-eci-frontier",
   "source_label": "Epoch AI（Emilia Álvarez、Alexander Barry）",
@@ -17,9 +17,17 @@
     "Epoch Capabilities Index",
     "Benchmark Reviews"
   ],
-  "tags": ["基準測試"],
-  "entities": ["Epoch"],
-  "legacy_tags": ["AI評測", "模型能力", "數據查核"],
+  "tags": [
+    "基準測試"
+  ],
+  "entities": [
+    "Epoch"
+  ],
+  "legacy_tags": [
+    "AI評測",
+    "模型能力",
+    "數據查核"
+  ],
   "story_blocks": [
     {
       "type": "heading",
@@ -81,5 +89,15 @@
       "type": "paragraph",
       "text": "排行榜上的小差距不一定全是模型差距，也可能混入考題品質與計分規則的影響。不過，這也不是說所有 AI 排行榜都低估了 3 個月。天真版 ECI 是 Epoch 刻意做壞的對照組；「3 個月」是依進步趨勢換算的估計，不是實測。資料更新至 2026 年 12 月 7 日。所以，下次看到 AI 分數時，先別急著問誰贏。先問考卷誰審過、滿分拿不拿得到。**模型可能沒有變弱，只是尺先歪了。**"
     }
-  ]
+  ],
+  "reader_takeaways": {
+    "proven": "同一批模型、同一套計算，只換考題品質與分數上限設定，最強模型的分數就掉約 4 分；差距約四分之三來自錯誤題目的上限被拿掉。分數差距裡，混著考卷本身的誤差。",
+    "not_proven": "這不證明其他排行榜都低估了 3 個月，天真版是 Epoch 刻意做壞的對照組；「3 個月」是依進步速度換算的估計，不是誰真的晚了 3 個月才變強。",
+    "first_step": "下次看到模型分數差距，先不比名次，先查這份評測有沒有品質審查、錯誤題目怎麼處理、資料截止到哪天；查不到就把分差當未確認，不要拿它做採購或換模型的決定。",
+    "prompt": "這是我看到的一份 AI 評測分數宣稱。請列出我該查證的項目：題目有沒有品質審查、已知錯誤題如何計分、分數上限是否可達、錨點與版本、資料截止日。查不到或無法確認的寫「未確認」，不要替我下誰比較強的結論。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-27"
+    }
+  }
 }
