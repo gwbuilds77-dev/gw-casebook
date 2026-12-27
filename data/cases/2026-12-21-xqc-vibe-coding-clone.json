@@ -17,13 +17,9 @@
     "OpenAI Codex",
     "Claude"
   ],
-  "tags": [
-    "vibe coding",
-    "直播",
-    "獨立遊戲",
-    "複製爭議",
-    "demo 風險"
-  ],
+  "tags": ["創作者權益", "獨立遊戲", "程式生成"],
+  "entities": ["xQc"],
+  "legacy_tags": ["vibe coding", "直播", "複製爭議", "demo 風險"],
   "story_blocks": [
     {
       "type": "heading",

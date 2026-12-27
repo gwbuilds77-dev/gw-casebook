@@ -18,13 +18,9 @@
     "Claude Opus 5.5",
     "Claude Fable 5.1"
   ],
-  "tags": [
-    "第三方評測",
-    "AI agent",
-    "判斷力",
-    "METR",
-    "時間地平線"
-  ],
+  "tags": ["長任務", "基準測試"],
+  "entities": ["METR"],
+  "legacy_tags": ["第三方評測", "AI agent", "判斷力", "METR", "時間地平線"],
   "story_blocks": [
     {
       "type": "heading",

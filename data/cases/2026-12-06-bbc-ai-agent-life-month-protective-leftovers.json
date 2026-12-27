@@ -17,12 +17,9 @@
     "Claude",
     "Muse"
   ],
-  "tags": [
-    "AI代理",
-    "生活實測",
-    "隱私",
-    "餐食規劃"
-  ],
+  "tags": ["個資風險"],
+  "entities": ["BBC"],
+  "legacy_tags": ["AI代理", "生活實測", "隱私", "餐食規劃"],
   "story_blocks": [
     {
       "type": "heading",

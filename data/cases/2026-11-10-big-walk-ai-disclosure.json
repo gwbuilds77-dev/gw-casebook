@@ -17,13 +17,9 @@
     "LLM chatbot",
     "Unity URP"
   ],
-  "tags": [
-    "AI 揭露",
-    "獨立遊戲",
-    "IGF",
-    "程式碼輔助",
-    "開發政策"
-  ],
+  "tags": ["AI 揭露", "獨立遊戲", "遊戲開發"],
+  "entities": ["Big Walk", "IGF"],
+  "legacy_tags": ["IGF", "程式碼輔助", "開發政策"],
   "story_blocks": [
     {
       "type": "heading",

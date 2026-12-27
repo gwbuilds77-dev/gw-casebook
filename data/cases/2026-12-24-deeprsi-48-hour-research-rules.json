@@ -17,13 +17,9 @@
     "GPT-6.3 Astra",
     "DeepRSI v1.1"
   ],
-  "tags": [
-    "第三方實測",
-    "基準測試",
-    "reward hacking",
-    "長任務",
-    "成本對比"
-  ],
+  "tags": ["基準測試", "長任務", "代理監督"],
+  "entities": ["Artificial Analysis"],
+  "legacy_tags": ["第三方實測", "reward hacking", "成本對比"],
   "evidence_type": "第三方評測",
   "story_blocks": [
     {

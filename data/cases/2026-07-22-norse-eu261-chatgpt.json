@@ -16,13 +16,9 @@
   "tools": [
     "ChatGPT Pro"
   ],
-  "tags": [
-    "航班延誤賠償",
-    "EU261",
-    "消費者權益",
-    "申訴",
-    "省錢"
-  ],
+  "tags": ["議價與申訴", "消費者權益"],
+  "entities": ["Norse Atlantic", "EU261"],
+  "legacy_tags": ["航班延誤賠償", "EU261", "申訴", "省錢"],
   "story_blocks": [
     {
       "type": "heading",

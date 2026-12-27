@@ -21,13 +21,9 @@
     "Python",
     "JavaScript"
   ],
-  "tags": [
-    "影片生成",
-    "3D建模",
-    "程式碼",
-    "記憶功能",
-    "首幀陷阱"
-  ],
+  "tags": ["程式生成", "影音創作"],
+  "entities": ["Simon Willison"],
+  "legacy_tags": ["影片生成", "3D建模", "程式碼", "記憶功能", "首幀陷阱"],
   "evidence_type": "當事人自述",
   "story_blocks": [
     {
