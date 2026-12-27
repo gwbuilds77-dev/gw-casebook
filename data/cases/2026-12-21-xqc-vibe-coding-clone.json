@@ -7,7 +7,7 @@
   "claim_summary": "xQc 自 2026-12-08 起每天直播 vibe coding 做遊戲；12-21 直播打開未上市獨立遊戲《Basement to the Sky》的 Steam 頁面，約 3 小時 17 分看到原作、3 小時 28 分開始下指令，約 20 分鐘後用 AI 做出同類寶特瓶火箭遊戲 Bottleworks。原作者 June（Orange3000K）做了一年多，公開抗議並要求標註來源；xQc 當天早上已在 Twitch 聊天室公開回應，是否回覆私訊與媒體電郵是另外兩件事。",
   "evidence_quote_and_data": "原文：\"OK, but, what if I stole this guy's game? I would feel terrible about it.\"（xQc 直播原話）；原作者：\"Doing that essentially broadcasts to a huge number of people that my game can be easily copied with AI\"。xQc Twitch 追蹤 1,273 萬（追蹤數無法證實當下觀眾數，勿寫觀眾人數）；Outsider Gaming 2026-12-22 刊出、23 日更正：「He had already responded in his Twitch chat that morning.」依回看紀錄約 3 小時 17 分看到原作、3 小時 28 分開始下指令；開發者試玩頁另有「AI Assisted Sounds」標示，手寫架構敘述不宜擴大為所有素材均手作；原作預計 2027 年 4–6 月上市。佐證查證：https://outsidergaming.com/xqc-basement-to-the-sky/ （回放錄影確認工具為 OpenAI Codex，非多家媒體報導的 Claude；直播畫面用量統計 ChatGPT 約 24,932 美元、Claude 約 8,247 美元，未分專案）。",
   "dumb_approach": "以為「不發布就沒事」，把別人的未上市作品當直播素材當場複製；或反過來，以為放免費 demo 只有行銷好處、沒有複製風險。",
-  "smart_takeaway": "複製概念前先取得原作者同意或至少公開標註來源；獨立開發者放 demo 前評估複製風險，核心玩法揭露程度要取捨，上市時程與願望清單基本盤先建立。查核時連工具歸屬都要對照原始畫面，媒體轉述會錯。",
+  "smart_takeaway": "獨立開發者上市時程與願望清單基本盤先建立，再決定 demo 揭露程度；查核這類事件時連工具歸屬都要對照原始畫面，媒體轉述會錯。",
   "limitations_and_risks": "xQc 表示不會發布 Bottleworks，無證據顯示他把原作美術／程式碼餵給 AI，遊戲點子本身不受著作權保護；願望清單僅「小幅上升」為作者自述；公開聊天回應、回覆私訊、回覆媒體電郵是三件事，勿混寫回應狀態；未直接回看完整實況。xQc 隔天仍繼續擴充該複製品（新地點、燃料實驗室、登月任務）。",
   "source_url": "https://store.steampowered.com/news/group/9869/view/431946223142832116",
   "source_label": "IGN 報導（訪問原作者）",
@@ -17,9 +17,20 @@
     "OpenAI Codex",
     "Claude"
   ],
-  "tags": ["創作者權益", "獨立遊戲", "程式生成"],
-  "entities": ["xQc"],
-  "legacy_tags": ["vibe coding", "直播", "複製爭議", "demo 風險"],
+  "tags": [
+    "創作者權益",
+    "獨立遊戲",
+    "程式生成"
+  ],
+  "entities": [
+    "xQc"
+  ],
+  "legacy_tags": [
+    "vibe coding",
+    "直播",
+    "複製爭議",
+    "demo 風險"
+  ],
   "story_blocks": [
     {
       "type": "heading",
@@ -93,5 +104,15 @@
       "type": "paragraph",
       "text": "所以這篇的結論不是「他犯法」，而是**成本結構變了**：過去複製一款遊戲要幾個月，現在下指令後約 **20 分鐘**、當著直播聊天室。對獨立開發者來說，demo 從行銷工具變成風險來源，已經有人因此考慮上市前不公開。這是 vibe coding 熱潮底下，真正值得記下來的一課。"
     }
-  ]
+  ],
+  "reader_takeaways": {
+    "proven": "複製一款遊戲的成本結構變了：原作者做了一年多，百萬實況主看完 Steam 頁面後約 20 分鐘用 AI 做出同類玩法，而且是當著直播聊天室做的。",
+    "not_proven": "沒有證據顯示他把原作美術或程式碼餵給 AI，遊戲點子本身也不受著作權保護；這篇證明的是示範效應的風險，不是侵權成立。",
+    "first_step": "想重做別人的概念前，先取得原作者同意或至少公開標註來源；自己放 demo 前，先想清楚核心玩法要揭露到什麼程度，願望清單基本盤先建立。",
+    "prompt": "這是我想參考的作品概念與我的改作計畫，已遮掉個資。請列出兩者相似之處、我應取得的同意或應做的來源標註，以及哪些素材絕對不能直接使用。不要幫我複製原作的美術、文字或程式碼，也不要替我聯絡原作者；權利歸屬不確定就寫「未確認」。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-27"
+    }
+  }
 }

@@ -7,7 +7,7 @@
   "claim_summary": "655 家公司導入 AI 編碼代理後，每人每月開出的 PR 估計多了 35.7%，完成的工作量卻只小幅上升、統計上還不穩固。寫程式變快了，從送審到合併的經過時間反而估計多 56.1%（含排隊等待）：瓶頸沒有消失，只是從寫的那端移到審的那端。程式碼行數 +44% 為什麼不能拿來宣布提速，導入前又該先量什麼？",
   "evidence_quote_and_data": "「covering 445M work events — GitHub coding activity, Jira issues, and Google Calendar events — for 720,542 workers at 655 firms」「AI agents lead to larger additional increases in all three measures — 44.0% for lines of code, 36.0% for commits, and 35.7% for pull requests opened」；44.0% 作者明寫「this estimate is also marginally insignificant」，以 PR +35.7%／提交 +36.0% 為主要支柱「increases of 13.7% on Jira issues and 18.0% on Jira epics, both of which are marginally insignificant」「after adoption of AI agents, the average time from the code's review submission to its merge increases by 56.1%」（送審到合併的經過時間，含等待排隊，不能解讀為審查者實際多花 56.1% 工時）「only about 62.7% of the additional pull requests opened following agent adoption are merged（62.7% 的分母是新增的 PR）, well below the 86.1% of pull requests merged at baseline」「while AI tools substantially raise measures of intermediate code output, these gains do not translate into proportional changes in software output or employment」2026-12-16 版，舊版 718 家數字已作廢不用。",
   "dumb_approach": "把程式碼行數、commit 數當生產力指標，只看產量儀表板就宣布提速；以為寫碼變快產出與人力需求等比例跟著變，忽略審查、測試、部署才是上限。",
-  "smart_takeaway": "導入前先量審查容量：追蹤 PR 送審到合併時間、退回率、每件留言數與實際結案量，不只看行數；把省下的寫碼人力排進審查（模型推估審查勞動 +43.4%、寫碼 −22.7%，非直接量測），用較小變更批次降審查負擔，每季重測。",
+  "smart_takeaway": "把省下的寫碼人力預先排進審查（模型推估審查勞動 +43.4%、寫碼 −22.7%，非直接量測），用較小變更批次降審查負擔，每季重測。",
   "limitations_and_risks": "未經同儕審查的工作論文，結論未經第三方驗證；資料來自單一平台 Jellyfish 同意研究的客戶，未必代表所有企業；44.0% 程式碼行數為 marginally insignificant，Jira issues +13.7% 與 epics +18.0% 均有統計不確定性（摘要與正文對前者顯著性措辭有落差），不能讀成產出完全沒增加；+56.1% 為含排隊的經過時間、非審查工時；人力調配 −22.7%／+43.4% 為模型推估；完成工作以 Jira 計數不量品質營收；資料止於 2026-08；就業估計噪音大。",
   "source_url": "https://fion.ac/jellyfish.pdf",
   "source_label": "Harvard University 工作論文（Chen & Stratton，未經同儕審查）",
@@ -20,9 +20,20 @@
     "Jellyfish",
     "Jira"
   ],
-  "tags": ["工作效率", "程式碼審查", "程式生成"],
-  "entities": ["哈佛"],
-  "legacy_tags": ["AI編碼代理", "生產力研究", "工作論文", "瓶頸"],
+  "tags": [
+    "工作效率",
+    "程式碼審查",
+    "程式生成"
+  ],
+  "entities": [
+    "哈佛"
+  ],
+  "legacy_tags": [
+    "AI編碼代理",
+    "生產力研究",
+    "工作論文",
+    "瓶頸"
+  ],
   "story_blocks": [
     {
       "type": "heading",
@@ -80,5 +91,15 @@
       "type": "paragraph",
       "text": "**笨做法**是只看行數和 commit 數慶祝提速。**好做法**是導入前先量審查容量，導入後同時追蹤送審到合併的時間、退回率和真正結案的工作量，並預先把省下的寫碼人力排進審查。最後提醒證據等級：這是**未經同儕審查的工作論文**，資料只來自 Jellyfish 同意研究的客戶，止於 2026 年 8 月。方向可信，精確百分比先別當定律。"
     }
-  ]
+  ],
+  "reader_takeaways": {
+    "proven": "655 家公司導入編碼代理後，送審 PR 估計多 35.7%，完成工作只小幅上升且統計不穩；送審到合併的經過時間估計多 56.1%（含排隊）。瓶頸從寫的那端移到審的那端。",
+    "not_proven": "這不證明 AI 讓工程師失業或產出完全沒增加：未經同儕審查、單一平台客戶資料，行數 +44% 本身就統計不穩，56.1% 是含排隊的經過時間、不是審查工時。",
+    "first_step": "導入編碼代理前，先量你團隊現在的審查容量：PR 從送審到合併多久、退回率多少、誰在審；導入後盯這三個數字，不要只看行數和 commit 數慶祝。",
+    "prompt": "這是我團隊目前的開發流程概況，已遮掉公司與人名。請幫我設計導入 AI 編碼代理前後的量測清單：審查容量、送審到合併時間、退回率、實際結案量，各要怎麼量、多久量一次。不要替我下導入結論，先給量測方法。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-27"
+    }
+  }
 }

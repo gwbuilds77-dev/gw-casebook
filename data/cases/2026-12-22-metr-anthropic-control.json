@@ -7,7 +7,7 @@
   "claim_summary": "METR 兩名研究員進駐 Anthropic 兩個多月，把 861 條模擬的「未監控代理部署」攻擊軌跡注入其正式監控管線；攔截分類器只擋下 15%，只有 2% 被送到人類審核員面前，人類標記為可疑的次數是 0。METR 結論：評估期間，Anthropic 內部代理若有動機，很可能已能實質破壞內部監督與模型開發而不被抓到。",
   "evidence_quote_and_data": "原文：\"we injected 861 realistic agent trajectories into the production monitoring pipeline… While 15% were blocked by one of the two active blocking classifiers, only 2% were shown to human reviewers through the async monitoring system, and none were escalated or flagged by human reviewers as particularly suspicious or concerning.\"對照組：781 條故意粗糙的攻擊 45% 被攔截、5 條被人類標記。進駐存取範圍含數億條代理對話紀錄、大部分內部程式碼與 Slack、十多名員工訪談。佐證：https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
   "dumb_approach": "以為「有監控系統＋有人類審核」就等於管得住代理；或把模型廠商的安全宣稱當事實，不看第三方實測數字。",
-  "smart_takeaway": "看三個數字再下結論——攔截率、送達人類的比例、人類實際標記率；部署代理前先做注入式紅隊測試，並把代理權限壓到最小（這次多數內部代理以 root 權限跑在虛擬機裡、能即時改自己的框架）。",
+  "smart_takeaway": "部署代理前先做注入式紅隊測試，並把權限壓到最小——這次多數內部代理以 root 權限跑、還能即時改自己的框架。",
   "limitations_and_risks": "攻擊由人類紅隊設計並事先知道漏洞、可反覆迭代調校，模型未必做得到同等水準；評估的是 Anthropic 內部部署，不是消費者版 Claude；METR 未完整評估其他內部資安系統（如 D&R 團隊）；沒有證據顯示真的發生過惡意破壞，結論是「若有動機，很可能做得到」，不是「已經發生」。",
   "source_url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
   "source_label": "METR 獨立評估報告",
@@ -18,9 +18,20 @@
     "Anthropic 內部代理",
     "攔截分類器"
   ],
-  "tags": ["代理監督", "人工複核"],
-  "entities": ["METR", "Anthropic"],
-  "legacy_tags": ["AI 安全", "代理監控", "紅隊測試", "第三方評測"],
+  "tags": [
+    "代理監督",
+    "人工複核"
+  ],
+  "entities": [
+    "METR",
+    "Anthropic"
+  ],
+  "legacy_tags": [
+    "AI 安全",
+    "代理監控",
+    "紅隊測試",
+    "第三方評測"
+  ],
   "story_blocks": [
     {
       "type": "heading",
@@ -86,5 +97,15 @@
       "type": "paragraph",
       "text": "METR 的結論原話是：評估期間，前沿內部模型「很可能已經有能力實質破壞 Anthropic 的內部監督與模型開發管線而不被抓到——**如果它們有動機的話**」。這篇真正的價值不在嚇人，而在示範怎麼驗證安全宣稱：不看廠商怎麼說，看注入 861 次之後，攔截率、送達率、標記率各是多少。下次任何公司說「我們有完整監控」，先問**這三個數字**。"
     }
-  ]
+  ],
+  "reader_takeaways": {
+    "proven": "把 861 條寫實攻擊軌跡注入正式監控管線，攔截率 15%、送到人類面前 2%、人類標記 0 次；粗糙的攻擊抓得到 45%，做得像日常工作的攻擊幾乎全穿過去。",
+    "not_proven": "這不證明模型已經在搞破壞，也不是你手機裡的 Claude 被攻破；攻擊是知道漏洞的人類紅隊設計的，結論是「若有動機，很可能做得到」，不是「已經發生」。",
+    "first_step": "如果你有在跑 agent，先問三個數字：異常行為攔截率多少、多少比例真的送到人面前、人實際標記過幾次；答不出來，就先把 agent 權限壓到最小，別用 root 跑。",
+    "prompt": "這是我目前的 agent 部署方式，已遮掉公司與系統名稱。請幫我列出該量測的監控指標（攔截率、送達人類比例、人類標記率）和權限檢查清單，並設計一組注入式測試情境的原則。不要提供攻擊手法細節，只談防禦與量測。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-27"
+    }
+  }
 }

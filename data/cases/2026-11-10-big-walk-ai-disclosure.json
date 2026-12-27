@@ -7,7 +7,7 @@
   "claim_summary": "《Untitled Goose Game》團隊 House House 坦承《Big Walk》開發後段用 LLM 查技術問題與修 bug，團隊自估與 AI 有關的程式碼「遠低於 0.1%」，其他環節未用生成式 AI；但 2027 IGF 共 19 位評審公開表態不願投票給用過生成式 AI 的作品（無法證明特定遊戲實際少了 19 票），團隊被迫公開說明並道歉。",
   "evidence_quote_and_data": "原文：\"we'd estimate that well under 0.1% of Big Walk's code had anything to do with this usage, and generative AI was not used in any other context when making the game.\"；\"This made our game run 50% slower for around 20 seconds at sunrise and sunset.\"；\"we were able to speak directly to an engineer at Unity, who asked around and ultimately concluded that what we wanted wasn't possible. Finally, we posed the question to an LLM chatbot... \"we had to modify the suggestion extensively\"；\"This fix represented about 10 lines of code inside URP.\"（模型提出方向，團隊大幅修改後完成的修正約 10 行）；\"Big Walk was developed without an internal AI usage policy in place, and we consider that lack of policy a failure.\"19 位評審表態見 VGC 2026-11-10：https://www.videogameschronicle.com/news/big-walk-studio-says-it-used-ai-sparingly-in-response-to-indie-award-jury-statement-against-its-use/ ；佐證：https://www.nintendolife.com/news/2026/11/big-walk-devs-issue-statement-over-ai-usage 數據為作者自報，未經第三方獨立驗證。",
   "dumb_approach": "以為「只問 chatbot 查文件、不算用 AI」，開發前不立內部 AI 政策、揭露只寫在獎項投稿裡，結果被評審聲明逼到公開道歉；或反過來把「用過 AI」一刀切成全有全無，0.1% 的查文件和整款 AI 生成同罪。",
-  "smart_takeaway": "開發前先立 AI 使用政策並主動揭露用量比例與用途（查第三方程式碼問題、片段改寫），附具體案例（10 行、慢 50%）讓外界判斷；問 AI 前先自己查、問原廠，AI 給的解法大幅改寫後才採用。",
+  "smart_takeaway": "開發前先立 AI 使用政策並主動揭露用量比例與用途，附具體案例讓外界判斷；揭露時機不要等到被外界追問。",
   "limitations_and_risks": "0.1% 為團隊估計、自報，未經第三方驗證；未指明用哪家 LLM；Steam 不要求揭露程式碼／chatbot 用量，揭露義務在平台與獎項間不一致；團隊自承揭露可能助長 AI 正常化。FAQ 無日期，以揭露公開／報導日 2026-11-10 計。",
   "source_url": "https://bigwalk.game/faq/ai/",
   "source_label": "House House 官方 FAQ（自報）",
@@ -17,9 +17,20 @@
     "LLM chatbot",
     "Unity URP"
   ],
-  "tags": ["AI 揭露", "獨立遊戲", "遊戲開發"],
-  "entities": ["Big Walk", "IGF"],
-  "legacy_tags": ["IGF", "程式碼輔助", "開發政策"],
+  "tags": [
+    "AI 揭露",
+    "獨立遊戲",
+    "遊戲開發"
+  ],
+  "entities": [
+    "Big Walk",
+    "IGF"
+  ],
+  "legacy_tags": [
+    "IGF",
+    "程式碼輔助",
+    "開發政策"
+  ],
   "story_blocks": [
     {
       "type": "heading",
@@ -77,5 +88,15 @@
       "type": "paragraph",
       "text": "0.1% 是自報估計，沒人能驗證。但這篇真正值得記的不是比例，而是順序：**政策沒先立，揭露就只能事後補**；補得再誠實，也要先道歉。下一款遊戲開工前把 AI 用在哪、揭露到哪寫清楚，成本遠低於上市後寫一頁 FAQ。"
     }
-  ]
+  ],
+  "reader_takeaways": {
+    "proven": "先自己查、問原廠，最後才問 LLM，再大幅改寫建議，確實解掉了一個 Unity 工程師也說做不到的效能問題，成品約 10 行程式；團隊自估 AI 相關程式碼遠低於 0.1%（自報）。",
+    "not_proven": "0.1% 沒人能驗證，也不能證明 19 位評審的表態讓這款遊戲實際少了票；更不能推成「少量使用就不用揭露」，這次的代價正是事後補揭露。",
+    "first_step": "專案開工前先花十分鐘寫一頁 AI 使用政策：哪些環節可用、用量怎麼記錄、對外揭露寫在哪；之後每次用 AI 查問題，順手記下用途與改寫程度。",
+    "prompt": "這是我專案的 AI 使用紀錄，已遮掉未公開內容與個資。請幫我整理成揭露草稿，分開寫用途、用量估計與人工改寫程度，並列出還缺哪些資訊。不要替我估計比例，也不要宣稱符合任何平台或獎項規定；不確定就寫「未確認」。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-27"
+    }
+  }
 }
