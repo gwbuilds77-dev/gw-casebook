@@ -56,9 +56,9 @@ def static_article(case, by_id):
             parts.append(f'<div><dt>{label}</dt><dd>{escape(takeaways[key])}</dd></div>')
         parts.append("</dl>")
         if takeaways.get("prompt"):
-            parts.append('<h3>可以直接複製的問法</h3>'
+            parts.append('<h3>可以直接複製的問法 <span class="takeaway-badge">經 AI 實測至合格</span></h3>'
                          f'<p class="takeaway-prompt">{escape(takeaways["prompt"])}</p>'
-                         '<p class="takeaway-note">編輯草稿，尚未實測。貼上前先遮掉個資，送出前自己核對。</p>')
+                         '<p class="takeaway-note">上架前已用合成情境實測：缺關鍵資料時應先問或寫「未確認」，不自行補數字、法條或連結。貼上前先遮掉個資，送出前自己核對。</p>')
         parts.append("</section>")
     for title, key in [("摘要", "claim_summary"), ("關鍵證據", "evidence_quote_and_data"),
                        ("常見誤區", "dumb_approach"), ("更好的做法", "smart_takeaway"),

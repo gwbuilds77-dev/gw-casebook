@@ -1824,6 +1824,16 @@ html.theme-animating .site-footer {
   font-weight: 700;
   color: var(--color-ink);
 }
+.takeaway-badge {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--color-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--color-strong);
+  white-space: nowrap;
+}
 .takeaway-copy {
   min-block-size: 2rem;
   padding: 0.3rem 0.75rem;

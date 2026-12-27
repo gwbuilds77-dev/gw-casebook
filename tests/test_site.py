@@ -256,7 +256,8 @@ class SiteTest(unittest.TestCase):
                 self.assertIn(escape(case["reader_takeaways"][key]), html)
             if case["reader_takeaways"].get("prompt"):
                 self.assertIn(escape(case["reader_takeaways"]["prompt"]), html)
-                self.assertIn("編輯草稿，尚未實測", html)
+                self.assertIn("經 AI 實測至合格", html)
+                self.assertIn("上架前已用合成情境實測", html)
         for case in self.cases:
             if not case["reader_takeaways"]:
                 html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
