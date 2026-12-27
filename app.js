@@ -121,6 +121,7 @@ const els = {
   takeawayPrompt: document.getElementById("takeaway-prompt"),
   takeawayCopy: document.getElementById("takeaway-copy"),
   takeawayCopyStatus: document.getElementById("takeaway-copy-status"),
+  takeawayCopyText: document.getElementById("takeaway-copy-text"),
   takeawayTestNote: document.getElementById("takeaway-test-note"),
   dialogClaimSection: document.getElementById("dialog-claim-section"),
   dialogCheckcardHead: document.getElementById("dialog-checkcard-head"),
@@ -1492,6 +1493,8 @@ function populateDialog(record) {
     els.takeawayPromptWrap.hidden = !takeaways.prompt;
     els.takeawayPrompt.textContent = takeaways.prompt || "";
     els.takeawayCopyStatus.textContent = "";
+    els.takeawayCopy.classList.remove("is-copied");
+    els.takeawayCopyText.textContent = "複製問法";
     els.takeawayTestNote.textContent = takeaways.prompt_tested
       ? `${takeaways.prompt_tested.date} 以 ${takeaways.prompt_tested.model} 用合成情境實測合格：` : "";
   }
@@ -1955,11 +1958,19 @@ function bindEvents() {
     clearTimeout(takeawayCopyTimer);
     try {
       await navigator.clipboard.writeText(text);
-      els.takeawayCopyStatus.textContent = "已複製";
+      els.takeawayCopy.classList.add("is-copied");
+      els.takeawayCopyText.textContent = "已複製問法";
+      els.takeawayCopyStatus.textContent = "已複製問法";
     } catch {
+      els.takeawayCopy.classList.remove("is-copied");
+      els.takeawayCopyText.textContent = "請手動選取";
       els.takeawayCopyStatus.textContent = "複製失敗，請手動選取文字";
     }
-    takeawayCopyTimer = setTimeout(() => { els.takeawayCopyStatus.textContent = ""; }, 3000);
+    takeawayCopyTimer = setTimeout(() => {
+      els.takeawayCopy.classList.remove("is-copied");
+      els.takeawayCopyText.textContent = "複製問法";
+      els.takeawayCopyStatus.textContent = "";
+    }, 2200);
   });
   els.dialogCopyLink.addEventListener("click", async () => {
     const shareUrl = caseHref(state.activeCaseId, state.checkOnly);

@@ -1797,6 +1797,9 @@ html.theme-animating .site-footer {
   gap: 0.35rem 1rem;
 }
 .reader-takeaways dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1817,14 +1820,24 @@ html.theme-animating .site-footer {
   align-items: center;
   gap: 0.5rem 0.75rem;
 }
+.takeaway-icon {
+  flex: none;
+  margin-top: 0.12rem;
+}
 .takeaway-prompt-head h4,
 .static-story .reader-takeaways h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0;
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--color-ink);
 }
 .takeaway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.12rem 0.55rem;
   border: 1px solid var(--color-strong);
   border-radius: 999px;
@@ -1834,22 +1847,11 @@ html.theme-animating .site-footer {
   color: var(--color-strong);
   white-space: nowrap;
 }
+/* Copy button reuses .btn-outline/.btn-copy feedback (icon swap, press scale). */
 .takeaway-copy {
-  min-block-size: 2rem;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid var(--color-control-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.takeaway-copy:hover { background: var(--color-hover); }
-.takeaway-copy-status {
-  font-size: 0.82rem;
-  color: var(--color-ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 .takeaway-prompt-box,
 .static-story .takeaway-prompt {
