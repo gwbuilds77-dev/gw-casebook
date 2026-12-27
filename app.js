@@ -1170,7 +1170,13 @@ function bindDirectionalShadow(card, glare) {
   };
   const move = event => {
     if (event.pointerType !== "mouse" || !canMove()) return;
-    if (event.target.closest(".case-actions, .case-card__footer, .summary-control")) { hovering = false; tiltX.target = 0; tiltY.target = 0; press.target = 1; start(); return; }
+    if (event.target.closest(".case-actions, .case-card__footer, .summary-control")) {
+      hovering = false;
+      tiltX.target = 0; tiltY.target = 0; press.target = 1;
+      resetShadow();
+      start();
+      return;
+    }
     if (!rect) {
       const bounds = card.getBoundingClientRect();
       rect = {left:bounds.left+scrollX,top:bounds.top+scrollY,width:bounds.width,height:bounds.height};
@@ -1623,9 +1629,17 @@ function setReaderView(record, checkOnly) {
   if (!checkOnly) changeActivity(record, {at:Date.now(), revision:record._revision});
   updatePageInfo(record, checkOnly);
   resetCopyButton();
-  els.dialogBody.scrollTop = 0;
-  if (checkOnly) requestAnimationFrame(() => { document.querySelector("#heading-evidence")?.scrollIntoView({block:"start",behavior:canMove() ? "smooth" : "instant"}); updateReadingProgress(); });
-  else window.requestAnimationFrame(updateReadingProgress);
+  // Preserve the reader's previous story position when switching back from the check card.
+  if (checkOnly) {
+    els.dialogBody.scrollTop = 0;
+    requestAnimationFrame(() => {
+      document.querySelector("#heading-evidence")?.scrollIntoView({block:"start",behavior:canMove() ? "smooth" : "instant"});
+      updateReadingProgress();
+    });
+  } else {
+    els.dialogBody.scrollTop = state.storyScroll;
+    window.requestAnimationFrame(updateReadingProgress);
+  }
   const nav = document.querySelector("#reader-quick-nav"); nav.hidden = !showStory && els.dialogTakeaways.hidden;
   nav.querySelector('[data-reader-jump="story"]').hidden = !showStory;
   nav.querySelector('[data-reader-jump="takeaways"]').hidden = els.dialogTakeaways.hidden;
