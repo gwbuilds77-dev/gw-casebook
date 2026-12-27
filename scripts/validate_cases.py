@@ -46,7 +46,7 @@ OPTIONAL_TEXT_FIELDS = (
 
 OPTIONAL_LIST_FIELDS = ("tools", "tags", "entities", "legacy_tags")
 
-ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks", "updates"}
+ALLOWED_FIELDS = set(REQUIRED_TEXT_FIELDS) | set(OPTIONAL_TEXT_FIELDS) | set(OPTIONAL_LIST_FIELDS) | {"is_example", "story_blocks", "updates", "reader_takeaways"}
 
 STORY_TEXT_TYPES = ("heading", "paragraph", "quote")
 STORY_IMAGE_FIELDS = ("src", "alt", "caption", "credit", "credit_url")
@@ -210,6 +210,39 @@ def validate_updates(entries, path, errors):
     return result
 
 
+TAKEAWAY_LIMITS = {"proven": 220, "not_proven": 220, "first_step": 260, "prompt": 500}
+
+
+def validate_reader_takeaways(value, path, errors):
+    """Optional end-of-article block: what holds, what does not, first step.
+
+    All three lines travel together so a case never shows a conclusion
+    without its limit, or an action without either. The copyable prompt is
+    an untested editorial draft and stays optional.
+    """
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        errors.append(f"{path}: reader_takeaways 必須是物件。")
+        return None
+    unknown = sorted(set(value) - set(TAKEAWAY_LIMITS))
+    if unknown:
+        errors.append(f"{path}: reader_takeaways 包含未定義欄位：{', '.join(unknown)}")
+    cleaned = {}
+    for field, limit in TAKEAWAY_LIMITS.items():
+        item = value.get(field)
+        if item is None and field == "prompt":
+            continue
+        if not isinstance(item, str) or not item.strip():
+            errors.append(f"{path}: reader_takeaways.{field} 必須是非空字串。")
+            continue
+        item = item.strip()
+        if len(item) > limit:
+            errors.append(f"{path}: reader_takeaways.{field} 請控制在 {limit} 字以內（實際 {len(item)} 字）。")
+        cleaned[field] = item
+    return cleaned or None
+
+
 def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
     errors: list[str] = []
 
@@ -358,6 +391,7 @@ def validate_case_file(path: Path) -> tuple[dict[str, Any] | None, list[str]]:
 
     check_topics(normalized, path, errors)
     normalized["updates"] = validate_updates(raw.get("updates", []), path, errors)
+    normalized["reader_takeaways"] = validate_reader_takeaways(raw.get("reader_takeaways"), path, errors)
     normalized["story_blocks"] = validate_story_blocks(
         raw.get("story_blocks"), normalized["id"], path.parent, path, errors
     )

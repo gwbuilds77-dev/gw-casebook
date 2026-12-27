@@ -488,6 +488,33 @@
 
           <section id="dialog-story" class="story" aria-label="雜誌故事" hidden></section>
 
+          <section id="dialog-takeaways" class="reader-takeaways" aria-labelledby="heading-takeaways" hidden>
+            <h3 id="heading-takeaways" class="reader-takeaways__title">讀完，帶走這三件事</h3>
+            <dl class="reader-takeaways__list">
+              <div>
+                <dt>證明了什麼</dt>
+                <dd id="takeaway-proven"></dd>
+              </div>
+              <div>
+                <dt>還不能證明什麼</dt>
+                <dd id="takeaway-not-proven"></dd>
+              </div>
+              <div class="reader-takeaways__first">
+                <dt>自己能試的第一步</dt>
+                <dd id="takeaway-first-step"></dd>
+              </div>
+            </dl>
+            <div id="takeaway-prompt-wrap" hidden>
+              <div class="takeaway-prompt-head">
+                <h4>可以直接複製的問法</h4>
+                <button type="button" id="takeaway-copy" class="takeaway-copy">複製問法</button>
+                <span id="takeaway-copy-status" class="takeaway-copy-status" role="status"></span>
+              </div>
+              <p id="takeaway-prompt" class="takeaway-prompt"></p>
+              <p class="takeaway-note">編輯草稿，尚未實測。貼上前先遮掉個資，送出前自己核對。</p>
+            </div>
+          </section>
+
           <section id="dialog-claim-section" class="detail-block" aria-labelledby="heading-claim">
             <h3 id="heading-claim" class="detail-label">宣稱或現象摘要</h3>
             <p id="dialog-claim" class="detail-text detail-text--lead"></p>

@@ -27,6 +27,10 @@
 }
 ```
 
+## 文末三行（reader_takeaways，試行中）
+
+有把握才寫，寧可留空。`proven` 把結論收在證據範圍內，自報就標自報；`not_proven` 寫最容易被讀者推過頭的那一步；`first_step` 是讀者今天能做的小步驟，寫明個資先遮、哪一步由人接手。`prompt` 是未實測的編輯草稿，介面會這樣標；不得要求貼未遮蔽個資，不得叫 AI 自行聯絡第三方、承諾交易或送出申請。數字的主詞與基準照前面第 4 點自問。
+
 ## 提交前
 
 執行 `python3 scripts/validate_cases.py`、`python3 scripts/validate_cases.py --build`、`python3 -m unittest discover -s tests`。本機檢查標籤、專名搜尋和推薦理由。PR 說明列出首要問題、對照文章、兩篇證據各是什麼、哪些結論不能互推。找不到相關案例可留白。生成檔不提交，交 GW 審核。

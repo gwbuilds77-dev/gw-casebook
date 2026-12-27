@@ -48,6 +48,18 @@ def static_article(case, by_id):
         else:
             tag = {"heading": "h2", "quote": "blockquote", "paragraph": "p"}[block["type"]]
             parts.append(f'<{tag}>{escape(block["text"].replace("**", ""))}</{tag}>')
+    takeaways = case.get("reader_takeaways")
+    if takeaways:
+        parts.append('<section class="reader-takeaways"><h2>讀完，帶走這三件事</h2><dl>')
+        for label, key in [("證明了什麼", "proven"), ("還不能證明什麼", "not_proven"),
+                           ("自己能試的第一步", "first_step")]:
+            parts.append(f'<div><dt>{label}</dt><dd>{escape(takeaways[key])}</dd></div>')
+        parts.append("</dl>")
+        if takeaways.get("prompt"):
+            parts.append('<h3>可以直接複製的問法</h3>'
+                         f'<p class="takeaway-prompt">{escape(takeaways["prompt"])}</p>'
+                         '<p class="takeaway-note">編輯草稿，尚未實測。貼上前先遮掉個資，送出前自己核對。</p>')
+        parts.append("</section>")
     for title, key in [("摘要", "claim_summary"), ("關鍵證據", "evidence_quote_and_data"),
                        ("常見誤區", "dumb_approach"), ("更好的做法", "smart_takeaway"),
                        ("限制與風險", "limitations_and_risks")]:

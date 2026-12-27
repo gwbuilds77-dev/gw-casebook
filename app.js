@@ -113,6 +113,14 @@ const els = {
   dialogTitle: document.getElementById("dialog-title"),
   dialogTaxonomy: document.getElementById("dialog-taxonomy"),
   dialogStory: document.getElementById("dialog-story"),
+  dialogTakeaways: document.getElementById("dialog-takeaways"),
+  takeawayProven: document.getElementById("takeaway-proven"),
+  takeawayNotProven: document.getElementById("takeaway-not-proven"),
+  takeawayFirstStep: document.getElementById("takeaway-first-step"),
+  takeawayPromptWrap: document.getElementById("takeaway-prompt-wrap"),
+  takeawayPrompt: document.getElementById("takeaway-prompt"),
+  takeawayCopy: document.getElementById("takeaway-copy"),
+  takeawayCopyStatus: document.getElementById("takeaway-copy-status"),
   dialogClaimSection: document.getElementById("dialog-claim-section"),
   dialogCheckcardHead: document.getElementById("dialog-checkcard-head"),
   dialogClaim: document.getElementById("dialog-claim"),
@@ -528,7 +536,8 @@ function showPair() {
   const body = table.createTBody();
   for (const [label, field] of [["證據類型", "evidence_type"], ["來源", "source_label"],
     ["查核日期", "verified_date"], ["摘要", "claim_summary"], ["關鍵證據", "evidence_quote_and_data"],
-    ["常見誤區", "dumb_approach"], ["更好的做法", "smart_takeaway"], ["限制與風險", "limitations_and_risks"]]) {
+    ["常見誤區", "dumb_approach"], ["更好的做法", "smart_takeaway"], ["限制與風險", "limitations_and_risks"],
+    ["自己能試的第一步", "first_step"]]) {
     const group = element("th", label);
     group.colSpan = 2;
     group.id = "field-" + field;
@@ -543,7 +552,8 @@ function showPair() {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         cell.append(link);
-      } else appendRichText(cell, record[field] || "未提供");
+      } else appendRichText(cell, (field === "first_step"
+        ? record.reader_takeaways?.first_step : record[field]) || "未提供");
     }
   }
   document.querySelector("#pair-copy").textContent = "複製對照連結";
@@ -636,6 +646,7 @@ function normalizeForSearch(record) {
     record.dumb_approach,
     record.smart_takeaway,
     record.limitations_and_risks,
+    ...Object.values(record.reader_takeaways || {}),
     record.source_label,
     record.source_url,
     ...(Array.isArray(record.story_blocks)
@@ -1470,6 +1481,18 @@ function populateDialog(record) {
   setRichText(els.dialogSmart, record.smart_takeaway);
   setRichText(els.dialogRisk, record.limitations_and_risks);
 
+  const takeaways = record.reader_takeaways;
+  const hasTakeaways = Boolean(takeaways?.proven && takeaways?.not_proven && takeaways?.first_step);
+  els.dialogTakeaways.hidden = !hasTakeaways;
+  if (hasTakeaways) {
+    els.takeawayProven.textContent = takeaways.proven;
+    els.takeawayNotProven.textContent = takeaways.not_proven;
+    els.takeawayFirstStep.textContent = takeaways.first_step;
+    els.takeawayPromptWrap.hidden = !takeaways.prompt;
+    els.takeawayPrompt.textContent = takeaways.prompt || "";
+    els.takeawayCopyStatus.textContent = "";
+  }
+
   const tools = Array.isArray(record.tools) ? record.tools : [];
   const tags = Array.isArray(record.tags) ? record.tags : [];
   els.dialogTaxonomy.replaceChildren();
@@ -1922,6 +1945,19 @@ function bindEvents() {
 
   els.dialog.addEventListener("close", handleDialogClose);
 
+  let takeawayCopyTimer = null;
+  els.takeawayCopy.addEventListener("click", async () => {
+    const text = els.takeawayPrompt.textContent.trim();
+    if (!text) return;
+    clearTimeout(takeawayCopyTimer);
+    try {
+      await navigator.clipboard.writeText(text);
+      els.takeawayCopyStatus.textContent = "已複製";
+    } catch {
+      els.takeawayCopyStatus.textContent = "複製失敗，請手動選取文字";
+    }
+    takeawayCopyTimer = setTimeout(() => { els.takeawayCopyStatus.textContent = ""; }, 3000);
+  });
   els.dialogCopyLink.addEventListener("click", async () => {
     const shareUrl = caseHref(state.activeCaseId, state.checkOnly);
     try {
