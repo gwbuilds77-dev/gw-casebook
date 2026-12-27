@@ -297,6 +297,7 @@
 
       <section id="cases-section" class="container cases-section" aria-label="案例列表">
         <div class="discovery">
+          <div class="discovery-primary" aria-label="主要篩選">
           <select id="evidence-filter" aria-label="證據類型"><option value="">全部證據類型</option></select>
           <button id="saved-filter" aria-pressed="false" title="收藏保存在這個瀏覽器">我的收藏 · <span class="saved-total">0</span></button>
           <select id="reading-filter" aria-label="閱讀與追蹤">
@@ -307,6 +308,8 @@
             <option value="new">有新進度</option>
             <option value="timeline">附時間軸</option>
           </select>
+          </div>
+          <div class="discovery-secondary" aria-label="進階探索">
           <details id="tag-panel">
             <summary>探索標籤</summary>
             <div class="topic-browser">
@@ -321,6 +324,7 @@
           <small id="activity-warning" role="status" hidden>瀏覽器未開放儲存，閱讀紀錄與追蹤僅限本次瀏覽。</small>
           <small id="storage-note" role="status" hidden>瀏覽器未開放儲存，收藏僅限本次瀏覽。</small>
           <small id="saved-note" class="saved-note" hidden>收藏存在這台裝置的瀏覽器，清瀏覽器資料或換裝置會消失。</small>
+          </div>
         </div>
         <div class="results-bar">
           <p id="results-summary" class="results-summary mono" role="status" aria-live="polite" aria-atomic="true">
@@ -428,7 +432,7 @@
     </button>
 
     <div id="pair-bar" hidden>
-      <span class="pair-slots" aria-hidden="true"><span class="pair-slot"></span><span class="pair-slot"></span></span>
+      <div id="pair-selected-list" class="pair-selected-list" aria-label="已選擇的對照案例"></div>
       <span id="pair-count" role="status"></span>
       <button id="pair-start" disabled>開始對照</button>
       <button id="pair-clear">清除</button>
@@ -475,6 +479,11 @@
             <span id="dialog-verified" class="mono meta-verified" hidden></span>
             <span id="reader-source-label" hidden></span>
           </div>
+          <nav id="reader-quick-nav" class="reader-quick-nav" aria-label="文章快速定位">
+            <button type="button" data-reader-jump="story">全文</button>
+            <button type="button" data-reader-jump="takeaways">三件事</button>
+            <button type="button" data-reader-jump="evidence">查核卡</button>
+          </nav>
 
           <div id="reader-actions"></div>
           <div class="reading-tools">
@@ -489,7 +498,7 @@
           <section id="dialog-story" class="story" aria-label="雜誌故事" hidden></section>
 
           <section id="dialog-takeaways" class="reader-takeaways" aria-labelledby="heading-takeaways" hidden>
-            <h3 id="heading-takeaways" class="reader-takeaways__title">讀完，帶走這三件事</h3>
+            <h3 id="heading-takeaways" class="reader-takeaways__title">讀完，帶走這三件事。</h3>
             <dl class="reader-takeaways__list">
               <div>
                 <dt><svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>證明了什麼</dt>
@@ -553,6 +562,7 @@
               關鍵證據與數據
               <svg class="editorial-stroke editorial-stroke--evidence" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 10.5C42 4.2 106 3.1 178 8.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path pathLength="1" d="M18 12.2C64 8.6 126 7.4 166 10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg>
             </h3>
+            <p class="evidence-source-kicker">原始證據摘錄</p>
             <blockquote id="dialog-evidence" class="evidence-quote"></blockquote>
           </section>
 
