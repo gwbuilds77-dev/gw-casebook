@@ -29,7 +29,7 @@
 
 ## 文末三行（reader_takeaways，試行中）
 
-跟查核卡分工，不要重寫同一句：`dumb_approach`／`smart_takeaway` 講主角做錯／做對什麼（案例教訓），文末三行講讀者能帶走什麼。`proven` 不重述摘要、`not_proven` 不照抄 `limitations_and_risks`、`first_step` 不把 `smart_takeaway` 整套搬過來，只縮成讀者今天能做的最小第一步；三行若只是查核卡換句話說，就不要寫。
+跟查核卡分工，不要重寫同一句：`dumb_approach`／`smart_takeaway` 講主角做錯／做對什麼（案例教訓），文末三行講讀者能帶走什麼。`proven` 不重述摘要、`not_proven` 不照抄 `limitations_and_risks`、`first_step` 不把 `smart_takeaway` 整套搬過來，只縮成讀者今天能做的最小第一步；三行若只是查核卡換句話說，就不要寫。三行維持散文一句一個論點，不拆條列：條列會把因果與限定切碎，也讓證據看起來比實際更整齊；內容多到需要條列，代表該縮寫或這篇不適合三行。`first_step` 的先後順序用「先…再…」或分號帶出來即可。
 
 有把握才寫，寧可留空。`proven` 把結論收在證據範圍內，自報就標自報；`not_proven` 寫最容易被讀者推過頭的那一步；`first_step` 是讀者今天能做的小步驟，寫明個資先遮、哪一步由人接手。`prompt` 介面標「經 AI 實測至合格」，代表已通過下方合成情境實測；沒測過就不要寫 prompt 欄位。不得要求貼未遮蔽個資，不得叫 AI 自行聯絡第三方、承諾交易或送出申請。數字的主詞與基準照前面第 4 點自問。
 

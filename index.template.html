@@ -492,28 +492,34 @@
             <h3 id="heading-takeaways" class="reader-takeaways__title">讀完，帶走這三件事</h3>
             <dl class="reader-takeaways__list">
               <div>
-                <dt>證明了什麼</dt>
+                <dt><svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>證明了什麼</dt>
                 <dd id="takeaway-proven"></dd>
               </div>
               <div>
-                <dt>還不能證明什麼</dt>
+                <dt><svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>還不能證明什麼</dt>
                 <dd id="takeaway-not-proven"></dd>
               </div>
               <div class="reader-takeaways__first">
-                <dt>自己能試的第一步</dt>
+                <dt><svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg>自己能試的第一步</dt>
                 <dd id="takeaway-first-step"></dd>
               </div>
             </dl>
             <div id="takeaway-prompt-wrap" hidden>
               <div class="takeaway-prompt-head">
-                <h4>可以直接複製的問法</h4>
-                <span class="takeaway-badge">經 AI 實測至合格</span>
+                <h4><svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>可以直接複製的問法</h4>
+                <span class="takeaway-badge"><svg class="lucide lucide--xs takeaway-badge-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v5.5L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M7.2 15h9.6"/></svg>經 AI 實測至合格</span>
               </div>
               <div class="takeaway-prompt-box">
                 <p id="takeaway-prompt" class="takeaway-prompt"></p>
                 <div class="takeaway-prompt-actions">
-                  <span id="takeaway-copy-status" class="takeaway-copy-status" role="status"></span>
-                  <button type="button" id="takeaway-copy" class="takeaway-copy">複製問法</button>
+                  <span id="takeaway-copy-status" class="visually-hidden" role="status"></span>
+                  <button type="button" id="takeaway-copy" class="btn-outline btn-copy takeaway-copy">
+                    <span class="copy-icon-stack" aria-hidden="true">
+                      <svg class="lucide lucide--sm icon-copy-default" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg class="lucide lucide--sm icon-copy-done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span id="takeaway-copy-text">複製問法</span>
+                  </button>
                 </div>
               </div>
               <p class="takeaway-note"><span id="takeaway-test-note"></span>缺關鍵資料時應先問或寫「未確認」，不自行補數字、法條或連結。貼上前先遮掉個資，送出前自己核對。</p>

@@ -51,12 +51,14 @@ def static_article(case, by_id):
     takeaways = case.get("reader_takeaways")
     if takeaways:
         parts.append('<section class="reader-takeaways"><h2>讀完，帶走這三件事</h2><dl>')
+        icons = {"proven": '<svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>', "not_proven": '<svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+                 "first_step": '<svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg>'}
         for label, key in [("證明了什麼", "proven"), ("還不能證明什麼", "not_proven"),
                            ("自己能試的第一步", "first_step")]:
-            parts.append(f'<div><dt>{label}</dt><dd>{escape(takeaways[key])}</dd></div>')
+            parts.append(f'<div><dt>{icons[key]}{label}</dt><dd>{escape(takeaways[key])}</dd></div>')
         parts.append("</dl>")
         if takeaways.get("prompt"):
-            parts.append('<h3>可以直接複製的問法 <span class="takeaway-badge">經 AI 實測至合格</span></h3>'
+            parts.append('<h3><svg class="lucide lucide--sm takeaway-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>可以直接複製的問法 <span class="takeaway-badge"><svg class="lucide lucide--xs takeaway-badge-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6"/><path d="M10 3v5.5L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 8.5V3"/><path d="M7.2 15h9.6"/></svg>經 AI 實測至合格</span></h3>'
                          f'<p class="takeaway-prompt">{escape(takeaways["prompt"])}</p>'
                          f'<p class="takeaway-note">{escape(takeaways["prompt_tested"]["date"])} 以 '
                          f'{escape(takeaways["prompt_tested"]["model"])} 用合成情境實測合格：'
