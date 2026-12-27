@@ -426,11 +426,17 @@ function updateActions() {
     button.disabled = !isSave && !active && pair.length === 2;
   }
   pairBar.hidden = !pair.length;
-  pairBar.querySelectorAll(".pair-slot").forEach((slot, index) => {
-    slot.classList.toggle("is-filled", Boolean(pair[index]));
+  const selectedList = document.querySelector("#pair-selected-list");
+  selectedList.replaceChildren();
+  pair.forEach(id => {
+    const record = state.cases.find(item => item.id === id); if (!record) return;
+    const chip = element("span", ""); chip.className = "pair-selected-chip";
+    const title = element("span", record.title); title.className = "pair-selected-title";
+    const remove = element("button", "×"); remove.type = "button"; remove.dataset.removePair = id; remove.setAttribute("aria-label", "移除對照案例：" + record.title);
+    chip.append(title, remove); selectedList.append(chip);
   });
   document.querySelector("#pair-start").disabled = pair.length !== 2;
-  document.querySelector("#pair-count").textContent = pair.length === 1 ? "再選一篇對照" : "已選兩篇";
+  document.querySelector("#pair-count").textContent = pair.length === 1 ? "再選一篇" : "選擇兩篇案例";
 }
 
 function actionsFor(record, allowPair) {
@@ -565,6 +571,7 @@ function showPair() {
 }
 
 function bindDiscovery() {
+  pairBar.addEventListener("click", event => { const remove = event.target.closest("[data-remove-pair]"); if (!remove) return; pair = pair.filter(id => id !== remove.dataset.removePair); clearDiscoveryFlights("paper"); updateActions(); });
   document.addEventListener("click", event => {
     if (tagPanel.open && !tagPanel.contains(event.target)) tagPanel.open = false;
   });
@@ -719,6 +726,20 @@ function createChip(text, isTool = false) {
   return chip;
 }
 
+function appendSearchHighlights(target, value) {
+  const text = typeof value === "string" ? value : "";
+  const terms = state.query.trim().toLocaleLowerCase().split(/\s+/).map(term => term.replace(/^#/, "")).filter(Boolean);
+  if (!terms.length) { target.textContent = text; return; }
+  let cursor = 0;
+  while (cursor < text.length) {
+    let next = -1, matched = "";
+    for (const term of terms) { const at = text.toLocaleLowerCase().indexOf(term, cursor); if (at >= 0 && (next < 0 || at < next || (at === next && term.length > matched.length))) { next = at; matched = term; } }
+    if (next < 0) { target.append(document.createTextNode(text.slice(cursor))); break; }
+    if (next > cursor) target.append(document.createTextNode(text.slice(cursor, next)));
+    const mark = document.createElement("mark"); mark.className = "search-hit"; mark.textContent = text.slice(next, next + matched.length); target.append(mark); cursor = next + matched.length;
+  }
+}
+
 function createCaseCard(record, index) {
   const card = document.createElement("article");
   card.className = "case-card";
@@ -754,13 +775,13 @@ function createCaseCard(record, index) {
   title.className = "case-card__title";
   const articleLink = document.createElement("a");
   articleLink.href = caseHref(record.id);
-  articleLink.textContent = record.title;
+  appendSearchHighlights(articleLink, record.title);
   articleLink.setAttribute("aria-haspopup", "dialog");
   title.appendChild(articleLink);
 
   const summary = document.createElement("p");
   summary.className = "case-card__summary";
-  summary.textContent = record.claim_summary;
+  appendSearchHighlights(summary, record.claim_summary);
 
   const summaryViewport = document.createElement("div");
   summaryViewport.className = "summary-viewport";
@@ -1149,6 +1170,13 @@ function bindDirectionalShadow(card, glare) {
   };
   const move = event => {
     if (event.pointerType !== "mouse" || !canMove()) return;
+    if (event.target.closest(".case-actions, .case-card__footer, .summary-control")) {
+      hovering = false;
+      tiltX.target = 0; tiltY.target = 0; press.target = 1;
+      resetShadow();
+      start();
+      return;
+    }
     if (!rect) {
       const bounds = card.getBoundingClientRect();
       rect = {left:bounds.left+scrollX,top:bounds.top+scrollY,width:bounds.width,height:bounds.height};
@@ -1245,6 +1273,15 @@ function renderCases({animate = false} = {}) {
   if (filtered.length === 0) {
     els.casesGrid.hidden = true;
     els.emptyState.hidden = false;
+    const title = document.querySelector("#empty-state-title");
+    const description = document.querySelector("#empty-state-desc");
+    const reset = document.querySelector("#reset-filters-btn");
+    if (savedOnly) { title.textContent = "這裡還沒有收藏"; description.textContent = "看到值得留下的案例時，按下卡片上的收藏星號，它就會出現在這裡。"; reset.textContent = "返回全部案例"; }
+    else if (readingFilter.value === "following") { title.textContent = "目前沒有追蹤中的案例"; description.textContent = "你可以在文章內追蹤值得持續觀察的案例；有新進度時，回來就能找到。"; reset.textContent = "瀏覽全部案例"; }
+    else if (activeTag) { title.textContent = "這個標籤暫時沒有案例"; description.textContent = "試試其他主題標籤，或移除目前標籤繼續探索。"; reset.textContent = "清除篩選條件"; }
+    else if (state.query.trim()) { title.textContent = "沒有找到相符的案例"; description.textContent = "可以縮短關鍵字、換一種說法，或清除搜尋重新探索。"; reset.textContent = "清除搜尋與篩選"; }
+    else if (readingFilter.value === "new" || readingFilter.value === "timeline") { title.textContent = "目前沒有符合的案例進度"; description.textContent = "目前沒有符合這個進度條件的紀錄。"; reset.textContent = "瀏覽全部案例"; }
+    else { title.textContent = "目前沒有符合條件的案例"; description.textContent = "試著切換分類、證據類型，或清除篩選條件瀏覽所有已收錄案例。"; reset.textContent = "重設分類與搜尋"; }
   } else {
     els.casesGrid.hidden = false;
     els.emptyState.hidden = true;
@@ -1444,6 +1481,8 @@ function renderStory(record) {
 
 function updateReadingProgress() {
   const { scrollTop, scrollHeight, clientHeight } = els.dialogBody;
+  const nav = document.querySelector("#reader-quick-nav");
+  if (nav && !nav.hidden) { const items = [["story",els.dialogStory],["takeaways",els.dialogTakeaways],["evidence",document.querySelector("#heading-evidence")]].filter(([,node]) => node && !node.hidden); let active = items[0]?.[0]; for (const [key,node] of items) if (node.getBoundingClientRect().top < els.dialogBody.getBoundingClientRect().top + 130) active = key; nav.querySelectorAll("[data-reader-jump]").forEach(button => { if (!button.hidden) button.setAttribute("aria-current",String(button.dataset.readerJump===active)); }); }
   const scrollable = scrollHeight - clientHeight;
   const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0;
   els.readingProgress.style.setProperty("--scroll-progress", String(ratio));
@@ -1590,8 +1629,21 @@ function setReaderView(record, checkOnly) {
   if (!checkOnly) changeActivity(record, {at:Date.now(), revision:record._revision});
   updatePageInfo(record, checkOnly);
   resetCopyButton();
-  els.dialogBody.scrollTop = checkOnly ? 0 : state.storyScroll;
-  window.requestAnimationFrame(updateReadingProgress);
+  // Preserve the reader's previous story position when switching back from the check card.
+  if (checkOnly) {
+    els.dialogBody.scrollTop = 0;
+    requestAnimationFrame(() => {
+      document.querySelector("#heading-evidence")?.scrollIntoView({block:"start",behavior:canMove() ? "smooth" : "instant"});
+      updateReadingProgress();
+    });
+  } else {
+    els.dialogBody.scrollTop = state.storyScroll;
+    window.requestAnimationFrame(updateReadingProgress);
+  }
+  const nav = document.querySelector("#reader-quick-nav"); nav.hidden = !showStory && els.dialogTakeaways.hidden;
+  nav.querySelector('[data-reader-jump="story"]').hidden = !showStory;
+  nav.querySelector('[data-reader-jump="takeaways"]').hidden = els.dialogTakeaways.hidden;
+  nav.querySelector('[data-reader-jump="evidence"]').hidden = false;
 }
 
 let readerOrigin = null;
@@ -1928,6 +1980,7 @@ function bindEvents() {
     clearCaseUrl();
   });
 
+  document.querySelector("#reader-quick-nav").addEventListener("click", event => { const button = event.target.closest("[data-reader-jump]"); if (!button) return; const target = button.dataset.readerJump === "story" ? els.dialogStory : button.dataset.readerJump === "takeaways" ? els.dialogTakeaways : document.querySelector("#heading-evidence"); if (target && !target.hidden) target.scrollIntoView({block:"start",behavior:canMove() ? "smooth" : "instant"}); });
   els.dialogCloseBtn.addEventListener("click", closeCaseModal);
   els.dialog.addEventListener("cancel",event=>{
     if (canMove()) {event.preventDefault(); closeCaseModal();}
