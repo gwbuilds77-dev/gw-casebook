@@ -3,6 +3,20 @@
  * Reads ./data/cases.json (built by scripts/validate_cases.py --build)
  */
 
+// Keep the standalone article readable until both the UI and data are ready.
+if (document.body.classList.contains("static-mode")) {
+  const home = new URL("./index.html", import.meta.url);
+  const response = await fetch(home, { mode: "same-origin", redirect: "error" });
+  if (!response.ok) throw new Error("Cannot load reader UI");
+  const shell = new DOMParser().parseFromString(await response.text(), "text/html");
+  shell.querySelectorAll("script, noscript, #article-index").forEach(node => node.remove());
+  if (!shell.getElementById("case-dialog")) throw new Error("Missing reader UI");
+  for (const link of shell.body.querySelectorAll('a[href^="./"]')) {
+    link.href = new URL(link.getAttribute("href"), home).href;
+  }
+  document.body.append(...shell.body.children);
+}
+
 const CATEGORIES = ["全部", "教育", "程式與開發", "AI 新聞", "其他"];
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -2001,6 +2015,7 @@ async function loadCases() {
       els.indexUpdatedAt.textContent = `共 ${state.cases.length} 筆資料`;
     }
 
+    document.querySelector("#article-index")?.remove();
     document.querySelector("#static-story")?.remove();
     document.body.classList.remove("static-mode");
     evidenceFilter.length = 1;

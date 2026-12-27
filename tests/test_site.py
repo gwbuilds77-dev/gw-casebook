@@ -66,7 +66,7 @@ class SiteTest(unittest.TestCase):
         site = Path(tmp.name) / "gw-casebook"
         shutil.copytree(ROOT / "data/cases", site / "data/cases")
         shutil.copytree(ROOT / "assets", site / "assets", ignore=shutil.ignore_patterns("feed.xml"))
-        for name in ("index.html", "app.js", "styles.css"):
+        for name in ("index.template.html", "app.js", "styles.css"):
             shutil.copyfile(ROOT / name, site / name)
         subprocess.run([sys.executable, ROOT / "scripts/validate_cases.py", "--build"],
                        cwd=site, check=True)
@@ -167,6 +167,42 @@ class SiteTest(unittest.TestCase):
             schema = json.loads(html.split('type="application/ld+json">')[1].split("</script>")[0])
             self.assertEqual(schema["headline"], case["title"])
             self.assertEqual(schema["mainEntityOfPage"], url)
+
+    def test_discovery(self):
+        home = self.get(SITE).decode()
+        self.assertEqual(home.count(f'<link rel="canonical" href="{SITE}">'), 1)
+        graph = json.loads(home.split('type="application/ld+json">')[1].split("</script>")[0])
+        self.assertEqual({n["@type"] for n in graph["@graph"]}, {"WebSite", "Organization"})
+        expected = [SITE + "assets/articles/" + c["id"] + ".html" for c in self.cases]
+        links = re.findall(r'<a href="(\./assets/articles/[^"]+)"', home)
+        self.assertEqual([urljoin(SITE, link) for link in links], expected)
+        llms = self.get(SITE + "llms.txt").decode()
+        self.assertEqual(re.findall(r"\]\((https://[^)]+)\)", llms), expected)
+        xml = self.get(SITE + "sitemap.xml")
+        self.assertEqual(xml, self.get(SITE + "assets/sitemap.xml"))
+        dates = [c["verified_date"] or c["date"] for c in self.cases]
+        self.assertEqual([n.text for n in ElementTree.fromstring(xml).findall(".//{*}lastmod")],
+                         [max(dates), *dates])
+
+    def test_static_reader(self):
+        official = {c["id"] for c in self.cases if not c["is_example"]}
+        for case in self.cases:
+            html = self.get(SITE + "assets/articles/" + case["id"] + ".html").decode()
+            for unwanted in ("正在載入案例索引", 'id="cases-grid"', 'id="case-dialog"', 'id="feed-link"'):
+                self.assertNotIn(unwanted, html)
+            schema = json.loads(html.split('type="application/ld+json">')[1].split("</script>")[0])
+            self.assertEqual(schema["dateModified"], case["verified_date"] or case["date"])
+            self.assertEqual(schema["author"]["name"], "GW Casebook")
+            self.assertEqual(schema["publisher"]["url"], SITE)
+            self.get(schema["publisher"]["logo"])
+            links = re.findall(r'<a href="([a-z0-9-]+)\.html">', html)
+            ranked = [r["id"] for r in case["related"]]
+            self.assertEqual(links[:len(ranked)], ranked)
+            self.assertEqual(len(links), len(set(links)))
+            self.assertTrue(set(links) <= official - {case["id"]})
+            count = 0 if case["is_example"] else min(3, len(official) - 1)
+            self.assertEqual(len(links), count)
+
 
     def test_share_cards(self):
         cards = [c.get("share_card") for c in self.cases]

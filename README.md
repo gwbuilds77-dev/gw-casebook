@@ -21,7 +21,7 @@ python3 -m http.server 8000
 
 ```text
 .
-├── index.html                        # 主頁面（定位、分類切換、搜尋、卡片列表、詳情 <dialog>、電子報佔位）
+├── index.template.html                        # 主頁面（定位、分類切換、搜尋、卡片列表、詳情 <dialog>、電子報佔位）
 ├── styles.css                        # 暖白編輯雜誌風（黑白紅三色規範、CSS 變數預留深色模式）
 ├── app.js                            # 原生 ES Module（讀取索引、篩選、搜尋、彈窗與網址同步）
 ├── data/
@@ -84,7 +84,7 @@ python3 -m http.server 8000
 
 - Muse 上稿時可在單篇 JSON 填入 `evidence_type`，依支撐文章核心結論的主要證據選一種「同儕審查」、「工作論文／預印本」、「第三方評測」、「官方公告」、「媒體報導」或「當事人自述」。未填會顯示「未分類」。例如媒體專訪中由受訪者自行提供的成效數據歸入「當事人自述」。這是來源分類，不代表可信度評分。
 - 相關案例只取共用主題的正式文章。建置時依共用數、原文主題順序、同證據類型、ID 排序，最多三篇，無符合則隱藏。收藏僅存於目前瀏覽器。先在卡片選兩篇，再按「開始對照」即可複製分享連結，格式為 `?compare=<id>,<id>`。
-- 執行 `python3 scripts/validate_cases.py --build` 會一併產生 `assets/articles/<id>.html` 與 `assets/sitemap.xml`，由既有 Pages 流程打包。單篇含靜態內文、canonical、社群摘要與 Article 結構化資料。RSS 以新頁面為連結，保留原本 GUID。舊版 `?case=<id>` 和 `?case=<id>&view=check` 仍可使用。
+- 執行 `python3 scripts/validate_cases.py --build` 會一併產生 `assets/articles/<id>.html` 、含靜態索引的 `index.html`、`sitemap.xml`（保留 `assets/sitemap.xml` 相容網址）及 `llms.txt`，由既有 Pages 流程打包。請編輯 `index.template.html`，建置會覆寫首頁。單篇優先列同主題文章，缺額依同類別優先、再依索引順序補為延伸閱讀，最多三篇。單篇含靜態內文、canonical、社群摘要與 Article 結構化資料。RSS 以新頁面為連結，保留原本 GUID。舊版 `?case=<id>` 和 `?case=<id>&view=check` 仍可使用。
 - 用 `python3 -m unittest discover -s tests` 檢查建置產物與 RSS。
 
 ## 標籤、閱讀紀錄與進度追蹤
