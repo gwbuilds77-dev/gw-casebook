@@ -1851,16 +1851,27 @@ html.theme-animating .site-footer {
   font-size: 0.82rem;
   color: var(--color-ink-muted);
 }
-.takeaway-prompt {
-  margin: 0.6rem 0 0;
+.takeaway-prompt-box,
+.static-story .takeaway-prompt {
+  margin-top: 0.6rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
+}
+.takeaway-prompt {
+  margin: 0;
   font-size: 0.95rem;
   line-height: 1.75;
   color: var(--color-ink);
   white-space: pre-line;
+}
+.takeaway-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
 }
 .takeaway-note {
   margin: 0.5rem 0 0;
