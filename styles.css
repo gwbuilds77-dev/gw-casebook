@@ -2596,12 +2596,12 @@ html:has(#pair-bar:not([hidden])) { scroll-padding-bottom: 6rem; }
       transform 190ms var(--ease-editorial),
       box-shadow 190ms ease-out, border-color var(--transition-fast);
   }
-  .case-card.is-tilting:not(.summary-expanded) {
+  /* The card continues following a moving pointer through summary expansion.
+     Once the pointer rests, JS removes the motion variables/class and the
+     existing transition returns the text plane to a sharp, neutral position. */
+  .case-card.is-tilting {
     transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   }
-  /* An expanded summary is a reading surface. Its spotlight and shadow can
-     follow the pointer without re-rasterizing the text on a rotated plane. */
-  .case-card.summary-expanded, .case-card.summary-expanding { translate: 0 0; }
   .case-card.is-card-pressed:not(.summary-expanded) { scale: .993; }
   .case-card__glare { transition: opacity 190ms ease-out; }
   .case-card.is-tilting .case-card__glare { opacity: 1; }

@@ -52,24 +52,42 @@ def main():
 
             for theme in ("light", "dark"):
                 page, errors = open_page(theme)
-                card = page.locator(".case-card").first
+                # A real moving pointer must keep its tilt through the automatic
+                # summary opening (320ms dwell + 280ms height animation).
+                card = page.locator('.case-card[data-case-id="deeprsi-48-hour-research-rules"]')
                 card.scroll_into_view_if_needed()
                 page.wait_for_timeout(400)
-                card.hover(position={"x": 100, "y": 100})
+                slot = card.locator("..").bounding_box()
+                assert slot is not None
+                x, y = slot["x"] + 90, slot["y"] + 100
+                page.mouse.move(x, y)
                 expect(card).to_have_class(re.compile(r"\bis-tilting\b"))
+                expect(card).not_to_have_css("transform", "none")
+                saw_expanding = False
+                saw_expanded = False
+                for i in range(28):
+                    page.mouse.move(x + i * 3, y + (i % 2) * 4)
+                    page.wait_for_timeout(45)
+                    state = card.evaluate("""e => ({
+                        tilting: e.classList.contains("is-tilting"),
+                        expanding: e.classList.contains("summary-expanding"),
+                        expanded: e.classList.contains("summary-expanded"),
+                        transform: getComputedStyle(e).transform
+                    })""")
+                    assert state["tilting"] and state["transform"] != "none", state
+                    saw_expanding |= state["expanding"]
+                    saw_expanded |= state["expanded"] and not state["expanding"]
+                assert saw_expanding and saw_expanded, "Pointer path must cover expansion and expanded states"
                 expect(card).not_to_have_class(re.compile(r"\bis-tilting\b"))
                 expect(card).to_have_css("transform", "none")
-                # Expanded summaries keep their text plane stationary even
-                # while the pointer-following light is active.
-                summary = page.locator(".case-card .summary-toggle:visible").first
-                if summary.get_attribute("aria-expanded") != "true":
-                    summary.click()
-                expanded = summary.locator("xpath=ancestor::article")
-                expect(expanded).to_have_class(re.compile(r"\bsummary-expanded\b"))
-                expect(expanded).not_to_have_class(re.compile(r"\bsummary-expanding\b"))
-                expanded.hover(position={"x":100,"y":100})
-                expect(expanded).to_have_css("transform", "none")
-                assert expanded.evaluate("(e)=>getComputedStyle(e).translate.split(' ').every(v=>parseFloat(v)===0)")
+                # A fresh movement after idle must re-arm the tracking.
+                page.mouse.move(x + 24, y + 8)
+                expect(card).to_have_class(re.compile(r"\bis-tilting\b"))
+                expect(card).not_to_have_css("transform", "none")
+                # Keep action controls stationary and keyboard-reachable.
+                card.locator("[data-save]").hover()
+                expect(card).not_to_have_class(re.compile(r"\bis-tilting\b"))
+                expect(card).to_have_css("transform", "none")
                 page.mouse.move(5, 5)
                 save = page.locator("[data-save]").first
                 save.click()
