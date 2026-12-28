@@ -485,10 +485,13 @@ function actionsFor(record, allowPair) {
       clearDiscoveryFlights("paper");
       updateActions();
       if (origin) {
-        const slot = pairBar.querySelectorAll(".pair-slot")[pair.indexOf(record.id)];
-        const target = slot.getBoundingClientRect();
-        if (first) pulseDiscovery(pairBar, [{translate:"0 9px",opacity:0},{translate:"0 0",opacity:1}], 240);
-        flyDiscovery(origin, target, record.title, "paper", slot);
+        const chip = [...pairBar.querySelectorAll(".pair-selected-chip")]
+          .find(node => node.querySelector("[data-remove-pair]")?.dataset.removePair === record.id);
+        if (chip) {
+          const target = chip.getBoundingClientRect();
+          if (first) pulseDiscovery(pairBar, [{translate:"0 6px",opacity:0},{translate:"0 0",opacity:1}], 190);
+          flyDiscovery(origin, target, record.title, "paper", chip);
+        }
       }
     };
     row.append(select);
@@ -571,7 +574,18 @@ function showPair() {
 }
 
 function bindDiscovery() {
-  pairBar.addEventListener("click", event => { const remove = event.target.closest("[data-remove-pair]"); if (!remove) return; pair = pair.filter(id => id !== remove.dataset.removePair); clearDiscoveryFlights("paper"); updateActions(); });
+  pairBar.addEventListener("click", event => {
+    const remove = event.target.closest("[data-remove-pair]");
+    if (!remove) return;
+    const id = remove.dataset.removePair;
+    pair = pair.filter(item => item !== id);
+    clearDiscoveryFlights("paper");
+    updateActions();
+    // Rebuilding the chip list removes the focused button; restore a useful target.
+    const next = pairBar.querySelector("[data-remove-pair]");
+    const original = [...els.casesGrid.querySelectorAll("[data-pair]")].find(button => button.dataset.pair === id);
+    (next || original || savedFilter).focus({preventScroll:true});
+  });
   document.addEventListener("click", event => {
     if (tagPanel.open && !tagPanel.contains(event.target)) tagPanel.open = false;
   });
@@ -884,10 +898,10 @@ function createCaseCard(record, index) {
   glare.className = "case-card__glare";
   glare.setAttribute("aria-hidden", "true");
   card.appendChild(glare);
-  bindDirectionalShadow(card, glare);
   const slot = document.createElement("div");
   slot.className = "case-card-slot";
   slot.append(card);
+  bindDirectionalShadow(slot, card, glare);
   bindSummaryPreview(slot, card, summaryViewport, summary, summaryControl, summaryToggle, summaryToggleText);
   return slot;
 }
@@ -945,7 +959,10 @@ function flyDiscovery(source, target, label, kind, destination) {
   }).catch(()=>{}).finally(() => {ghost.remove(); discoveryFlights.delete(animation);});
 }
 window.addEventListener("resize", () => clearDiscoveryFlights());
-motionPreference.addEventListener?.("change", () => clearDiscoveryFlights());
+motionPreference.addEventListener?.("change", () => {
+  clearDiscoveryFlights();
+  if (motionPreference.matches) refreshSummaryPreviews(true);
+});
 
 let timelineDrawVersion = 0;
 function scheduleTimelineDraw() {
@@ -973,7 +990,7 @@ function bindSummaryPreview(slot, card, viewport, summary, control, toggle, labe
   const clearTimer = () => {clearTimeout(timer);timer=0;};
   const updateSummaryLabel = () => {
     label.textContent=expanded?"收起摘要":desktopSummary.matches?"展開摘要":"展開完整摘要";
-    toggle.setAttribute("aria-label",expanded?"收起摘要":desktopSummary.matches?"展開完整摘要":"展開完整摘要");
+    toggle.setAttribute("aria-label",expanded?"收起摘要":"展開完整摘要");
   };
   const refresh = () => {
     if (!slot.isConnected || expanded || closing) return;
@@ -989,8 +1006,8 @@ function bindSummaryPreview(slot, card, viewport, summary, control, toggle, labe
   };
   const finish = (target) => {
     viewport.style.removeProperty("height");
+    card.classList.remove("summary-expanding");
     if (!target) {
-      card.classList.remove("summary-expanding");
       closing=false;
       release();
       refresh();
@@ -1000,7 +1017,8 @@ function bindSummaryPreview(slot, card, viewport, summary, control, toggle, labe
     clearTimer();
     if (target && control.hidden) return;
     if (expanded===target && !closing) return;
-    const start = viewport.getBoundingClientRect().height;
+    const start = viewport.offsetHeight;
+    card.resetCardMotion?.();
     motion?.cancel();motion=null;
     expanded=target;
     if (target) {
@@ -1071,159 +1089,91 @@ function refreshSummaryPreviews(reset = false) {
   }
 }
 
-// 19+20: translate the entire card (directional shadow) and tilt it in 3D
-// toward the pointer (素材庫 #010). One pointer binding, one cached rect:
-// `translate` carries the shift, the spring owns `transform`, so the hover
-// lift / press scale in CSS are disabled for .has-tilt cards.
-function bindDirectionalShadow(card, glare) {
-  const MAX_TILT = 2.5;          // degrees at the card edge
-  const STIFFNESS = 90;        // spring k
-  const DAMPING = 2 * Math.sqrt(STIFFNESS) * 0.72;
-  let frame = 0, rect, point;
-  let hovering = false, pressed = false, lastTime = 0;
-  let idleTimer = 0, idle = false;
-  const axis = () => ({ value: 0, velocity: 0, target: 0 });
-  const tiltX = axis(), tiltY = axis(), press = { value: 1, velocity: 0, target: 1 };
+// The card is an editorial paper surface, not a moving control. Only the
+// active mouse card has a pending frame; CSS eases the final transform and
+// removes it completely after the pointer rests so small text stays sharp.
+let activeCardMotion = null;
+const resetActiveCardMotion = () => activeCardMotion?.();
+finePointer.addEventListener?.("change", resetActiveCardMotion);
+motionPreference.addEventListener?.("change", resetActiveCardMotion);
+window.addEventListener("blur", resetActiveCardMotion);
+window.addEventListener("resize", resetActiveCardMotion, {passive:true});
+window.addEventListener("scroll", resetActiveCardMotion, {passive:true});
+function bindDirectionalShadow(slot, card, glare) {
+  let frame = 0, idleTimer = 0, point = null;
   const canTilt = () => finePointer.matches && !motionPreference.matches;
-  if (canTilt()) card.classList.add("has-tilt");
-  finePointer.addEventListener?.("change", () => {
-    card.classList.toggle("has-tilt", canTilt());
-    if (!canTilt()) leave();
-  });
-
-  const step = (spring, dt) => {
-    spring.velocity += (-STIFFNESS * (spring.value - spring.target)
-      - DAMPING * spring.velocity) * dt;
-    spring.value += spring.velocity * dt;
+  const isControl = target => target.closest(
+    "button, a:not(.case-card__title a), input, select, textarea, .case-actions, .case-card__footer, .summary-control"
+  );
+  const properties = ["--card-x","--card-y","--shadow-x","--shadow-y","--tilt-x","--tilt-y"];
+  const reset = () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(idleTimer);
+    frame = idleTimer = 0;
+    point = null;
+    card.classList.remove("is-tilting", "has-directional-shadow", "is-card-pressed");
+    for (const property of properties) card.style.removeProperty(property);
+    // Keep the decorative layer at its last position while opacity fades out.
+    if (activeCardMotion === reset) activeCardMotion = null;
   };
-  const settled = (spring, epsilon) =>
-    Math.abs(spring.value - spring.target) < epsilon && Math.abs(spring.velocity) < epsilon * 10;
   const render = () => {
-    card.style.transform =
-      `rotateX(${tiltX.value.toFixed(3)}deg) rotateY(${tiltY.value.toFixed(3)}deg) ` +
-      `scale(${press.value.toFixed(4)})`;
-  };
-  const tick = time => {
     frame = 0;
-    if (!canTilt()) { stop(); return; }
-    const dt = Math.min((time - lastTime) / 1000 || 0.016, 0.032);
-    lastTime = time;
-    step(tiltX, dt); step(tiltY, dt); step(press, dt);
-    render();
-    // While idle-returning, snap out earlier (0.05deg is invisible) so the
-    // transform comes off and text sharpens sooner.
-    const tiltEps = idle ? 0.05 : 0.01;
-    if ((hovering && !idle) || !settled(tiltX, tiltEps) || !settled(tiltY, tiltEps) || !settled(press, 0.0005)) {
-      frame = requestAnimationFrame(tick);
-    } else {
-      stop();
+    if (!point || !card.isConnected || !canTilt() || card.classList.contains("summary-expanding")) {
+      reset(); return;
     }
-  };
-  const start = () => {
-    if (frame || !canTilt()) return;
-    card.classList.add("is-tilting");
-    lastTime = performance.now();
-    frame = requestAnimationFrame(tick);
-  };
-  const stop = () => {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    card.classList.remove("is-tilting");
-    card.style.removeProperty("transform");
-    for (const spring of [tiltX, tiltY]) { spring.value = 0; spring.velocity = 0; spring.target = 0; }
-    press.value = 1; press.velocity = 0; press.target = 1;
-  };
-
-  const resetShadow = () => {
-    rect = null;
-    card.classList.remove("has-directional-shadow");
-    for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) {
-      card.style.removeProperty(property);
-    }
-  };
-  const applyShadow = () => {
-    if (!rect || !point || !canMove()) return;
+    // Measure untransformed layout once per frame. The slot stays stable even
+    // during a desktop floating summary; the card's layout height follows it.
+    const bounds = slot.getBoundingClientRect();
+    const height = card.offsetHeight;
+    if (!bounds.width || !height) { reset(); return; }
     const clamp = value => Math.max(-1, Math.min(1, value));
-    const x = clamp((point.x - rect.left - rect.width / 2) / (rect.width / 2));
-    const y = clamp((point.y - rect.top - rect.height / 2) / (rect.height / 2));
-    // One frame update, no layout resizing: the border travels with the surface.
-    card.style.setProperty("--card-x", `${(x * 5).toFixed(2)}px`);
-    card.style.setProperty("--card-y", `${(y * 3).toFixed(2)}px`);
-    card.style.setProperty("--shadow-x", `${(-x * 9).toFixed(2)}px`);
-    card.style.setProperty("--shadow-y", `${(-y * 7).toFixed(2)}px`);
+    const x = clamp((point.x - bounds.left) / bounds.width * 2 - 1);
+    const y = clamp((point.y - bounds.top) / height * 2 - 1);
+    const values = {
+      "--card-x": `${(x * 2.5).toFixed(2)}px`,
+      "--card-y": `${(y * 1.5).toFixed(2)}px`,
+      "--shadow-x": `${(-x * 5).toFixed(2)}px`,
+      "--shadow-y": `${(-y * 4).toFixed(2)}px`,
+      "--tilt-x": `${(-y * 1.5).toFixed(2)}deg`,
+      "--tilt-y": `${(x * 1.5).toFixed(2)}deg`
+    };
+    for (const [property, value] of Object.entries(values)) card.style.setProperty(property, value);
+    glare.style.setProperty("--glare-x", `${(x * 50).toFixed(1)}%`);
+    glare.style.setProperty("--glare-y", `${(y * 50).toFixed(1)}%`);
+    card.classList.add("has-directional-shadow", "is-tilting");
   };
-  // Idle return: 3D-transformed text loses subpixel antialiasing and looks
-  // soft while reading. After ~300ms without pointer movement, ease the
-  // tilt back to zero; once settled, stop() removes the inline transform
-  // (and the glare fades with .is-tilting), so text is sharp again. The
-  // next pointermove re-arms tracking.
   const armIdle = () => {
     clearTimeout(idleTimer);
-    idle = false;
-    idleTimer = setTimeout(() => {
-      if (!hovering || pressed) return;
-      idle = true;
-      tiltX.target = 0;
-      tiltY.target = 0;
-      start();
-    }, 300);
+    idleTimer = setTimeout(reset, 260);
   };
   const move = event => {
-    if (event.pointerType !== "mouse" || !canMove()) return;
-    if (event.target.closest(".case-actions, .case-card__footer, .summary-control")) {
-      hovering = false;
-      tiltX.target = 0; tiltY.target = 0; press.target = 1;
-      resetShadow();
-      start();
-      return;
+    if (event.pointerType !== "mouse" || !canTilt() || isControl(event.target) ||
+        card.classList.contains("summary-expanding") || !window.getSelection()?.isCollapsed) {
+      reset(); return;
     }
-    if (!rect) {
-      const bounds = card.getBoundingClientRect();
-      rect = {left:bounds.left+scrollX,top:bounds.top+scrollY,width:bounds.width,height:bounds.height};
-      card.classList.add("has-directional-shadow");
+    if (activeCardMotion !== reset) {
+      resetActiveCardMotion();
+      activeCardMotion = reset;
     }
-    point = {x:event.pageX,y:event.pageY};
-    applyShadow();
-    if (!canTilt()) return;
-    hovering = true;
-    // Normalize against the slot (never transformed) and the card's layout
-    // height, so summary expansion mid-hover cannot skew the tilt.
-    const slotRect = card.parentElement.getBoundingClientRect();
-    const clamp01 = value => Math.max(0, Math.min(1, value));
-    const nx = clamp01((event.clientX - slotRect.left) / slotRect.width);
-    const ny = clamp01((event.clientY - slotRect.top) / card.offsetHeight);
-    tiltX.target = (0.5 - ny) * 2 * MAX_TILT;
-    tiltY.target = (nx - 0.5) * 2 * MAX_TILT;
-    glare.style.setProperty("--glare-x", `${(nx * 100).toFixed(1)}%`);
-    glare.style.setProperty("--glare-y", `${(ny * 100).toFixed(1)}%`);
+    point = {x:event.clientX, y:event.clientY};
+    if (!frame) frame = requestAnimationFrame(render);
     armIdle();
-    start();
   };
-  const leave = () => {
-    clearTimeout(idleTimer);
-    idle = false;
-    hovering = false;
-    pressed = false;
-    press.target = 1;
-    tiltX.target = 0;
-    tiltY.target = 0;
-    resetShadow();
-    if (canTilt()) start(); else stop();
-  };
+  card.resetCardMotion = reset;
   card.addEventListener("pointerenter", move);
   card.addEventListener("pointermove", move, {passive:true});
-  card.addEventListener("pointerleave", leave);
-  card.addEventListener("pointercancel", leave);
+  card.addEventListener("pointerleave", reset);
+  card.addEventListener("pointercancel", reset);
+  card.addEventListener("focusin", reset);
   card.addEventListener("pointerdown", event => {
-    if (event.pointerType !== "mouse" || !canTilt()) return;
-    clearTimeout(idleTimer);
-    idle = false;
-    pressed = true;
-    press.target = 0.97;
-    start();
+    if (event.button !== 0 || event.pointerType !== "mouse" || !canTilt() || isControl(event.target)) return;
+    move(event);
+    if (activeCardMotion === reset) card.classList.add("is-card-pressed");
   });
-  const release = () => { if (pressed) { pressed = false; press.target = 1; start(); } };
-  card.addEventListener("pointerup", release);
+  card.addEventListener("pointerup", () => {
+    card.classList.remove("is-card-pressed");
+    if (activeCardMotion === reset) armIdle();
+  });
 }
 let cardGhosts = new Set();
 function clearCardGhosts() {
@@ -1234,9 +1184,9 @@ function animateRemoval(card, rect) {
   const ghost = card.cloneNode(true);
   ghost.classList.add("case-card--ghost");
   // The fixed ghost already starts at the translated visual rectangle.
-  ghost.classList.remove("has-directional-shadow", "has-tilt", "is-tilting");
+  ghost.classList.remove("has-directional-shadow", "is-tilting", "is-card-pressed");
   ghost.style.removeProperty("transform");
-  for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y"]) ghost.style.removeProperty(property);
+  for (const property of ["--card-x","--card-y","--shadow-x","--shadow-y","--tilt-x","--tilt-y"]) ghost.style.removeProperty(property);
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;
   ghost.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
@@ -1266,7 +1216,10 @@ function renderCases({animate = false} = {}) {
     }
   }
   els.casesGrid.classList.toggle("motion-layout", moving);
-  for (const slot of els.casesGrid.children) slot.summaryPreview?.dispose();
+  for (const slot of els.casesGrid.children) {
+    slot.firstElementChild?.resetCardMotion?.();
+    slot.summaryPreview?.dispose();
+  }
   els.casesGrid.replaceChildren();
   els.casesGrid.classList.toggle("is-searching", Boolean(state.query.trim()));
 
@@ -1275,8 +1228,9 @@ function renderCases({animate = false} = {}) {
     els.emptyState.hidden = false;
     const title = document.querySelector("#empty-state-title");
     const description = document.querySelector("#empty-state-desc");
-    const reset = document.querySelector("#reset-filters-btn");
-    if (savedOnly) { title.textContent = "這裡還沒有收藏"; description.textContent = "看到值得留下的案例時，按下卡片上的收藏星號，它就會出現在這裡。"; reset.textContent = "返回全部案例"; }
+    const reset = document.querySelector("#reset-filters-label");
+    if (savedOnly && state.cases.some(record => saved.has(record.id))) { title.textContent = "沒有符合目前篩選的收藏"; description.textContent = "收藏仍保留在這個瀏覽器。清除篩選條件即可再次瀏覽。"; reset.textContent = "返回全部案例"; }
+    else if (savedOnly) { title.textContent = "這裡還沒有收藏"; description.textContent = "看到值得留下的案例時，按下卡片上的收藏星號，它就會出現在這裡。"; reset.textContent = "返回全部案例"; }
     else if (readingFilter.value === "following") { title.textContent = "目前沒有追蹤中的案例"; description.textContent = "你可以在文章內追蹤值得持續觀察的案例；有新進度時，回來就能找到。"; reset.textContent = "瀏覽全部案例"; }
     else if (activeTag) { title.textContent = "這個標籤暫時沒有案例"; description.textContent = "試試其他主題標籤，或移除目前標籤繼續探索。"; reset.textContent = "清除篩選條件"; }
     else if (state.query.trim()) { title.textContent = "沒有找到相符的案例"; description.textContent = "可以縮短關鍵字、換一種說法，或清除搜尋重新探索。"; reset.textContent = "清除搜尋與篩選"; }
@@ -1479,10 +1433,45 @@ function renderStory(record) {
   }
 }
 
+function readerJumpTarget(key) {
+  return key === "story" ? els.dialogStory : key === "takeaways"
+    ? els.dialogTakeaways : document.querySelector("#heading-evidence");
+}
+function jumpReader(key, smooth = false) {
+  const target = readerJumpTarget(key);
+  if (!target || target.hidden || !els.dialog.open) return;
+  const body = els.dialogBody;
+  const nav = document.querySelector("#reader-quick-nav");
+  const inset = nav.hidden ? 16 : nav.offsetHeight + 12;
+  // Keep scrolling inside the reader, not the background page. offsetTop
+  // avoids distorted rect coordinates while the modal itself animates.
+  const bodyRect = body.getBoundingClientRect();
+  const targetRect = target.getBoundingClientRect();
+  const scale = body.offsetHeight ? bodyRect.height / body.offsetHeight : 1;
+  const destination = body.scrollTop + (targetRect.top - bodyRect.top) / (scale || 1) - inset;
+  body.scrollTo({top:Math.max(0,destination), behavior:smooth && canMove() ? "smooth" : "instant"});
+}
 function updateReadingProgress() {
   const { scrollTop, scrollHeight, clientHeight } = els.dialogBody;
   const nav = document.querySelector("#reader-quick-nav");
-  if (nav && !nav.hidden) { const items = [["story",els.dialogStory],["takeaways",els.dialogTakeaways],["evidence",document.querySelector("#heading-evidence")]].filter(([,node]) => node && !node.hidden); let active = items[0]?.[0]; for (const [key,node] of items) if (node.getBoundingClientRect().top < els.dialogBody.getBoundingClientRect().top + 130) active = key; nav.querySelectorAll("[data-reader-jump]").forEach(button => { if (!button.hidden) button.setAttribute("aria-current",String(button.dataset.readerJump===active)); }); }
+  if (nav && !nav.hidden) {
+    const items = [...nav.querySelectorAll("[data-reader-jump]")]
+      .filter(button => !button.hidden)
+      .map(button => [button, readerJumpTarget(button.dataset.readerJump)]);
+    let active = items[0]?.[0];
+    const navRect = nav.getBoundingClientRect();
+    const bodyRect = els.dialogBody.getBoundingClientRect();
+    const scale = els.dialogBody.offsetHeight ? bodyRect.height / els.dialogBody.offsetHeight : 1;
+    const paddingTop = parseFloat(getComputedStyle(els.dialogBody).paddingTop) || 0;
+    nav.classList.toggle("is-stuck", scrollTop > 0 && navRect.top <= bodyRect.top + paddingTop * scale + 2);
+    const cutoff = Math.max(navRect.bottom, bodyRect.top) + 18;
+    for (const [button, node] of items) if (node && !node.hidden && node.getBoundingClientRect().top <= cutoff) active = button;
+    if (scrollHeight - clientHeight - scrollTop < 2) active = items.at(-1)?.[0];
+    for (const [button] of items) {
+      if (button === active) button.setAttribute("aria-current", "location");
+      else button.removeAttribute("aria-current");
+    }
+  }
   const scrollable = scrollHeight - clientHeight;
   const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0;
   els.readingProgress.style.setProperty("--scroll-progress", String(ratio));
@@ -1633,7 +1622,8 @@ function setReaderView(record, checkOnly) {
   if (checkOnly) {
     els.dialogBody.scrollTop = 0;
     requestAnimationFrame(() => {
-      document.querySelector("#heading-evidence")?.scrollIntoView({block:"start",behavior:canMove() ? "smooth" : "instant"});
+      if (!els.dialog.open || state.activeCaseId !== record.id || !state.checkOnly) return;
+      jumpReader("evidence");
       updateReadingProgress();
     });
   } else {
@@ -1726,25 +1716,12 @@ function animateVerifiedMark(delay = 0) {
   if (!els.dialogVerified.hidden) animateShield(els.dialogVerified.querySelector("svg"), delay);
 }
 function animateReaderView(record, checkOnly) {
-  const before = new Map();
-  if (canMove()) for (const child of els.dialogBody.children) {
-    if (!child.hidden) before.set(child,child.getBoundingClientRect());
-  }
-  setReaderView(record,checkOnly);
-  if (!canMove()) return;
-  const area = els.dialogBody.getBoundingClientRect();
-  let order = 0;
-  for (const child of els.dialogBody.children) {
-    if (child.hidden) continue;
-    const now = child.getBoundingClientRect();
-    if (now.bottom < area.top || now.top > area.bottom) continue;
-    const prior = before.get(child);
-    const delta = prior ? prior.top-now.top : 16;
-    if (Math.abs(delta) < 2 && prior) continue;
-    const from = Math.max(-46,Math.min(46,delta));
-    child.animate([{transform:`translateY(${from}px)`,opacity:prior && Math.abs(delta)<60 ? .85 : .25},
-      {transform:"none",opacity:1}],
-      {duration:300,delay:Math.min(order++,3)*18,easing:motionEase,fill:"backwards"});
+  // The scroll position is part of the new view. Do not FLIP every child:
+  // that used to move the sticky navigation while the reader was scrolling.
+  setReaderView(record, checkOnly);
+  if (canMove()) {
+    const target = checkOnly ? readerJumpTarget("evidence") : els.dialogStory;
+    pulseDiscovery(target, [{opacity:.65},{opacity:1}], 190);
   }
 }
 function openCaseModal(caseId, { checkOnly = false, syncUrl = true, trigger = null } = {}) {
@@ -1980,7 +1957,10 @@ function bindEvents() {
     clearCaseUrl();
   });
 
-  document.querySelector("#reader-quick-nav").addEventListener("click", event => { const button = event.target.closest("[data-reader-jump]"); if (!button) return; const target = button.dataset.readerJump === "story" ? els.dialogStory : button.dataset.readerJump === "takeaways" ? els.dialogTakeaways : document.querySelector("#heading-evidence"); if (target && !target.hidden) target.scrollIntoView({block:"start",behavior:canMove() ? "smooth" : "instant"}); });
+  document.querySelector("#reader-quick-nav").addEventListener("click", event => {
+    const button = event.target.closest("[data-reader-jump]");
+    if (button) jumpReader(button.dataset.readerJump, true);
+  });
   els.dialogCloseBtn.addEventListener("click", closeCaseModal);
   els.dialog.addEventListener("cancel",event=>{
     if (canMove()) {event.preventDefault(); closeCaseModal();}
@@ -1993,7 +1973,13 @@ function bindEvents() {
     history.replaceState(history.state, "", caseHref(record.id, state.checkOnly));
   });
   window.addEventListener("popstate", syncReaderFromUrl);
-  els.dialogBody.addEventListener("scroll", updateReadingProgress, { passive: true });
+  let progressFrame = 0;
+  els.dialogBody.addEventListener("scroll", () => {
+    if (!progressFrame) progressFrame = requestAnimationFrame(() => {
+      progressFrame = 0;
+      if (els.dialog.open) updateReadingProgress();
+    });
+  }, {passive:true});
 
   // Light-dismiss when clicking directly on the dialog backdrop area outside the panel.
   els.dialog.addEventListener("click", (event) => {
@@ -2158,14 +2144,8 @@ function currentThemeMode() {
   return mode === "light" || mode === "dark" ? mode : "system";
 }
 
-function applyTheme(mode, animate) {
+function applyTheme(mode) {
   const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
-  if (animate) {
-    document.documentElement.classList.add("theme-animating");
-    window.setTimeout(() => {
-      document.documentElement.classList.remove("theme-animating");
-    }, 550);
-  }
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.themeMode = mode;
   document.documentElement.dataset.switchState = dark ? "dark" : "light";
@@ -2203,13 +2183,13 @@ function saveThemeMode(mode, trigger) {
   const reduceMotion = motionPreference.matches;
   const dark = mode === "dark" || (mode === "system" && themeMedia.matches);
   const samePalette = dark === (document.documentElement.dataset.theme === "dark");
-  // Move the physical lever first, then reveal the newly resolved page palette.
+  // Use a coherent before/after snapshot, or commit the entire palette at once.
   document.documentElement.dataset.switchState = dark ? "dark" : "light";
 
   const commit = () => {
     if (request !== themeRequest) return;
-    if (samePalette || reduceMotion) {
-      applyTheme(mode, false);
+    if (samePalette || motionPreference.matches) {
+      applyTheme(mode);
       return;
     }
     if (document.startViewTransition && trigger) {
@@ -2222,7 +2202,7 @@ function saveThemeMode(mode, trigger) {
       );
       try {
         const transition = document.startViewTransition(() => {
-          if (request === themeRequest) applyTheme(mode, false);
+          if (request === themeRequest) applyTheme(mode);
         });
         activeThemeTransition = transition;
         transition.finished.catch(() => {}).finally(() => {
@@ -2238,25 +2218,25 @@ function saveThemeMode(mode, trigger) {
               ],
             },
             {
-              duration: 680,
+              duration: 480,
               easing: "cubic-bezier(0.22, 1, 0.36, 1)",
               pseudoElement: "::view-transition-new(root)",
             }
           );
         }).catch(() => {});
       } catch {
-        applyTheme(mode, true);
+        applyTheme(mode);
       }
     } else {
-      applyTheme(mode, true);
+      applyTheme(mode);
     }
   };
-  if (!samePalette && !reduceMotion) themeDelay = setTimeout(commit, 160);
+  if (!samePalette && !reduceMotion && document.startViewTransition && trigger) themeDelay = setTimeout(commit, 100);
   else commit();
 }
 
 function initThemeSwitch() {
-  applyTheme(selectedThemeMode, false);
+  applyTheme(selectedThemeMode);
   const toggle = document.getElementById("theme-toggle");
   if (toggle) toggle.addEventListener("click", () => {
     // The entire native button toggles; position of the click is irrelevant.
@@ -2267,10 +2247,20 @@ function initThemeSwitch() {
   if (systemBtn) systemBtn.addEventListener("click", () => {
     saveThemeMode("system", systemBtn);
   });
+  motionPreference.addEventListener?.("change", () => {
+    if (!motionPreference.matches) return;
+    cancelThemeChange();
+    applyTheme(selectedThemeMode);
+    // Finish in-flight visual transitions at the current logical state.
+    if (readerClosing && els.dialog.open) els.dialog.close();
+    readerMotion?.cancel();
+    cancelRelatedMotion();
+    resetEditorialHighlights();
+  });
   themeMedia.addEventListener("change", () => {
     if (selectedThemeMode === "system") {
       cancelThemeChange();
-      applyTheme("system", !motionPreference.matches);
+      applyTheme("system");
     } else {
       updateSystemThemeLabel();
     }
