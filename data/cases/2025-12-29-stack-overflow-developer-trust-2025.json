@@ -1,0 +1,84 @@
+{
+  "id": "stack-overflow-developer-trust-2025",
+  "date": "2025-12-29",
+  "evidence_type": "第三方評測",
+  "category": "程式與開發",
+  "title": "84% 開發者用 AI，信任正確性的人卻不到一半：Stack Overflow 調查卡在哪？",
+  "claim_summary": "Stack Overflow 2025 年開發者調查收到 49,009 份有效回覆：84% 受訪者正在用或計畫用 AI 工具，比前一年 76% 還高；但信任 AI 輸出正確性的只有 33%，不信任的 46%，非常信任的僅 3%。用的人變多，敢直接信的人反而變少。66% 受訪者最受不了的，是那種看起來差不多對、其實不對的答案——差一點的程式碼，到底貴在哪裡？",
+  "evidence_quote_and_data": "調查結果頁原文：「84% of respondents are using or planning to use AI tools in their development process, an increase over last year (76%)」「More developers actively distrust the accuracy of AI tools (46%) than trust it (33%), and only a fraction (3%) report \"highly trusting\" the output」「The biggest single frustration, cited by 66% of developers, is dealing with \"AI solutions that are almost right, but not quite,\" which often leads to the second-biggest frustration: \"Debugging AI-generated code is more time-consuming\" (45%)」。方法頁：49,009 responses from 177 countries，2025-05-29 至 2025-06-23 施測，受訪者主要經 Stack Overflow 自有管道招募。官方部落格 2025-12-29 重刊結果摘要（https://stackoverflow.blog/2025/12/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here），其中把 45% 誤植為第一名挫折的比例，與結果頁 66%／45% 的排序對不上，本篇以結果頁為準。",
+  "dumb_approach": "看到採用率 84% 就宣布「開發者都接受 AI 了」，把使用率讀成信任度；或反過來看到信任只有 33%，就說 AI 寫程式沒用。兩種讀法都跳過中間那格：大家照用，但每份輸出都要自己驗。",
+  "smart_takeaway": "把 AI 輸出當待審稿，不當答案：先跑測試、讀 diff、查官方文件，驗證成本排進工時估計裡；差一點對的答案最花時間，因為錯的地方要自己找。",
+  "limitations_and_risks": "自願填答的線上調查，受訪者主要經 Stack Overflow 自有管道招募，高度參與該站的使用者較可能填答，不能推論為全體開發者的比例；信任與挫折是受訪者自陳感受，不是量測到的錯誤率或工時；84% 含「計畫使用」者，不全是現行使用者；調查施測於 2025 年 5–6 月，工具與模型此後已更新，數字是當時快照。",
+  "source_url": "https://survey.stackoverflow.co/2025/",
+  "source_label": "Stack Overflow 2025 Developer Survey 結果頁與方法頁",
+  "verified_date": "2026-12-28",
+  "published_at": "2026-12-28T17:54:09+08:00",
+  "tools": [
+    "AI 編碼工具"
+  ],
+  "tags": [
+    "程式生成",
+    "人工複核",
+    "程式碼審查"
+  ],
+  "entities": [
+    "Stack Overflow"
+  ],
+  "legacy_tags": [
+    "開發者調查",
+    "信任",
+    "幾乎正確"
+  ],
+  "story_blocks": [
+    {
+      "type": "paragraph",
+      "text": "2025 年 12 月 29 日，Stack Overflow 部落格重刊了當年開發者調查的結果摘要。這份調查在 2025 年 5 月 29 日到 6 月 23 日施測，收到 **49,009 份**有效回覆，來自 177 個國家。數字排在一起看，有點矛盾：用 AI 的人變多了，信 AI 的人變少了。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/stack-overflow-developer-trust-2025/code-monitor.webp",
+      "alt": "螢幕上的程式碼",
+      "caption": "示意圖。調查裡最常見的挫折，是 AI 給的答案看起來差不多對、其實不對。",
+      "credit": "Markus Spiske，CC0，經 Wikimedia Commons",
+      "credit_url": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+    },
+    {
+      "type": "heading",
+      "text": "用的人變多，信的人變少"
+    },
+    {
+      "type": "paragraph",
+      "text": "**84%** 受訪者正在用或計畫用 AI 工具，高於前一年的 76%。信任那一題卻往反方向走：信任 AI 輸出正確性的占 **33%**，不信任的占 **46%**，非常信任的只有 **3%**。資深開發者最保守，非常信任的比例 2.6%，非常不信任的 20%，都是各組最高或最低。經驗越多，越不敢直接信。"
+    },
+    {
+      "type": "heading",
+      "text": "最貴的是差一點對調查另外問到，正面看待 AI 工具的比例從 2023、2024 年的七成以上，降到 2025 年的 60%；專業開發者 61%，還在學寫程式的人 53%。好感和信任一起往下掉，使用率卻往上走，三條線的方向不一致，正是這份調查最值得看的地方。"
+    },
+    {
+      "type": "paragraph",
+      "text": "挫折排行榜第一名，66% 受訪者選了同一句話：「AI solutions that are almost right, but not quite」——差不多對，但不完全對。第二名 45% 是除錯 AI 生成的程式碼更花時間。兩件事連在一起：答案如果全錯，一眼就丟掉；差一點對的，要逐行讀、跑測試、找錯在哪，驗證成本反而最高。"
+    },
+    {
+      "type": "heading",
+      "text": "官方摘要自己也寫錯一格"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇查核時還抓到一個小地方：官方部落格摘要把「45%」寫成第一名挫折的比例，結果頁的數字是 66% 第一、45% 第二。同一家機構、同一份調查，摘要和結果頁對不上。這不影響結論方向，但提醒一件事：連發布調查的人，轉述數字時都會手滑，引用的時候要回到結果頁核對。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這份調查能確認的是態度，不是成效：受訪者主要經 Stack Overflow 自有管道招募，是自願填答的樣本，信任與挫折都是自陳感受，沒有量測實際錯誤率或省下的工時。84% 裡還含計畫使用的人。把這三個限定拿掉，數字就會被讀過頭。留著限定看，結論還是成立：工具進了工作流程，驗證沒有被省掉，只是換了位置。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "在這份 49,009 份回覆的自願調查裡，AI 工具使用率上升（84%，含計畫使用）與信任正確性偏低（33% 信任、46% 不信任）同時成立；最常見的挫折是差一點對的答案（66%）。",
+    "not_proven": "不能推論全體開發者的比例，也不能證明 AI 讓工作變快或變慢——調查量的是自陳態度，不是錯誤率與工時；樣本來自 Stack Overflow 自有管道。",
+    "first_step": "下次收到 AI 改的程式，先不要問它對不對：先列出你能自己確認的、還缺的測試或規格，再決定要不要合併，驗證時間先排進估計。",
+    "prompt": "這是 AI 幫我改的一段程式和它說的理由，我已拿掉公司內部資訊。請逐項列出：改了什麼、你能從程式本身確認什麼、還缺什麼測試或規格才能判斷對錯。不要假設沒給的函式行為或版本，不要直接說可以合併；不確定的地方寫「未確認」。",
+    "prompt_tested": {
+      "model": "Muse",
+      "date": "2026-12-28"
+    }
+  }
+}
