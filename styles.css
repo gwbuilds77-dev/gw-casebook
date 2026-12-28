@@ -2558,7 +2558,20 @@ html:has(#pair-bar:not([hidden])) { scroll-padding-bottom: 6rem; }
     var(--glare-color, rgba(255, 244, 220, .15)), transparent 55%);
   transition: opacity 260ms ease-out;
 }
-html[data-theme="dark"] .case-card { --glare-color: rgba(255, 255, 255, .10); }
+/* Dark-mode glare belongs to the card surface, not a veil over text.
+   Keep the existing light-mode effect and the card's unclipped shadow. */
+html[data-theme="dark"] .case-card {
+  --glare-color: rgba(255, 244, 220, .055);
+}
+html[data-theme="dark"] .case-card__glare {
+  z-index: -1;
+  inset: 1px;
+  border-radius: max(0px, calc(var(--radius-sm) - 1px));
+}
+html[data-theme="dark"] .case-card.summary-expanded .case-actions,
+html[data-theme="dark"] .case-card.summary-expanding .case-actions {
+  background: transparent;
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .case-card-slot { perspective: 1400px; }
   .case-card.has-tilt {
