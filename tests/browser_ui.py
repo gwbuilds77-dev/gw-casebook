@@ -59,6 +59,18 @@ def main():
                 expect(card).to_have_class(re.compile(r"\bis-tilting\b"))
                 expect(card).not_to_have_class(re.compile(r"\bis-tilting\b"))
                 expect(card).to_have_css("transform", "none")
+                # Expanded summaries keep their text plane stationary even
+                # while the pointer-following light is active.
+                summary = page.locator(".case-card .summary-toggle:visible").first
+                if summary.get_attribute("aria-expanded") != "true":
+                    summary.click()
+                expanded = summary.locator("xpath=ancestor::article")
+                expect(expanded).to_have_class(re.compile(r"\bsummary-expanded\b"))
+                expect(expanded).not_to_have_class(re.compile(r"\bsummary-expanding\b"))
+                expanded.hover(position={"x":100,"y":100})
+                expect(expanded).to_have_css("transform", "none")
+                assert expanded.evaluate("(e)=>getComputedStyle(e).translate.split(' ').every(v=>parseFloat(v)===0)")
+                page.mouse.move(5, 5)
                 save = page.locator("[data-save]").first
                 save.click()
                 expect(save).to_have_attribute("aria-pressed", "true")
