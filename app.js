@@ -1018,7 +1018,8 @@ function bindSummaryPreview(slot, card, viewport, summary, control, toggle, labe
     if (target && control.hidden) return;
     if (expanded===target && !closing) return;
     const start = viewport.offsetHeight;
-    card.resetCardMotion?.();
+    // Summary height and pointer motion are independent: expanding in place
+    // must not cancel an actively moving pointer's tilt or spotlight.
     motion?.cancel();motion=null;
     expanded=target;
     if (target) {
@@ -1118,7 +1119,7 @@ function bindDirectionalShadow(slot, card, glare) {
   };
   const render = () => {
     frame = 0;
-    if (!point || !card.isConnected || !canTilt() || card.classList.contains("summary-expanding")) {
+    if (!point || !card.isConnected || !canTilt()) {
       reset(); return;
     }
     // Measure untransformed layout once per frame. The slot stays stable even
@@ -1148,22 +1149,27 @@ function bindDirectionalShadow(slot, card, glare) {
   };
   const move = event => {
     if (event.pointerType !== "mouse" || !canTilt() || isControl(event.target) ||
-        card.classList.contains("summary-expanding") || !window.getSelection()?.isCollapsed) {
+        window.getSelection()?.isCollapsed === false) {
       reset(); return;
     }
     if (activeCardMotion !== reset) {
       resetActiveCardMotion();
       activeCardMotion = reset;
     }
+    // Layout changes can cause pointer events without physical movement.
+    // Only a changed client position extends the idle deadline.
+    if (point?.x === event.clientX && point?.y === event.clientY) return;
     point = {x:event.clientX, y:event.clientY};
     if (!frame) frame = requestAnimationFrame(render);
     armIdle();
   };
   card.resetCardMotion = reset;
-  card.addEventListener("pointerenter", move);
-  card.addEventListener("pointermove", move, {passive:true});
-  card.addEventListener("pointerleave", reset);
-  card.addEventListener("pointercancel", reset);
+  // Use the untransformed grid slot as the tracking boundary so a tilted
+  // edge or a floating summary cannot create its own pointerleave/reset loop.
+  slot.addEventListener("pointerenter", move);
+  slot.addEventListener("pointermove", move, {passive:true});
+  slot.addEventListener("pointerleave", reset);
+  slot.addEventListener("pointercancel", reset);
   card.addEventListener("focusin", reset);
   card.addEventListener("pointerdown", event => {
     if (event.button !== 0 || event.pointerType !== "mouse" || !canTilt() || isControl(event.target)) return;
