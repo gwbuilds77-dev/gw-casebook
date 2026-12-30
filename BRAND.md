@@ -16,7 +16,7 @@ GW Casebook 以真實案例說明 AI 能做到什麼、證據的限制，以及�
 
 ### 原始素材
 
-在影片製作專案中從 `video/film3/aguan/` 讀取。這是相對於素材所在專案的路徑，網站工作區未必包含影片專案。
+本專案的共用素材位於 [video/film3/aguan/](video/film3/aguan/)。先讀[角色使用說明](video/film3/aguan/README.md)。網站與影片共用此目錄，勿另行維護分叉版本。渲染需另備 React、Remotion 等製作環境，網站部署不需安裝。
 
 | 檔案 | 用途 |
 | --- | --- |
@@ -25,6 +25,8 @@ GW Casebook 以真實案例說明 AI 能做到什麼、證據的限制，以及�
 | `standing.svg` | 站立側身的分層向量原稿 |
 | `ground.svg` | 四腳落地側面的分層向量原稿 |
 | `Aguan.jsx` | Remotion 角色核心元件與動作控制 |
+| `index.jsx`、`export.cjs`、`proof.ps1` | 試片入口、靜態輸出與試片拆分腳本 |
+| `idle`、`walk`、`surprise` 的 PNG 與 MP4、`check.png` | 姿態及動作比對 |
 | `reel.mp4` | 動作、節奏與表演參考 |
 
 製作前確認可讀取對應原檔，核對造型後才排版。靜態延伸以現有 SVG 為基礎，動態延伸沿用分層 Rig 與元件。若缺檔，向 GW 取得原始資料夾、分支或所需 SVG。禁止用 AI 生圖重畫、補畫、改造阿冠，或以其他守宮代替。
