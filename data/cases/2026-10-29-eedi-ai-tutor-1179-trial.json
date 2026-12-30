@@ -1,0 +1,93 @@
+{
+  "id": "eedi-ai-tutor-1179-trial",
+  "date": "2026-10-29",
+  "evidence_type": "當事人自述",
+  "category": "教育",
+  "title": "1,179 名學生用 AI 家教，課堂裡追平真人——大考那邊卻沒動",
+  "claim_summary": "英國 10 所公立學校 1,179 名學生隨機分到靜態教材、真人家教或兩種 AI 家教，10 週後 AI 與真人在課堂裡幾乎打平：答錯後接受輔導，相似題答對率 56–58%，靜態教材只有 43%。但前後測的 Star Maths 標準化測驗上，AI 組和靜態組差不多。課堂裡學會的東西，為什麼沒走出課堂？",
+  "evidence_quote_and_data": "原文 2026-10-29 發布。關鍵原句：\"After tutoring, students answered a similar question correctly 56 to 58% of the time, against 43% after static content, with no clear difference in benefit from AI and human tutoring.\"；\"On Star Maths... those who had AI tutoring scored similarly to those who had static content.\"（916 人完成前後測）；\"Tutors approved 94.7% of AI draft messages without changes\"；7 則含錯誤數學敘述的 AI 訊息送達學生（0.01%）。探索性分析：女生受輔導後略優於靜態組，男生反而略差，作者明言 tentative。佐證報導：https://www.kenyonmn.net/premium/stacker/stories/5-things-you-should-know-about-new-ai-tutor-study,183345",
+  "dumb_approach": "看到課堂內答對率上升就宣稱 AI 家教提升數學成績，把「當下訂正成功」當成「學會了」；或只比 AI 跟真人誰強，不看兩者跟便宜的靜態教材比有沒有拉開大考差距。",
+  "smart_takeaway": "評估 AI 家教分兩層看：先看近遷移（相似題答對率），再看遠遷移（標準化測驗、隔幾週的保留測驗），兩層都過才算學到。部署時保留真人審核或抽查機制，並依性別、閱讀能力分組監測效果，不要只看平均。",
+  "limitations_and_risks": "試驗由產品開發方 Eedi 與 Google DeepMind 共同執行與分析，未經同儕審查；數據為作者自報，未經第三方獨立驗證。10 週太短，作者自己說廣泛測驗可能要一年以上才看得出變化；受輔導學生涵蓋教材較少但較深。AI 每則訊息都經真人審核，94.7% 未修改通過，代表人力成本還在，不是全自動。性別差異是探索性分析，未預先註冊。",
+  "source_url": "https://www.eedi.com/news/eedi-publishes-full-findings-from-its-most-recent-ai-tutor-trial",
+  "source_label": "Eedi 與 Google DeepMind 隨機對照試驗報告（自報）",
+  "verified_date": "2026-12-30",
+  "published_at": "2026-12-30T14:16:00+08:00",
+  "tools": [
+    "Gemini",
+    "Eedi AI Tutor"
+  ],
+  "tags": [
+    "AI 家教",
+    "學習成效",
+    "教學設計"
+  ],
+  "entities": [
+    "Eedi",
+    "Google DeepMind",
+    "Star Maths"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "課堂裡打平"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 10 月 29 日，英國教育科技公司 Eedi 公布它與 Google DeepMind 合作的第二次隨機對照試驗結果。**1,179 名**來自 10 所英國公立學校的學生，10 週的數學課裡隨機分到四組：靜態教材、真人家教，或兩種版本的 AI 家教。答錯題目時，輔導就跳出來。"
+    },
+    {
+      "type": "paragraph",
+      "text": "AI 家教不是隨便接一個聊天機器人。它用的是 DeepMind 為教學微調過的 Gemini，裝在 Eedi 的架構裡，先診斷學生錯在哪個觀念。每則 AI 訊息送出前都經真人審核，**94.7% 的草稿未經修改就通過**，等於 20 則裡只有 1 則被重寫或重產。"
+    },
+    {
+      "type": "paragraph",
+      "text": "結果在課堂裡很好看。接受輔導後，學生答對相似題的比例是 **56–58%**，靜態教材組只有 **43%**，AI 與真人之間看不出清楚差距。期中小考也是受輔導組略為領先，其中只有帶個人學習歷程的 AI 版本差距較明確。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/eedi-ai-tutor-1179-trial/eedi-chart.webp",
+      "alt": "長條圖：AI／真人家教相似題答對率上限 58%，靜態教材 43%",
+      "caption": "答錯後接受輔導，相似題答對率對照（GW Casebook 依原文數據自製）",
+      "credit": "GW Casebook",
+      "credit_url": "https://www.eedi.com/news/eedi-publishes-full-findings-from-its-most-recent-ai-tutor-trial"
+    },
+    {
+      "type": "heading",
+      "text": "大考那邊沒動"
+    },
+    {
+      "type": "paragraph",
+      "text": "換到 Star Maths 這種前後測的標準化測驗，畫面就平了。916 名完成前後測的學生裡，AI 組分數跟靜態組差不多，真人家教組甚至略低，但差距可能只是隨機波動。"
+    },
+    {
+      "type": "paragraph",
+      "text": "Eedi 自己給的解釋有兩個。第一，10 週太短：他們先前兩年的試驗在 10 週時也是這個樣子，清楚的進步一年後才出現。第二，受輔導的學生學得比較深，但**涵蓋的教材比較少**，廣泛測驗考的是廣度。"
+    },
+    {
+      "type": "paragraph",
+      "text": "還有一個作者自己也意外的結果。探索性分析顯示，女生受輔導後在 Star Maths 上略優於靜態組，男生受輔導後反而略差，真人家教組的男生最明顯。作者明說這是初步結果，需要更大試驗驗證。他們猜測：每次答錯就被拉進對話，有些學生可能把這讀成失敗訊號；打字對話也可能偏袒讀寫較有自信的學生。"
+    },
+    {
+      "type": "heading",
+      "text": "安全與成本"
+    },
+    {
+      "type": "paragraph",
+      "text": "11 則 AI 訊息含有錯誤的數學敘述，真人攔下 4 則，7 則送到學生手上，占全部訊息 0.01%。真人家教的訊息裡也找到 7 處真正的數學錯誤。沒有有害內容送達學生。"
+    },
+    {
+      "type": "paragraph",
+      "text": "但這套系統的人力成本還在：每則訊息都有真人看過。家教們說 AI 草稿有幫助、省力，但同時監督好幾個學生時，仔細審核變難；監督 AI 的日子也比自己教的日子少了成就感。Eedi 下一輪試驗改成真人只在旁邊監督、需要時介入，2026 年 9 月已啟動，超過 15,000 名學生、跑一整個學年。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇是產品開發方自己做的試驗，未經同儕審查，數據為作者自報，未經第三方獨立驗證。值得看的地方在於它把不好看的結果也一起公布了：課堂內有效、大考沒動、男生可能受影響。評估 AI 家教時，近遷移和遠遷移要分開看，只看前者會高估。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "在這場隨機試驗裡，AI 與真人輔導讓學生當下訂正的成功率從 43% 提高到 56–58%，兩者打平（開發方自報）。",
+    "not_proven": "還不能證明 AI 家教提高了數學成績：10 週後標準化測驗沒動，性別差異只是探索性分析。",
+    "first_step": "評估任何 AI 家教產品，先問它量的是相似題答對率還是隔幾週的保留測驗，再問每則訊息有沒有真人看過。"
+  }
+}

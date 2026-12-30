@@ -1,0 +1,89 @@
+{
+  "id": "github-commits-vs-releases-500k",
+  "date": "2026-05-28",
+  "evidence_type": "工作論文／預印本",
+  "category": "程式與開發",
+  "title": "GitHub 50 萬名開發者：提交漲 240%，真正發布只剩多少？",
+  "claim_summary": "三位經濟學者追蹤 50 萬名以上 GitHub 開發者採用 AI 工具前後的活動：自動補全讓提交漲 30%，互動型代理人累計 180%，自主代理人累計 240%。但往生產鏈上游走，240% 變成專案數 +80%、實際發布 +30%，四個軟體市集新 App 變多、總使用量卻沒漲。程式寫快了，卡住的是哪一站？",
+  "evidence_quote_and_data": "原文 2026-05 首版（2026-05-28）、2026-09 修訂。關鍵原句：\"using data on more than 500,000 GitHub developers combined with their AI usage telemetry\"；\"respective cumulative effects of 30%, 180%, and 240%\"；\"the 240% cumulative effect falls to 80% for the number of projects, and to 30% for actual releases\"；\"finding a sharp increase in the number of new apps but no increase in total usage\"；替代彈性估計 0.23。佐證整理：https://www.ai-first.company/evidence/studies/writing-code-vs-shipping-code/",
+  "dumb_approach": "用提交數、產出程式碼行數或個人體感速度衡量 AI 工具的投資報酬，數字越漂亮越覺得團隊變快，卻沒人去看發布次數和使用者有沒有跟上。",
+  "smart_takeaway": "導入 AI 寫程式工具時同步量測整條鏈：提交、PR、發布、實際使用量，至少追到發布那一層；同時把省下的時間投到審查、測試與發布流程，否則上游產出只會在下游排隊。",
+  "limitations_and_risks": "工作論文，未經同儕審查；全文存取受限，本則依據 NBER 摘要頁。配對事件研究不是隨機實驗，較積極的開發者可能更早採用工具。只涵蓋公開 GitHub 活動與市集資料，不含企業內部開發；提交與發布是產出量，不測品質、缺陷與使用者價值。兩位作者曾任 Microsoft 博士後、現為其付費研究顧問，Microsoft 擁有 GitHub 並販售 Copilot。",
+  "source_url": "https://ideas.repec.org/p/nbr/nberwo/35275.html",
+  "source_label": "NBER Working Paper 35275（工作論文）",
+  "verified_date": "2026-12-30",
+  "published_at": "2026-12-30T14:16:00+08:00",
+  "tools": [
+    "GitHub Copilot",
+    "Claude Code",
+    "OpenAI Codex"
+  ],
+  "tags": [
+    "程式生成",
+    "工作效率",
+    "程式碼審查"
+  ],
+  "entities": [
+    "GitHub",
+    "NBER"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "三代工具，一條生產鏈"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 5 月 28 日，經濟學者 Mert Demirer、Leon Musolff 與 Liyuan Yang 的工作論文在 NBER 上線，9 月修訂。他們追蹤 **50 萬名以上 GitHub 開發者**，把公開活動紀錄跟 AI 工具使用紀錄接起來，用配對事件研究比較採用工具前後的變化。"
+    },
+    {
+      "type": "paragraph",
+      "text": "工具分三代：自動補全、互動型代理人（在旁邊跟你一起改程式）、自主代理人（接了任務自己做完）。三代都讓提交數明顯上升，累計效果分別是 **30%、180%、240%**。"
+    },
+    {
+      "type": "heading",
+      "text": "往上游走，數字縮水"
+    },
+    {
+      "type": "paragraph",
+      "text": "但軟體生產不只有寫程式。作者把整條鏈攤開：提交、專案、發布。自主代理人的 240% 提交增幅，走到專案數剩 **80%**，走到實際發布剩 **30%**。四個軟體市集的資料也類似：新 App 數量明顯增加，總使用量沒有增加。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/github-commits-vs-releases-500k/github-chart.webp",
+      "alt": "長條圖：提交 +240%、專案數 +80%、實際發布 +30%",
+      "caption": "自主代理人的增幅沿生產鏈衰減（GW Casebook 依原文數據自製）",
+      "credit": "GW Casebook",
+      "credit_url": "https://ideas.repec.org/p/nbr/nberwo/35275.html"
+    },
+    {
+      "type": "paragraph",
+      "text": "作者把這叫弱連結：AI 把寫程式這一站加速了，審查、測試、決定要不要發布這些需要人的站沒有跟著加速，產出就卡在那裡。他們估計 AI 與人力投入的替代彈性只有 0.23，意思是兩者高度互補，AI 產出再多，人的那一端不擴充，成品就出不來。"
+    },
+    {
+      "type": "quote",
+      "text": "Large task-level AI productivity gains have therefore translated only partially into shipped and used software thus far."
+    },
+    {
+      "type": "heading",
+      "text": "怎麼讀這組數字"
+    },
+    {
+      "type": "paragraph",
+      "text": "這是工作論文，未經同儕審查，全文存取受限，本則依據 NBER 摘要頁。配對研究不是隨機實驗：比較積極的開發者可能更早採用工具，也本來就產出更多，配對只能降低、不能消除這個疑慮。資料只涵蓋公開 GitHub 活動，企業內部開發不在裡面。提交與發布量的是產出，不是品質、缺陷或使用者價值。"
+    },
+    {
+      "type": "paragraph",
+      "text": "還有一件事要交代：兩位作者曾在 Microsoft 做博士後研究，現在是其付費研究顧問；Microsoft 擁有 GitHub，也販售 Copilot。利益關係不自動推翻結果，但讀者應該知道。"
+    },
+    {
+      "type": "paragraph",
+      "text": "對團隊的實際用法是量測方式：導入 AI 寫程式工具後，不要只看提交數和個人體感，至少追到發布與實際使用。省下的時間如果不投到審查與測試，上游多產的程式只會在下游排隊。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "50 萬名以上開發者的配對研究裡，自主代理人讓提交累計漲 240%，但專案數只漲 80%、實際發布只漲 30%。",
+    "not_proven": "不能證明軟體品質或使用者價值變好：量的是產出量，不是缺陷與使用；配對研究也排除不了先採用者本來就更積極。",
+    "first_step": "團隊導入 AI 寫程式工具時，先把量測從提交數延伸到發布次數，再決定省下的時間投到哪一站。"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "ebay-bargaining-small-model",
+  "date": "2026-12-23",
+  "evidence_type": "工作論文／預印本",
+  "category": "其他",
+  "title": "eBay 議價交給 AI：小模型贏過旗艦模型，贏的不是嘴皮子",
+  "claim_summary": "研究者用數百萬筆 eBay Best Offer 議價紀錄複製出一個模擬市場，再把旗艦模型和一個 40 億參數小模型放進去議價。旗艦模型當賣家只跟真人差不多，當買家才明顯贏；小模型兩邊都贏。它的優勢不是更會喊價，而是更常把交易做成。為什麼懂市場比聰明重要？",
+  "evidence_quote_and_data": "原文 v1 2026-12-18 提交、v2 2026-12-23 修訂。關鍵原句：\"Frontier LLMs bargain about as well as human sellers, and the strongest of them better than human buyers.\"；\"a small four-billion-parameter model trained against the clone outperforms every frontier LLM, and the human traders, on both sides of the market.\"；\"Its edge is knowledge of the market, not tougher bargaining: as a seller, it closes more deals than human sellers and frontier models alike\"。佐證整理：https://www.agentic-commerce.sh/en/news/ebay-best-offer-ai-agents-negotiation-study/",
+  "dumb_approach": "以為議價代理人只要接上最強的通用模型就好，提示詞寫得兇一點就能多省錢；忽略對方什麼時候會走人、什麼價位會成交這種市場慣例。",
+  "smart_takeaway": "做交易型代理人先餵它該市場的歷史成交與破局紀錄，訓練目標設成「成交後的實際收益」而不是「喊價夠不夠低」；上線前先在模擬環境跟真人基準比成交率與收益，再小流量實測。",
+  "limitations_and_risks": "這是未經同儕審查的預印本；所有對決都發生在用歷史紀錄複製的模擬市場裡，沒有在真實 eBay 上跟真人交易，模擬器在真人很少走到的局面可能失真。作者群含 eBay 員工，原始議價資料為平台私有資料，外人無法複現。真人底價是推估的，不是實際觀察到的。",
+  "source_url": "https://arxiv.org/abs/2612.31168v2",
+  "source_label": "arXiv 預印本 Backus 等（2026）",
+  "verified_date": "2026-12-30",
+  "published_at": "2026-12-30T14:16:00+08:00",
+  "tools": [
+    "GPT-5.6",
+    "Gemini 3.5 Flash",
+    "Claude Haiku 4.5",
+    "Qwen3-4B"
+  ],
+  "tags": [
+    "議價與申訴",
+    "價格比較",
+    "消費者權益"
+  ],
+  "entities": [
+    "eBay",
+    "Best Offer"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "先複製一個 eBay"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 12 月 18 日，UC Berkeley、Yale 與 eBay 的研究者把一篇預印本放上 arXiv，12 月 23 日修訂到第二版。問題很直接：AI 代理人替人議價時，厲害的是通用智力，還是懂那個市場？"
+    },
+    {
+      "type": "paragraph",
+      "text": "他們先用數百萬筆 eBay Best Offer 議價紀錄，微調一個語言模型，讓它模仿買賣雙方怎麼出價、怎麼寫訊息。這個複製出來的市場成了實驗室：真人的底價看不到，就用模擬推估範圍；旗艦模型被放進去代替真人議價；另外再用強化學習，在模擬市場裡訓練一個只有 **40 億參數**的小模型。"
+    },
+    {
+      "type": "heading",
+      "text": "小模型兩邊都贏"
+    },
+    {
+      "type": "paragraph",
+      "text": "旗艦模型的表現分兩邊看。當賣家，它們跟真人賣家差不多；當買家，最強的幾個贏過真人買家。但小模型在買賣兩邊都贏過所有旗艦模型，也贏過真人。"
+    },
+    {
+      "type": "quote",
+      "text": "Its edge is knowledge of the market, not tougher bargaining"
+    },
+    {
+      "type": "paragraph",
+      "text": "它的優勢是懂市場，不是更會喊價。當賣家時，它比真人與旗艦模型都更常把交易做成，結果是買賣雙方分到的好處都變多，而不是把對方的份搶過來。在 Best Offer 這種一半談判無疾而終的市場裡，知道什麼價位該點頭、什麼時候對方快走人，比把價格壓到最低更值錢。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/ebay-bargaining-small-model/ebay-chart.webp",
+      "alt": "長條圖：小模型當賣家相對真人多賺約 50%、相對最強旗艦模型約 40%",
+      "caption": "小模型當賣家多賺的剩餘（GW Casebook 依原文數據自製，模擬市場）",
+      "credit": "GW Casebook",
+      "credit_url": "https://arxiv.org/abs/2612.31168v2"
+    },
+    {
+      "type": "heading",
+      "text": "先別急著上線"
+    },
+    {
+      "type": "paragraph",
+      "text": "這是未經同儕審查的預印本。所有對決都發生在模擬市場裡，沒有任何一個代理人在真實 eBay 上跟真人交易過。模擬器學的是真人走過的路；當新策略把談判帶到真人很少到的局面，模擬器的反應可能失真，這點作者在限制裡有寫。作者群包含 eBay 員工，原始資料是平台私有資料，外人拿不到、也複現不了。"
+    },
+    {
+      "type": "paragraph",
+      "text": "所以這篇能支持的結論是：在一個用真實紀錄複製、且通過留出資料檢驗的模擬市場裡，餵過市場資料的小模型贏過通用旗艦模型。它還不能證明把小模型放到真實市場也會贏。"
+    },
+    {
+      "type": "paragraph",
+      "text": "對一般人的啟示比較實際：以後平台推議價代理人，關鍵問題不是它用哪個大模型，而是它有沒有該市場的成交與破局資料。資料在誰手上，誰的代理人就佔便宜。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "在用真實紀錄複製的模擬市場裡，餵過 eBay 議價資料的 40 億參數小模型，買賣兩邊都贏過旗艦模型與真人，靠的是成交率。",
+    "not_proven": "還不能證明真實市場也會贏：沒有代理人在真的 eBay 上交易過，底價是推估的，資料外人拿不到。",
+    "first_step": "平台推議價代理人時，先問它訓練用的是哪個市場的成交與破局紀錄，再問它量的是成交收益還是喊價幅度。"
+  }
+}
