@@ -1,0 +1,95 @@
+{
+  "id": "xqc-21-games-zero-released",
+  "date": "2026-12-08",
+  "evidence_type": "媒體報導",
+  "category": "程式與開發",
+  "title": "xQc 用 AI 開了 21 款遊戲，自己一行程式沒寫——上架了幾款？",
+  "claim_summary": "加拿大百萬實況主 xQc 沒有程式背景，2026 年 12 月 8 日起直播叫 AI 寫遊戲：先在 Roblox 做撤離射擊，12 月 13 日轉 Unreal Engine 5，一場試了 9 款。粉絲追蹤站算他兩週開了 21 個專案，截至 12 月 22 日發布 0 款；12 月 12 日畫面用量表顯示 8,215.37 美元。原型跑得起來，為什麼一款都沒上架？",
+  "evidence_quote_and_data": "Dexerto（2026-12-11）：「The Kick and Twitch streamer began showing off the project on December 8」；「xQc describes what he wants in plain language or sketches it out, then has Anthropic's Claude Code write and revise the code」；Rot Run「no public Roblox link or release date confirmed as of December 11」；xQc 12-11 自述「I'm overspending on useless prompts but I CANT STOP」。Kotaku（2026-12-22，https://kotaku.com/twitch-streamer-xqc-accused-of-vibe-coding-rip-off-indie-game-steam-demo-2001012132）證實他「vibe-coding dozens of games using Anthropic's Claude」。VibeCodeReviewer 整理（https://vibecodereviewer.net/blog/the-insanity-of-xqcs-ai-game-dev-journey）：粉絲追蹤站 xQc World 計 21 款、截至 12-22 發布 0 款、xQc 本人寫的程式碼 None；12-13 同時觀看峰值 81,540。TechOrCoffee（2026-12-16，https://techorcoffee.com/blog/xqc-built-games-with-ai-agents-live-no-code-needed）：12-12 畫面用量表 $8,215.37／上限 $10,000，明寫「treat the figure as a meter reading, not a confirmed bill」；Asmongold 12-14 跟做 Roach Raid，約 14 分鐘可玩；「neither streamer released anything」。",
+  "dumb_approach": "看到直播裡幾分鐘生出一款能跑的遊戲，就宣布遊戲開發者要失業了；或反過來笑他一款都沒上架、AI 做遊戲根本不行。兩種讀法都跳過中間那段：原型和成品之間隔著好玩、平衡、操作清楚和收尾。",
+  "smart_takeaway": "學他的方法順序，不學他的用量：先把核心玩法做小做完（工程師 Lauren Tan 在直播裡的建議就是先找好玩的那部分）、用截圖和錄影示範給 AI 看而不是只用形容詞、每版親自玩過再改；代理人數量先壓低，用量表盯著看，跑得起來之後先問玩家為什麼要玩第二局。",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證：21 款來自粉絲追蹤站 xQc World（截至 2026-12-22，之後專案數還在增加，另有報導計 29 款，口徑不同）；8,215.37 美元是畫面用量表讀數，實際自付金額不明，廠商有提供額度支援；81,540 為單場峰值觀看。xQc 靠流量變現，直播本身就是產品，原型沒上架對他不等於失敗，不能直接推論一般人用 AI 做遊戲的成功率；遊戲品質未經玩家市場驗證。",
+  "source_url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
+  "source_label": "Dexerto 等媒體報導（專案數與用量為粉絲追蹤與畫面讀數，自報）",
+  "verified_date": "2026-12-31",
+  "published_at": "2026-12-31T14:49:53+08:00",
+  "tools": [
+    "Claude Code",
+    "Codex",
+    "Roblox Studio",
+    "Unreal Engine 5"
+  ],
+  "tags": [
+    "遊戲開發",
+    "程式生成",
+    "代理監督"
+  ],
+  "entities": [
+    "xQc",
+    "Asmongold",
+    "Lauren Tan"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "先講這個人是誰"
+    },
+    {
+      "type": "paragraph",
+      "text": "xQc，本名 Félix Lengyel，加拿大實況主，前《鬥陣特攻》職業選手，後來靠雜談和遊戲直播成為 Twitch 與 Kick 上觀看數最高的實況主之一。他沒有程式背景。2026 年 12 月 8 日，他在直播裡打開 Anthropic 的 Claude Code，開始叫 AI 幫他做遊戲。這件事後來被叫做 vibe coding：人不寫程式，用講的描述想要什麼，AI 負責寫和改。"
+    },
+    {
+      "type": "heading",
+      "text": "兩週，21 個專案"
+    },
+    {
+      "type": "paragraph",
+      "text": "第一款是在 Roblox 上做的撤離射擊遊戲 Rot Run：島嶼城市、賭場、火山、可以開的警車。Dexerto 12 月 11 日報導，他把工作拆給好幾個 Claude 同時做，一個管車、一個管島、一個管畫面、一個管玩法，忙不過來就再叫一群代理人進來，他管這叫 swarm。同一天他自己發文承認：「I'm overspending on useless prompts but I CANT STOP」，我在沒用的指令上亂花錢，但停不下來。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/xqc-21-games-zero-released/xqc-roblox-stream.webp",
+      "alt": "xQc 直播用 Claude 做 Roblox 遊戲的報導配圖",
+      "caption": "xQc 直播叫 Claude Code 做 Roblox 遊戲 Rot Run（Dexerto 2026-12-11 報導配圖）",
+      "credit": "Dexerto",
+      "credit_url": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/"
+    },
+    {
+      "type": "paragraph",
+      "text": "12 月 12 日，他把主力換成 OpenAI 的 Codex，還讓 Claude 寫交接文件給接替自己的模型，聊天室把這幕當成開除員工在看。當天直播結束時，畫面上的 Claude 用量表顯示 **8,215.37 美元**，上限 10,000。先說清楚：這是畫面讀數，他實際自付多少沒人知道，廠商後來還給了他額度。"
+    },
+    {
+      "type": "paragraph",
+      "text": "12 月 13 日他轉到 Unreal Engine 5，一場直播試了 **9 款遊戲**，同時觀看峰值 **81,540 人**。兩位 AI 工程師上線給他建議，其中 Lauren Tan 說先把好玩的部分做完、畫面之後再說。他承認自己沒想過這件事，那時他已經開了好幾款。"
+    },
+    {
+      "type": "paragraph",
+      "text": "之後的畫面越來越荒謬。他為了桌球遊戲 Pong Master 穿上黑色緊身衣、貼滿綠色貼紙、拿粉紅髮梳當球拍，對著鏡頭演完所有動作，再把影片丟給 AI 做動畫。粉絲追蹤站 xQc World 統計，兩週下來他開了 **21 個專案**，自己寫的程式碼是 **0 行**。12 月 14 日，另一位大實況主 Asmongold 跟著用 Codex 做了一款打蟑螂的遊戲 Roach Raid，約 14 分鐘可玩，31 分鐘打完。"
+    },
+    {
+      "type": "heading",
+      "text": "上架了幾款"
+    },
+    {
+      "type": "paragraph",
+      "text": "**0 款。** 截至 12 月 22 日，沒有任何一款公開上架或能玩。Rot Run 沒有公開連結，他說不想發布爛遊戲，考慮先給聊天室封閉測試。滑雪遊戲 Board Man 試玩一次就被他下令刪掉。試玩畫面還出現過系統提示，說升級幾乎沒有效果。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/xqc-21-games-zero-released/xqc-21-vs-0.webp",
+      "alt": "開了 21 個專案、上架 0 款的對照圖",
+      "caption": "開案與上架的落差（專案數為粉絲追蹤統計，自報）",
+      "credit": "GW Casebook 依報導數據自製",
+      "credit_url": "https://vibecodereviewer.net/blog/the-insanity-of-xqcs-ai-game-dev-journey"
+    },
+    {
+      "type": "paragraph",
+      "text": "這不是 AI 做不出遊戲。原型幾分鐘就跑得起來，這點直播全程證明了。卡住的是後面那段：升級有沒有感、操作清不清楚、玩家為什麼要玩第二局。這些問題 AI 回答不了，要人一款一款玩、一版一版改。而 xQc 的工作是直播，原型夠好看就有流量，他沒有理由停下來收尾一款。對一般人真正的教訓在順序：先把核心玩法做小做完、用截圖和錄影示範給 AI 看、代理人先壓低數量盯著用量表。開 21 款很容易，收尾一款才是工作。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "不會寫程式的人用 AI 代理人，幾分鐘就能生出能跑的遊戲原型，兩週開了 21 個專案（粉絲追蹤統計，自報）；但截至 2026-12-22，公開上架 0 款。",
+    "not_proven": "不能證明 AI 做遊戲沒用，也不能推論一般人的成功率：xQc 靠直播流量變現，原型不上架對他不是失敗；用量表 8,215 美元是畫面讀數，不是實付帳單。",
+    "first_step": "想用 AI 做遊戲，先只做一款：把核心玩法縮到最小、做出能玩的一版，自己玩過再改；代理人數量壓低，用量表先盯住，別同時開第二款。"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "charlotte-lyon-virtual-gallery",
+  "date": "2026-12-28",
+  "evidence_type": "當事人自述",
+  "category": "其他",
+  "title": "不會寫程式的兒子用 Claude 蓋了間畫廊，媽媽的畫一幅都不是 AI 畫的",
+  "claim_summary": "住在愛丁堡的畫家 Charlotte Lyon 畫了四十年服務生、外科醫生、廚師這些工作的人，兒子說她的畫幾乎沒人看過。2026 年 12 月 28 日兒子公開一間用 Claude 蓋的虛擬畫廊：從安靜的倫敦街道推門進去，七個房間掛著媽媽親手畫的畫，AI 一幅都沒畫。畫廊頁面寫展示 138 幅，與社群轉述的 242 幅對不上，差在哪裡？",
+  "evidence_quote_and_data": "畫廊頁原文：「138 of Charlotte Lyon's paintings over the years on display in a small gallery off a quiet London street.」首頁原文：「Walk in off a quiet London street and wander seven rooms of framed paintings. Tap any of them to see it full screen.」媽媽簡介原文：「Charlotte Lyon is a figurative painter, born in London in 1956…Since 2007 she has worked in more fluid sketches in oil and acrylic, painting people at work. Barristers, doctors, waiters and the clergy all appear」。兒子 2026-12-28 Instagram 原文標題：「I built my mum a gallery, because hardly anyone's seen her paintings」（https://www.instagram.com/reel/DhgKNZINJ6Q/）。社群轉述稱 242 幅、不到一週完成、圖檔來自舊網站、Claude 自行開隱形瀏覽器檢查與光線預算，這些細節未能在畫廊頁面核實，本篇不採用 242 這個數字，以畫廊頁 138 幅為準。線索來源 Raven AI 週報 Threads 2026-12-29（https://www.threads.com/@iamraven.tw/post/DhjVJUsRWHy）僅作線索。",
+  "dumb_approach": "想幫長輩曝光作品就叫 AI 生成一批新圖，或把照片一格一格貼上網頁了事：前者把作者換掉，後者沒人想逛。",
+  "smart_takeaway": "把 AI 放在工程與展示環節，創作留給人：先把既有作品圖檔整理成可用的數位檔案，再讓 AI 蓋空間、做導覽與手機版面；每版自己走一遍、截圖指出要改的地方。判斷標準先問：這一步是創作，還是讓作品被看見？",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證。畫廊頁寫 138 幅，社群轉述 242 幅，兩者不一致且原因未公開，本篇以畫廊頁為準；不到一週、兒子不會寫程式、圖檔來源與 Claude 自行檢查等過程細節來自兒子與轉述，未能獨立核實；花費、流量與是否帶來詢價或銷售均未公開。",
+  "source_url": "https://www.charlottelyon.com/gallery/",
+  "source_label": "Charlotte Lyon 虛擬畫廊與兒子 Felix Mulder 自述（自報）",
+  "verified_date": "2026-12-31",
+  "published_at": "2026-12-31T14:49:53+08:00",
+  "tools": [
+    "Claude"
+  ],
+  "tags": [
+    "影音創作",
+    "創作者權益"
+  ],
+  "entities": [
+    "Charlotte Lyon",
+    "Felix Mulder"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "媽媽畫了四十年"
+    },
+    {
+      "type": "paragraph",
+      "text": "Charlotte Lyon 1956 年生於倫敦，現在住在愛丁堡。她自學繪畫，2007 年之後主要畫工作中的人：律師、醫生、服務生、神職人員。她做功課的方式很老派：在倫敦 Royal Brompton 醫院跟著員工走了一個月，坐在法庭旁聽席看人，坐在餐廳喝一杯咖啡，盯著廚師和服務生看好幾個小時。"
+    },
+    {
+      "type": "paragraph",
+      "text": "她的畫被 Jackie Collins、Lynda La Plante 等作家收藏過，也在阿姆斯特丹等地展出。但兒子 Felix Mulder 2026 年 12 月 28 日在 Instagram 發文，標題是："
+    },
+    {
+      "type": "quote",
+      "text": "I built my mum a gallery, because hardly anyone's seen her paintings"
+    },
+    {
+      "type": "paragraph",
+      "text": "我幫媽媽蓋了一間畫廊，因為幾乎沒人看過她的畫。"
+    },
+    {
+      "type": "heading",
+      "text": "推門進去逛"
+    },
+    {
+      "type": "paragraph",
+      "text": "畫廊就在媽媽自己的網站上。首頁的介紹寫得很直白："
+    },
+    {
+      "type": "quote",
+      "text": "Walk in off a quiet London street and wander seven rooms of framed paintings."
+    },
+    {
+      "type": "paragraph",
+      "text": "從一條安靜的倫敦街道走進去，逛七個掛滿畫的房間，點任何一幅可以全螢幕看，舊作放在後門後面的檔案室。畫廊頁面寫明，展示的是她多年來的 **138 幅**畫。門口桌上有訪客留言簿，可以簽名，也可以留言問畫作、委託或工作室參觀。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/charlotte-lyon-virtual-gallery/gallery-entrance.webp",
+      "alt": "Charlotte Lyon 線上畫廊入口，深綠牆面寫著 Forty years of painting，右側掛一幅鳥的畫",
+      "caption": "畫廊入口：推門進去就是七個房間，牆上掛的全是媽媽親手畫的",
+      "credit": "Felix Mulder Instagram 影片截圖",
+      "credit_url": "https://www.instagram.com/reel/DhgKNZINJ6Q/"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/charlotte-lyon-virtual-gallery/gallery-paintings.webp",
+      "alt": "畫廊內一面牆的架上掛滿 Charlotte Lyon 的畫作",
+      "caption": "檔案室裡一整面牆的畫，畫廊頁寫明共展示 138 幅",
+      "credit": "Felix Mulder Instagram 影片截圖",
+      "credit_url": "https://www.instagram.com/reel/DhgKNZINJ6Q/"
+    },
+    {
+      "type": "paragraph",
+      "text": "這裡要交代一個查核落差。社群轉述這件事時，數字普遍寫 242 幅，還加上不到一週完成、圖檔來自舊網站、Claude 自己開隱形瀏覽器檢查畫面等細節。這些說法在畫廊頁面上找不到，242 和 138 也對不起來，原因沒有公開。本篇用畫廊頁自己的數字，過程細節標自報，不跟著轉述走。"
+    },
+    {
+      "type": "heading",
+      "text": "AI 被放在哪裡"
+    },
+    {
+      "type": "paragraph",
+      "text": "這篇值得收的原因，跟《今日運勢大凶》是同一個母題：AI 被放在哪個製作環節。畫全是媽媽親手畫的，**AI 一幅都沒畫**。AI 做的是工程和展示：蓋街道和房間、掛畫、做導覽、讓手機點開也能逛。創作留給人，被看見這件事交給 AI。"
+    },
+    {
+      "type": "paragraph",
+      "text": "反過來想就知道差別。如果兒子叫 AI 生成一批「媽媽風格」的畫，作品的作者就換人了；如果只是把照片一格一格貼上網頁，沒人會想逛。先把既有作品整理成能用的數位檔案，再讓 AI 蓋空間，每一版自己走一遍、截圖指出哪裡要改。判斷標準就一句：這一步是創作，還是讓作品被看見？"
+    },
+    {
+      "type": "paragraph",
+      "text": "限制也要講清楚。不到一週、兒子不會寫程式這些過程是自述，數據為作者自報，未經第三方獨立驗證。花了多少錢、帶來多少流量、有沒有人因此詢價或買畫，都沒有公開。這篇證明的是做法可行，不是成效。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "畫廊真的存在且可逛：畫廊頁寫展示 138 幅、七個房間，畫全是 Charlotte Lyon 親手畫的，AI 做的是展示工程。",
+    "not_proven": "不能證明 242 幅、不到一週或帶來流量與銷售：那些是社群轉述與兒子自述，未經第三方驗證，數字還跟畫廊頁對不上。",
+    "first_step": "家裡有長輩的作品想曝光，先把作品圖檔整理齊，再讓 AI 蓋展示空間；每版自己逛一遍截圖挑毛病，創作那步留給人。"
+  }
+}
