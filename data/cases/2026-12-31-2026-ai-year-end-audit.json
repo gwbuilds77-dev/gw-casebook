@@ -38,6 +38,13 @@
       "text": "兩張成績單，同一天攤開"
     },
     {
+      "type": "image",
+      "src": "assets/cases/2026-ai-year-end-audit/year-end-logos.webp",
+      "alt": "2026 AI 年終對帳單主圖：ChatGPT、Claude、Gemini、DeepSeek、Qwen、Kimi、Meta AI、Mistral 八個 AI 標誌兩排排列",
+      "caption": "今年對帳的八位主角。跑分、帳單、交付，三筆帳一起算。",
+      "credit": "GW Casebook 合成（各 AI 標誌取自官方網站圖示）"
+    },
+    {
       "type": "paragraph",
       "text": "2026 年底的報告攤開，像在測兩項技術。左邊很風光：METR 新任務集裡，最佳公開模型有 50% 機會完成相當於人類**約 27 小時**量級、做完能驗證對錯的工作（估計值）。Artificial Analysis 跨年統一刻度，榜首從 2025 年底約 294 分漲到 2026 年底約 370 分，一年**約 +76 分**（年底為快照讀數）。"
     },
