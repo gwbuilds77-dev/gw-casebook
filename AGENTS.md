@@ -2,7 +2,7 @@
 
 ## 品牌與角色設計入口
 
-品牌、網站視覺、影片、社群圖卡及周邊製作前，先讀 [BRAND.md](./BRAND.md)。涉及阿冠時，先核對 `video/film3/aguan/` 原始素材與使用說明。僅沿用既有 SVG 與 Rig，禁止 AI 重繪。缺少素材時先取得原檔，重大識別變更須經 GW 確認。
+品牌、網站視覺、影片、社群圖卡及周邊製作前，先讀 [BRAND.md](./BRAND.md)。涉及阿冠時，影片與品牌設計統一用 [V3 B2](video/film3/aguan/README.md)，先看[動作總覽](video/film3/aguan/actions/overview.png)和[使用指南](video/film3/aguan/actions/GUIDE.md)。僅沿用既有 SVG 與 Rig，禁止 AI 重繪。缺少素材時先取得原檔，重大識別變更須經 GW 確認。
 
 ## 專案與發布邊界
 

@@ -14,6 +14,14 @@ GW Casebook 以真實案例說明 AI 能做到什麼、證據的限制，以及�
 
 阿冠（Aguan）是 GW 原創的守宮吉祥物與核心角色 IP，代表品牌冷靜、一本正經的個性。用肢體反差帶出親和力和幽默，保留專業、理性、可信的調查感。角色可依情境選擇出現，避免過度卡通化。
 
+### 共用版本 V3 B2
+
+新影片與品牌設計統一採用 GW 核准的 V3 B2 短手版。原有核准成品保留。正面自然垂手為腹前雙 U，雙手抱物使用外側握位。兩者共用 26＋26＋14 的連續短手輪廓，不加拳頭、指節或獨立手掌。手搆不到就移道具、改握點或轉身，禁止拉長四肢。
+
+- 品牌設計從[四姿對照](video/film3/aguan/actions/rig-b2.png)和[十二組動作](video/film3/aguan/actions/overview.png)選擇，直接用 [SVG](video/film3/aguan/actions/svg/) 或[透明 APNG](video/film3/aguan/actions/apng/)。
+- 影片製作先看[三十六秒試片](video/film3/aguan/actions/review.mp4)，依[動作指南](video/film3/aguan/actions/GUIDE.md)引用同一版 Aguan.jsx 與 actions/Actions.jsx。保留動貼的停頓、轉頭、小碎步及尾巴表演。道具內文僅供示意。
+- review-v2.mp4 與 compare.png 僅供版本比對。請勿混用歷史 Rig 或自行發布。
+
 ### 原始素材
 
 本專案的共用素材位於 [video/film3/aguan/](video/film3/aguan/)。先讀[角色使用說明](video/film3/aguan/README.md)。網站與影片共用此目錄，勿另行維護分叉版本。渲染需另備 React、Remotion 等製作環境，網站部署不需安裝。

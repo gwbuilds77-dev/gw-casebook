@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>阿冠動作庫 · GW Casebook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5e9;color:#262627;font:16px/1.6 "Microsoft JhengHei",sans-serif}main{max-width:1190px;margin:auto;padding:4vw 3vw}header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:2px solid;padding-bottom:18px;margin-bottom:28px}h1{margin:0;font-size:30px}small,b{color:#ad3527;letter-spacing:.08em;font-weight:bold}.layout{display:grid;grid-template-columns:240px 1fr;gap:32px}nav{display:grid;gap:3px}button,a{cursor:pointer;font:inherit;color:inherit;background:none;border:none;text-align:left;padding:8px 12px;border-radius:6px;text-decoration:none}button:hover,a:hover{background:#eee5d4}button[aria-current=true],#copy{background:#316978;color:white}button[aria-current=true] b{color:white}video{width:100%;display:block;background:#efe6d5}article{min-width:0}footer{border-top:1px solid #b6ad9e;padding-top:16px;margin-top:20px}code{user-select:all;font-size:14px;overflow-wrap:anywhere}#hint{color:#316978;font-weight:bold}input{accent-color:#bd3928}a{color:#316978;text-decoration:underline} @media(max-width:760px){.layout{display:flex;flex-direction:column-reverse;gap:16px}nav{grid-template-columns:1fr 1fr}button{padding:7px;font-size:14px}}
+</style>
+<main><header><div><small>GW CASEBOOK　 /　 MOTION　03</small><h1>阿冠常用動作 · V3 B2</h1></div><span>12 段　 ·　 60 fps　 ·　 透明 SVG</span></header>
+<div class="layout"><nav></nav><article>
+<video muted playsinline controls preload="auto" src="review.mp4" poster="sheet.png"></video>
+<div class="controls"><label><input type="checkbox" id="loop" checked> 循環單段</label><button id="replay">↺ 重播</button><a id="raw" download>取用透明 SVG</a><a id="animated" download>透明動畫 APNG</a></div>
+<p id="hint"></p><footer><code></code><button id="copy">複製元件</button></footer>
+<p>請從 Actions.jsx 匯入 AguanAction。畫面中的留言、文件和圖表均為示意。<a href="GUIDE.md">製作指南</a></p>
+</article></div></main>
+<script>
+const list=[
+['laptop','瀏覽留言','兩次捲動，適合接到原始留言截圖。'],
+['paper','核對文件','抬起文件，再換角度看重點。'],
+['lens','放大追查','鏡片對準眼睛後，切到要查的原文。'],
+['point','指向圖表','先指第一欄，再移到第四欄。換圖時對齊兩個落點。'],
+['shake','搖頭否定','頭部正面、斜面和側面交替。已查明宣稱不成立時使用。'],
+['shrug','攤手存疑','查不到資料時使用，保留未知。'],
+['nod','點頭確認','主點一下，再輕點一次。'],
+['hold','雙手抱頭','雙手貼臉頰，嘴型保持平直。'],
+['rest','伏低趴下','趴低後慢眨眼，身體停住，只有尾巴在動。'],
+['phone','滑看社群','正面抱手機，兩次短滑。貼文可放在角色右側。'],
+['notes','寫下三行','逐行書寫，第三行用紅色收尾。'],
+['balance','權衡證據','預設回到水平。verdict 可指定 left 或 right。']];
+const q=s=>document.querySelector(s),v=q('video');let current=0;
+function show(i){
+ current=i;const [name,title,hint]=list[i];
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ q('code').textContent='<AguanAction name="'+name+'" duration={3} />';
+ q('#animated').href='apng/'+name+'.png';q('#raw').href='svg/'+name+'.svg';q('#hint').textContent=hint;q('#copy').textContent='複製元件';
+}
+function play(i){show(i);v.currentTime=i*3;v.play().catch(()=>{})}
+list.forEach(([,title],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b>　'+title;b.onclick=()=>play(i);q('nav').append(b)});
+q('#replay').onclick=()=>play(current);
+q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(q('code').textContent);q('#copy').textContent='已複製'}catch{const r=document.createRange();r.selectNodeContents(q('code'));getSelection().removeAllRanges();getSelection().addRange(r);q('#copy').textContent='按 Ctrl+C'}};
+function update(){
+ if(!v.paused&&!v.seeking){
+ if(q('#loop').checked&&v.currentTime>=(current+1)*3-.015)v.currentTime=current*3;
+ else if(!q('#loop').checked&&Math.floor(v.currentTime/3)!==current)show(Math.min(11,Math.floor(v.currentTime/3)));
+ }
+ requestAnimationFrame(update);
+}
+v.onended=()=>{if(q('#loop').checked)play(current)};
+v.onseeked=()=>{if(Math.floor(v.currentTime/3)!==current)show(Math.min(11,Math.floor(v.currentTime/3)))};
+show(0);update();
+</script></html>

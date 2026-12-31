@@ -1,0 +1,74 @@
+[
+  {
+    "name": "laptop",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 143
+  },
+  {
+    "name": "paper",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 90
+  },
+  {
+    "name": "lens",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 94
+  },
+  {
+    "name": "point",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 128
+  },
+  {
+    "name": "shake",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 43
+  },
+  {
+    "name": "shrug",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 95
+  },
+  {
+    "name": "nod",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 80
+  },
+  {
+    "name": "hold",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 79
+  },
+  {
+    "name": "rest",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 180
+  },
+  {
+    "name": "phone",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 102
+  },
+  {
+    "name": "notes",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 152
+  },
+  {
+    "name": "balance",
+    "frames": 180,
+    "boundsSamples": 31,
+    "distinct": 135
+  }
+]
