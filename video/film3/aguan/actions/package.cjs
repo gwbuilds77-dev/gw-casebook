@@ -1,0 +1,10 @@
+const fs=require('fs'),cp=require('child_process'),dir=__dirname;
+const ff=dir+'/../../../../node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe';
+process.chdir(dir);
+const run=(args)=>cp.execFileSync(ff,['-hide_banner','-loglevel','error','-y','-i','review.mp4',...args],{stdio:'inherit'});
+run(['-vf',"select='eq(mod(n,180),15)+eq(mod(n,180),45)+eq(mod(n,180),81)+eq(mod(n,180),118)+eq(mod(n,180),168)',scale=240:135,tile=5x12",'-frames:v','1','proof.png']);
+run(['-vf',"select='"+[84,90,75,114,74,78,55,99,96,72,119,72].map((n,i)=>'eq(n,'+(n+180*i)+')').join('+')+"',scale=400:225,tile=3x4",'-frames:v','1','overview.png']);
+run(['-f','framemd5','decoded.txt']);
+const count=fs.readFileSync('decoded.txt','utf8').split('\n').filter(l=>/^0,/.test(l)).length;
+if(count!==2160)throw Error('frame count '+count);
+console.log('decoded',count);

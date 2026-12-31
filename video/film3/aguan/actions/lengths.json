@@ -1,0 +1,108 @@
+{
+  "bones": {
+    "arm": 26,
+    "palm": 14,
+    "leg": 39,
+    "sideX": 315,
+    "sideY": 251,
+    "frontX": 36,
+    "frontY": 263,
+    "carryX": 84,
+    "carryY": 255,
+    "rest": 2,
+    "carry": 61,
+    "frontScale": 0.735,
+    "groundHead": 0.88,
+    "neckX": 77,
+    "neckY": 145,
+    "farX": 400,
+    "farY": 235
+  },
+  "checks": {
+    "laptop": {
+      "frames": 180,
+      "maxWrist": 0,
+      "maxError": 1.4210854715202004e-14
+    },
+    "paper": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.907985046680551e-14
+    },
+    "lens": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.197442310920451e-14
+    },
+    "point": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.907985046680551e-14
+    },
+    "shake": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 1.0658141036401503e-14
+    },
+    "shrug": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 2.842170943040401e-14
+    },
+    "nod": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 1.4210854715202004e-14
+    },
+    "hold": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.907985046680551e-14
+    },
+    "rest": {
+      "frames": 180,
+      "maxWrist": 0,
+      "maxError": 3.552713678800501e-14
+    },
+    "phone": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.197442310920451e-14
+    },
+    "notes": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.197442310920451e-14
+    },
+    "balance": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 1.4210854715202004e-14
+    },
+    "ground-walk": {
+      "frames": 180,
+      "maxWrist": 0,
+      "maxError": 4.263256414560601e-14
+    },
+    "standing-idle": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 1.4210854715202004e-14
+    },
+    "front-idle": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 1.0658141036401503e-14
+    },
+    "standing-surprise": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 1.4210854715202004e-14
+    },
+    "front-surprise": {
+      "frames": 180,
+      "maxWrist": 52,
+      "maxError": 3.197442310920451e-14
+    }
+  }
+}
