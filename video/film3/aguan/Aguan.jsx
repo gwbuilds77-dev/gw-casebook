@@ -16,6 +16,56 @@ export function Rig({pose="standing",action="idle",t=0,prefix=""}){
  const blink=action==="idle"?1-.9*ease(1-Math.abs((t%4)-1.2)/.06):1;
  const sway=walk?-4*Math.sin(phase):3*Math.sin(Math.PI*t);
  const part=(name,...args)=>pivot(prefix+name,...args);
+ if(pose==="front"){
+  // Coordinates follow the supplied 582-unit tall frontal turnaround.
+  const sides=[-1,1], rise=bob/.735-5*reaction;
+  const curl="M293 979 C229 1000 149 1039 111 1010 Q80 988 117 927 C125 912 138 922 132 938 C121 981 174 964 196 912Z";
+  return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="100%" height="100%" fill={cream}>
+   <g transform="translate(300 454) scale(.735) translate(-282 -1050)">
+    <g {...part("tail",220,965,sway)}>
+     <clipPath id={prefix+"curl"}><path d={curl}/></clipPath>
+     <g clipPath={`url(#${prefix}curl)`}>
+      <path d={curl} fill="#CFC4E8"/>
+      <path fill="#BDAECD" d="M89 980 Q135 1042 277 975 L300 1040 H89Z"/>
+      {[[93,990,12],[135,949,17],[136,981,16],[166,1021,18],[185,977,14],[171,939,14]].map(([cx,cy,r],i)=><circle key={i} {...{cx,cy,r}} fill="#8E2434"/>)}
+     </g>
+    </g>
+    {sides.map(s=><g key={s} transform={s===1?"translate(564 0) scale(-1 1)":undefined}>
+     <g {...part(s===1?"leg-front":"leg-back",218,1049,0,0,0,1,1-rise/125)} fill={s===1?far:shade}>
+      <path d="M179 920 Q172 985 191 1026 C160 1054 214 1053 247 1048 Q260 1046 258 1035 Q258 1018 276 974 L263 915Z"/>
+     </g>
+    </g>)}
+    <g transform={`translate(0 ${rise})`}>
+     {sides.map(s=><g key={s} transform={s===1?"translate(564 0) scale(-1 1)":undefined}>
+      <g {...part(s===1?"arm-right":"arm",193,755,18*reaction)} fill={shade}>
+       <path d="M177 738 Q135 799 133 877 C120 916 145 917 155 909 Q165 930 184 915 L221 751Z"/>
+       <path fill={cream} d="M180 729 Q135 798 133 877 Q147 811 181 778 L202 753Z"/>
+      </g>
+     </g>)}
+     <g {...part("body",282,970)}>
+      <path fill={shade} d="M166 868 C158 965 210 1004 282 1003 C354 1004 406 965 398 868Z"/>
+      <path d="M181 671 Q181 724 172 748 L155 810 Q163 791 178 781 C145 922 178 971 282 971 C386 971 419 922 386 781 Q401 791 409 810 L392 748 Q383 724 383 671Z"/>
+      <path fill={shade} d="M181 670 L383 670 L385 715 Q282 765 179 715Z"/>
+     </g>
+     <g {...part("head",282,685,0,0,-5*reaction)}>
+      <ellipse fill={shade} cx="282" cy="607" rx="162" ry="109"/>
+      <path d="M121 581 Q122 542 146 518 C149 474 194 454 227 482 Q282 458 337 482 C370 454 415 474 418 518 Q442 542 443 581 C446 660 374 697 282 697 C190 697 118 660 121 581"/>
+      <path fill={shade} d="M227 482 Q198 506 218 475Z M337 482 Q366 506 346 475Z"/>
+      <g {...part("eye",282,574,0,0,0,1,blink)}>
+       {sides.map(s=><g key={s} {...part(s<0?"eye-left":"eye-right",282+s*111,574,s*6,0,0,1+.05*reaction,1+.05*reaction)}>
+        <ellipse cx={282+s*111} cy="574" rx="54" ry="68" fill={dark}/>
+        <ellipse cx={282+s*118} cy="561" rx="14.5" ry="18" fill="#FFFAF1"/>
+       </g>)}
+      </g>
+      {sides.map(s=><ellipse key={s} cx={282+s*14} cy="604" rx="4" ry="9" fill="#B03A2E" transform={`rotate(${s*12} ${282+s*14} 604)`}/>)}
+      <g {...part("mouth",282,635)}>
+       {reaction>.02?<g transform={`translate(282 635) scale(${reaction})`}><circle r="16" fill="#29242A"/><circle r="9" fill="#58494A"/></g>:<><rect x="224" y="632" width="116" height="5" rx="2.5" fill="#AA9F8C"/><ellipse cx="282" cy="649" rx="12" ry="1.5" fill="#AA9F8C"/></>}
+      </g>
+     </g>
+    </g>
+   </g>
+  </svg>
+ }
  const tail=low?"M203 33 C143 44 125 98 24 127 Q-21 141 31 141 C94 142 150 127 207 126Z":
  "M182 304 C110 385 15 380 3 396 Q-4 404 27 405 Q140 417 205 388Z";
  const spots=low?[[26,139,10],[58,139,14],[82,101,14],[116,128,14],[133,94,14],[127,57,15]]:
@@ -87,3 +137,5 @@ export function Aguan({pose,action,prefix}){
  const frame=useCurrentFrame(),{fps}=useVideoConfig();
  return <Rig {...{pose,action,prefix}} t={frame/fps}/>;
 }
+
+

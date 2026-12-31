@@ -22,6 +22,8 @@ GW Casebook 以真實案例說明 AI 能做到什麼、證據的限制，以及�
 | --- | --- |
 | `README.md` | 先讀使用方式與限制 |
 | `preview.png` | 對照角色定稿、比例與五官 |
+| [front.svg](video/film3/aguan/front.svg) | 站立正面原稿，排版可直接用 [透明 PNG](video/film3/aguan/front-transparent.png) |
+| `front.jsx`、[front.mp4](video/film3/aguan/front.mp4)、[front-check.png](video/film3/aguan/front-check.png) | 正面試片入口、影片與動作對照。使用 `pose="front"` 搭配 `idle` 或 `surprise`，走路沿用 `ground` |
 | `standing.svg` | 站立側身的分層向量原稿 |
 | `ground.svg` | 四腳落地側面的分層向量原稿 |
 | `Aguan.jsx` | Remotion 角色核心元件與動作控制 |
