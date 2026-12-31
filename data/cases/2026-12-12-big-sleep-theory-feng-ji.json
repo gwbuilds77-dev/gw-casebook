@@ -41,6 +41,14 @@
     },
     {
       "type": "image",
+      "src": "assets/cases/big-sleep-theory-feng-ji/feng-ji-portrait.webp",
+      "alt": "馮驥肖像，遊戲科學創辦人、《黑神話：悟空》製作人，穿灰色襯衫站在深色背景前微笑",
+      "caption": "馮驥，遊戲科學創辦人、《黑神話：悟空》製作人。「大睡理論」就從他 12 月 12 日那篇微博開始。",
+      "credit": "遊戲狂轉載（來源：遊俠網）",
+      "credit_url": "https://gamemad.com/index.php/news/119683"
+    },
+    {
+      "type": "image",
       "src": "assets/cases/big-sleep-theory-feng-ji/feng-ji-weibo-post.webp",
       "alt": "馮驥 2026 年 12 月 12 日微博長文截圖，含六條暴論與動畫《差一點》封面",
       "caption": "馮驥微博原文截圖：六條暴論全文，底下是 GPT-6.3 Astra 用 53 分鐘生成的動畫《差一點》。",
