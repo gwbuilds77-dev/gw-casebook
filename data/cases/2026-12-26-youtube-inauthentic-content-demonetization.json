@@ -1,0 +1,111 @@
+{
+  "id": "youtube-inauthentic-content-demonetization",
+  "date": "2026-12-26",
+  "evidence_type": "媒體報導",
+  "category": "其他",
+  "title": "YouTube「不真實內容」停權潮：真人配音的頻道也被停，通知卻沒說哪支影片",
+  "claim_summary": "2026年11月底與12月25、26日兩波，YouTube以「不真實內容」停掉多個頻道營利。官方說用AI本身不違規，要原創價值與揭露；但有創作者自述真人配音、手剪也被停，連用AI重建自己聲音的漸凍症創作者Bradford Smith都被停，隔天平台道歉恢復。通知不指名影片，審核看整個頻道。YouTube未公布停權與恢復總數。",
+  "evidence_quote_and_data": "官方政策頁（support.google.com/youtube/answer/1311392）：2025-07-15「repetitious content」改名「inauthentic content」；三類不可營利：generic or repetitive、unsatisfying or off-putting、AI personas related to sensitive topics；原文「AI-generated content made with generic or unoriginal templates giving the impression of mass production without adding the creator's original, authentic insights or perspective」；允許AI輔助「using AI to visualize a unique character and narrative you invented」。第一波：Cliptude統計2026-11-20至24 TeamYouTube在X約65則回覆，33則通用/重複、約25則令人不滿、僅1個恢復（The Creator Economy轉述 https://thecreatoreconomy.com/post/youtube-inauthentic-content-demonetization-wave ）。第二波India Today 12-25、News Karnataka 12-26報導：Bd crime story自述18.6萬訂閱、3000萬觀看、真人配音手剪被停；動畫師自述頻道14年、1.2億觀看，疑5支AI動畫Shorts觸發；Rajesh Pattanayak 12-23稱見120萬訂閱頻道被停。申訴21天內附說明影片，失敗等90天。台灣：JOE的多媒體屋2026-12-04自述營利被停後取消Suno、Kling、Grok、ElevenLabs訂閱（https://www.facebook.com/JoeAndMultimedia/posts/pfbid02xHxrKrCiQGEXQFRr7W9aPjefXzWdkqHvX7goBHRea9XJ1ae4SMWSj586Zuo5x8qol ）。尼克楊的蟲洞停營利一說本次未找到原影片或原文核對，不寫死。\n【2026-12-31補充查證，源自霏常簡單《YouTube營利審核大公開》2026-12-25線索，逐項回原始來源】1)漸凍症案例屬實🟢：Bradford Smith（Brad，頻道ALS Cyborg，Neuralink第3位受試者，全身癱瘓無法說話，用ElevenLabs重建自己病前聲音）2026-11-26感恩節被以「unsatisfying or off-putting content」停營利，當天在X公開申訴影片要求真人複看，11-27 TeamYouTube公開回覆恢復並道歉「for any confusion caused here」，後續訊息再道歉「especially around your use of your recreated voice」。Dexerto 2026-11-28實開核對。注意：YouTube從未公開說明觸發原因，Smith自認可能被自動審核誤讀AI聲音，也自承一週上13支長影片、描述相似看起來像自動化；兩說皆未獲官方證實，不寫死。Smith原話「it really should not take getting 500,000 people angry just to get a real human review」。2)審核看整個頻道屬實🟢官方原文：說明中心1311392「Since they can't check every video, our reviewers may focus on your channel's: Main theme / Most viewed videos / Newest videos / Biggest proportion of watch time / Video metadata / Channel's About section」；重複使用政策明寫「applies to your channel as a whole... monetization may be removed from your entire channel」。3)五種原型對應官方四類：一天上十支每支太像=generic or repetitive（官方例：AI模板量產無原創觀點）；素材有授權卻不行=reused content（官方明寫「even if you have permission from the original creator」仍違規，與版權分開）；靠嚇人煽情=unsatisfying or off-putting（官方例：動物受難重複情節、拼湊AI片段只為嚇人）；不存在的AI醫師=AI personas related to sensitive topics（健康/法律/財務/政治假專家）；全AI卻過關=官方允許例「using AI to visualize a unique character and narrative you invented」。五原型為影片歸納、非官方分類名，具體頻道案例未逐一核實🟡，故事只寫官方類別不寫死個案。4)申訴靠過程證據屬實🟢官方申訴頁9564590：申訴影片5分鐘內、非公開、21天內，前30秒放頻道網址，「Focus on the channel as a whole, not just individual videos」「Provide visual examples of how your content was created. Show how you've edited or filmed the content」；申訴期間不要刪影片，審核看頻道現況。",
+  "dumb_approach": "以為用了AI就一定被停、或沒用AI就安全；申訴只喊冤不展示製作過程；收入全壓單一平台廣告分潤。",
+  "smart_takeaway": "每支影片留下可展示的人類投入證據：自己的腳本、配音、分析、剪輯決策，申訴影片直接秀過程與來源；格式要有實質變化，不要連續模板片；寫實合成內容照規定揭露；收入分散，不要等被停才找第二來源。",
+  "limitations_and_risks": "數據為作者自報，未經第三方獨立驗證。YouTube未公布停權/恢復總數，India Today刊出時未獲YouTube回應；個別案例外人看不到完整頻道與被指名影片，無法判定是否誤殺；65則回覆統計來自賣AI影片工具的Cliptude經媒體轉述，非官方數據；停營利不等於刪頻道，頻道與觀眾還在。",
+  "source_url": "https://newskarnataka.com/technology/youtube-ai-crackdown-creators-face-demonetisation/26122026/",
+  "source_label": "News Karnataka／India Today 報導＋創作者自述（自報）",
+  "verified_date": "2026-12-31",
+  "published_at": "2026-12-31T15:41:20+08:00",
+  "tools": [
+    "YouTube",
+    "ElevenLabs"
+  ],
+  "tags": [
+    "AI 揭露",
+    "創作者權益",
+    "議價與申訴"
+  ],
+  "entities": [
+    "YouTube",
+    "Bradford Smith",
+    "ALS Cyborg",
+    "TeamYouTube",
+    "Neuralink"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "通知來了，沒說哪支影片"
+    },
+    {
+      "type": "paragraph",
+      "text": "2026 年 11 月底，一批 YouTube 頻道收到停營利通知，理由寫著「不真實內容」。通知只給類別，不指名哪支影片出問題。12 月 25、26 日 India Today 與 News Karnataka 又報了第二波，連自稱真人配音、手剪的頻道都在名單裡。這條政策其實不新：2025 年 7 月 15 日，YouTube 把「重複內容」改名「不真實內容」，官方說用 AI 本身不違規，要的是原創價值，寫實的合成內容要揭露。不可營利分三類：通用或重複、令人不滿或反感、拿 AI 人設冒充敏感議題專家。"
+    },
+    {
+      "type": "paragraph",
+      "text": "第一波的規模只能拼湊。賣 AI 影片工具的 Cliptude 統計，11 月 20 到 24 日 TeamYouTube 在 X 上約 65 則回覆裡，33 則是通用／重複、約 25 則是令人不滿或反感，恢復營利的只有 1 個。這是廠商統計，不是官方數據，YouTube 至今沒公布停了多少、恢復多少。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/youtube-inauthentic-content-demonetization/teamyoutube-replies-65.webp",
+      "alt": "第一波停權 TeamYouTube 約 65 則回覆分類圖",
+      "caption": "第一波約 65 則回覆裡，恢復營利只有 1 則（Cliptude 統計，非官方數據）。",
+      "credit": "GW Casebook 依 Cliptude 統計自製",
+      "credit_url": "https://thecreatoreconomy.com/post/youtube-inauthentic-content-demonetization-wave"
+    },
+    {
+      "type": "heading",
+      "text": "真人配音也被停"
+    },
+    {
+      "type": "paragraph",
+      "text": "第二波的自述更讓人不安。犯罪頻道 Bd crime story 說自己 18.6 萬訂閱、3,000 萬觀看，真人配音、講真實案件、手剪，照樣被停。一個經營 14 年、累積 1.2 億觀看的動畫師猜，是 5 支 AI 動畫 Shorts 觸發了審核，但每支都有自己的概念和剪輯。Rajesh Pattanayak 12 月 23 日說，他看著一個 120 萬訂閱的頻道被停。這些都是創作者自述，外人看不到完整頻道，無法判定是不是誤殺。台灣也有人中招：「JOE 的多媒體屋」12 月 4 日在 Facebook 自述營利被停，乾脆取消了 Suno、Kling、Grok、ElevenLabs 的訂閱。"
+    },
+    {
+      "type": "heading",
+      "text": "用 AI 找回聲音的人"
+    },
+    {
+      "type": "paragraph",
+      "text": "這波停權裡，最難用「活該」帶過的是 Bradford Smith。他有漸凍症，全身癱瘓、無法說話，是 Neuralink 第 3 位受試者，平常靠 AI 重建自己病前的聲音主持頻道 ALS Cyborg。2026 年 11 月 26 日感恩節，YouTube 以「令人不滿或反感的內容」停掉他的營利。他當天公開申訴影片，要求真人再看一次：這不是 AI 人設，也不是內容農場，這就是我說話的方式。隔天 YouTube 恢復營利並道歉，後續訊息還特別為他的重建聲音致歉。Smith 的回應是，不該要五十萬人發怒，才換得到真人審核。"
+    },
+    {
+      "type": "quote",
+      "text": "it really should not take getting 500,000 people angry just to get a real human review"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/youtube-inauthentic-content-demonetization/bradford-smith-als-cyborg.webp",
+      "alt": "Bradford Smith 與家人合照",
+      "caption": "Bradford Smith，ALS Cyborg 頻道主，靠 AI 重建自己病前的聲音說話。",
+      "credit": "Dexerto 報導配圖（YouTube：ALSCyborg）",
+      "credit_url": "https://www.dexerto.com/youtube/youtube-apologizes-and-restores-monetization-to-neuralink-als-patient-who-speaks-with-ai-voice-3431900/"
+    },
+    {
+      "type": "paragraph",
+      "text": "YouTube 至今沒說觸發原因。Smith 自己猜，一是自動審核誤讀了 AI 聲音，二是他一週上了 13 支長影片、描述又相似，看起來像自動化產線。兩種說法都沒被官方證實。但這件事至少證明，誤殺不是創作者的想像，連平台自己都承認了這一次。"
+    },
+    {
+      "type": "heading",
+      "text": "審核看的是整個頻道"
+    },
+    {
+      "type": "paragraph",
+      "text": "通知為什麼不指名影片？官方政策頁寫得很白：審核員沒辦法看完每支影片，所以看的是頻道主題、觀看最高和最新的影片、觀看時間佔比最大的影片、標題縮圖描述，還有關於頁。重複使用政策也明寫適用整個頻道，營利可以整頻道移除。換句話說，被判的是頻道整體給人的印象，單支影片再原創也救不了整體看起來像模板產線的頻道。素材有授權也一樣，官方明寫即使有原創作者許可，沒加自己的觀點照樣違規，這跟版權是兩回事。"
+    },
+    {
+      "type": "heading",
+      "text": "申訴要秀過程，不是喊冤"
+    },
+    {
+      "type": "paragraph",
+      "text": "申訴窗口 21 天，要附一支 5 分鐘內的非公開影片，前 30 秒放頻道網址。官方申訴頁的要求很具體：聚焦整個頻道，秀你怎麼拍、怎麼剪。申訴期間不要刪影片，審核看的是頻道現況。失敗就等 90 天才能重新申請。Smith 能一天翻盤，靠的是公開申訴讓五十萬人幫他敲門；一般創作者沒有這個聲量，能拿出來的只有創作過程證據——自己的腳本、配音、分析、剪輯決策，平常就要留。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這波停權到底停了多少人，沒人知道，YouTube 不公布。能確認的只有：政策寫的是原創價值，執行看的是整個頻道印象，而誤殺真的發生過，平台道歉過一次。收入全壓在單一平台廣告分潤上的人，這次應該都睡不好。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "誤殺有官方實證：Bradford Smith 用 AI 重建自己的聲音說話，2026 年 11 月 26 日被停營利，隔天 YouTube 恢復並道歉。官方政策也明寫審核看整個頻道、通知不指名影片是制度設計，不是漏寫。",
+    "not_proven": "停權與恢復的總數 YouTube 從未公布，第一波約 65 則回覆、僅 1 恢復是廠商 Cliptude 的統計；真人配音被停等案例都是創作者自述，外人看不到完整頻道，無法逐一判定誤殺。",
+    "first_step": "今天先留證據：把最近一支影片的腳本、配音來源、剪輯工程檔存成一個資料夾。申訴只有 21 天、要秀創作過程，被停那天才開始找，通常來不及。"
+  }
+}
