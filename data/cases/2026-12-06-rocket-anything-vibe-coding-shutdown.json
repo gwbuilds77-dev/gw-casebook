@@ -1,0 +1,81 @@
+{
+  "id": "rocket-anything-vibe-coding-shutdown",
+  "date": "2026-12-06",
+  "evidence_type": "媒體報導",
+  "category": "程式與開發",
+  "title": "估值談到約 5 億美元的 AI 做 app 平台宣布關門；一週內，另一家 1 億美元的也停了",
+  "claim_summary": "印度 Rocket 談估值約 5 億美元的融資，11 月底卻通知用戶 12 月 31 日關門；美國 Anything 曾以 1 億美元估值募得 1,100 萬美元，12 月初也停做 AI app builder，託管 2027 年 1 月 4 日下線。一邊匿名消息與公司否認對撞，另一邊原因沒公布。估值幫不了用戶，先看 app 能不能完整搬走。",
+  "evidence_quote_and_data": "Anything（TechCrunch 2026-12-06）：\"disable its app editor on December 11 and discontinue hosting services on January 4, 2027\"；\"Users will have until March 4 to export or migrate their projects before their code, databases, and other assets are permanently deleted\"；\"recommending that users migrate their apps to rival vibe-coding platform Replit\"；\"raised $11 million at a $100 million valuation\"；\"hit a $2 million revenue run rate within two weeks\"；\"It is unclear what prompted the startup to shut down\"；\"has not disclosed whether financial constraints played a role\"。Anything 官方關門頁（2026-12-17 更新）https://www.anything.com/docs/closure ：\"Anything is winding down app building and hosting. New signups are closed now and won't reopen.\"；2027-01-04 託管下線、2027-03-04 未匯出專案永久刪除。Anything 融資原文（TechCrunch 2025-09-29）https://techcrunch.com/2025/09/29/vibe-coding-startup-anything-nabs-a-100m-valuation-after-hitting-2m-arr-in-its-first-two-weeks/ ：\"reaching $2 million annualized run rate in just two weeks\"。Rocket 關門（TechCrunch 2026-11-29）https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/ ：\"it would shut down on December 31\"；發言人稱執行長 Vishal Virani 9 月底\"a nearly fatal medical event\"、\"diagnosed with a critical heart ailment\"，投資人取消融資、只剩\"only a couple of months of runway\"；公司稱收入\"no mismatch\"；官網宣稱\"more than 1.5 million people have used its platform\"（自報）。Rocket 盡調爭議（Moneycontrol 2026-11-18）https://www.moneycontrol.com/news/business/startup/due-diligence-red-flags-why-vibe-coding-startup-rocket-s-funding-talks-fell-through-14083368.html ：七名匿名知情人士稱談募\"$40-50 million at a valuation of about $500 million\"、向投資人報 ARR\"around $60 million\"，EY 盡調\"actual ARR was in the single-digit millions\"，另有行銷支出、發票與廠商付款不一致；Rocket 回應\"there has been no mismatch between accounted/reported revenues\"、盡調未完成。Rocket 種子輪（TechCrunch 2025-09-22/23）https://techcrunch.com/2025/09/22/rocket-new-one-of-indias-first-vibe-coding-startups-snags-15m-from-accel-salesforce-ventures/ ：\"raised $15 million in a seed round\"、當時超過 40 萬用戶、ARR 450 萬美元（公司說法）；Inc42 2026-12-02 https://inc42.com/buzz/deloitte-in-talks-to-acquihire-rockets-50-member-team-ahead-of-shutdown-report/ ：\"The round valued Rocket at around $60 Mn\"。",
+  "dumb_approach": "看到估值、用戶數和 ARR 就把正式產品、資料庫、網域全綁在同一家新創平台，不先試匯出；把上線兩週乘出來的年化 run rate 當成已經收滿一年的營收；等關門通知來了才第一次找備份按鈕。",
+  "smart_takeaway": "上線前先做搬家演練：匯出程式碼、資料庫、檔案與密鑰，在自己帳號實際跑起來，網域自己管，之後定期重做。看平台數字先問口徑：收到的錢還是年化推算、期間多長、誰查過、自報還是第三方。估值和融資額不等於續命保證，簽約前看關閉通知期、匯出格式與退款條款。",
+  "limitations_and_risks": "EY 盡調報告未公開，約 6,000 萬美元與個位數百萬美元兩端數字都來自 Moneycontrol 引述的七名匿名人士，Rocket 否認並稱盡調未完成、投資人因執行長重病取消融資，真相未核實，不能寫成已證實灌水。Anything 關門原因未公布，不能推論財務出問題。兩家用戶數、ARR 與年化營收速度為公司自報，數據為作者自報，未經第三方獨立驗證；5 億美元是未完成融資談判的估值、1 億與 6,000 萬美元是該輪估值，都不是市場成交價。Anything 託管下線與資料刪除日期在 2027 年，屆時是否照表執行待追蹤。",
+  "source_url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/",
+  "source_label": "TechCrunch、Moneycontrol、Inc42 媒體報導與 Anything 官方關門頁（營收與用戶數為公司自報／匿名消息，未經第三方獨立驗證）",
+  "verified_date": "2026-12-31",
+  "published_at": "2026-12-31T18:55:52+08:00",
+  "tools": [
+    "Rocket.new",
+    "Anything",
+    "Replit"
+  ],
+  "tags": [
+    "程式生成",
+    "消費者權益"
+  ],
+  "entities": [
+    "Rocket",
+    "Anything",
+    "Replit"
+  ],
+  "story_blocks": [
+    {
+      "type": "paragraph",
+      "text": "平台突然通知你：編輯器 12 月 11 日關閉，託管 2027 年 1 月 4 日下線，3 月 4 日前沒搬走，程式碼和資料庫永久刪除。你第一個反應大概是找匯出按鈕，估值先放旁邊。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這是 Anything 給用戶的時間表。就在一週前後，印度的 Rocket 也宣布 12 月 31 日關門。兩家做的都是 vibe coding，用講的就生出 app。一個談到約 5 億美元估值，一個曾值 1 億美元。然後都停了。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/rocket-anything-vibe-coding-shutdown/anything-interface.webp",
+      "alt": "Anything AI app builder 操作介面",
+      "caption": "Anything 的 app builder 介面：左邊下指令，右邊即時預覽生成的手機 app。",
+      "credit": "Neon 部落格配圖",
+      "credit_url": "https://neon.com/blog/anything-the-new-ai-agent-for-building-mobile-and-web-apps"
+    },
+    {
+      "type": "paragraph",
+      "text": "Rocket 先看。它的種子輪募了 1,500 萬美元，當時估值約 6,000 萬美元，官網宣稱超過 150 萬人用過平台（自報）。後來它談一輪估值約 5 億美元的融資。接著 Moneycontrol 引述七名匿名知情人士，說 Rocket 向投資人報的 ARR 約 6,000 萬美元，EY 盡職調查看到的卻只有個位數百萬美元。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這一段要慢慢讀，兩邊說法對不起來。Rocket 否認，說記帳與申報的營收沒有落差，盡職調查也還沒完成。EY 的報告沒有公開，我們手上只有匿名說法和公司否認。誰對誰錯，現在下不了定論，更不能直接寫成灌水。"
+    },
+    {
+      "type": "paragraph",
+      "text": "公司給的理由是另一條線。發言人說，執行長 Vishal Virani 9 月底發生近乎致命的醫療事件，被診斷出嚴重心臟疾病，投資人因此取消融資，公司只剩約兩個月的營運資金。這是公司說法，公開資訊能確認的，是它這樣說了。"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anything 那邊安靜得多。它曾以 1 億美元估值募得 1,100 萬美元，並宣稱上線兩週就達到年化 200 萬美元的營收 run rate（自報）。12 月初，它宣布停做 AI app builder，編輯器 12 月 11 日關閉，託管撐到 2027 年 1 月 4 日，資料留到 2027 年 3 月 4 日，並建議用戶搬去競爭對手 Replit。為什麼關？公司沒公布。所以 Rocket 的爭議不能套到它身上，兩件事只能並排看，不能互相作證。"
+    },
+    {
+      "type": "paragraph",
+      "text": "為什麼這種數字容易讓人誤判？先看 run rate。年化是把一小段時間的速度乘到一整年：兩週的節奏乘上去，就變成很大的年營收數字。它說的是「照這個速度跑一年會是多少」，跟「已經收滿一年」是兩回事。速度能不能維持，數字本身不會告訴你。"
+    },
+    {
+      "type": "paragraph",
+      "text": "估值也一樣。它是投資人買一小塊公司的價格換算出的整家公司價格，不是銀行帳戶餘額。Rocket 談到約 5 億美元，談判沒完成，就沒有那筆新錢進來；Anything 值 1 億美元，真正募到的是 1,100 萬美元。標題通常寫估值，因為比較大。但公司靠帳上現金能燒多久活下去，用戶靠東西搬不搬得走。"
+    },
+    {
+      "type": "paragraph",
+      "text": "能下的判定有限，也很具體：目前證據證明不了 Rocket 灌水，也證明不了 Anything 是沒錢才關。它證明的是，估值、用戶數、年化數字再漂亮，平台說停就停，用戶只剩搬家期限。用這類工具做正式產品前，先把程式碼、資料庫和檔案匯出來，在自己的帳號實際跑一次。估值決定標題多大，匯出按鈕決定你的 app 還在不在。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "Rocket 談到約 5 億美元估值後宣布 12 月 31 日關門，Anything 曾值 1 億美元也停做 app builder，資料刪除期限寫在官方關門頁。",
+    "not_proven": "Rocket 是否灌水未定論，EY 報告未公開、公司已否認；Anything 關門原因未公布，用戶與營收數字為自報。",
+    "first_step": "用 AI 平台做正式產品前先做搬家演練：匯出程式碼、資料庫與密鑰，在自己帳號跑一次，網域自己管。"
+  }
+}
