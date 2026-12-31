@@ -63,11 +63,19 @@
     },
     {
       "type": "image",
-      "src": "assets/cases/charlotte-lyon-virtual-gallery/gallery-138-vs-242.webp",
-      "alt": "畫廊頁面 138 幅與社群轉述 242 幅的對照圖",
-      "caption": "數字對不上：本篇以畫廊頁自己的 138 幅為準",
-      "credit": "GW Casebook 依查核結果自製",
-      "credit_url": "https://www.charlottelyon.com/gallery/"
+      "src": "assets/cases/charlotte-lyon-virtual-gallery/gallery-entrance.webp",
+      "alt": "Charlotte Lyon 線上畫廊入口，深綠牆面寫著 Forty years of painting，右側掛一幅鳥的畫",
+      "caption": "畫廊入口：推門進去就是七個房間，牆上掛的全是媽媽親手畫的",
+      "credit": "Felix Mulder Instagram 影片截圖",
+      "credit_url": "https://www.instagram.com/reel/DhgKNZINJ6Q/"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/charlotte-lyon-virtual-gallery/gallery-paintings.webp",
+      "alt": "畫廊內一面牆的架上掛滿 Charlotte Lyon 的畫作",
+      "caption": "檔案室裡一整面牆的畫，畫廊頁寫明共展示 138 幅",
+      "credit": "Felix Mulder Instagram 影片截圖",
+      "credit_url": "https://www.instagram.com/reel/DhgKNZINJ6Q/"
     },
     {
       "type": "paragraph",

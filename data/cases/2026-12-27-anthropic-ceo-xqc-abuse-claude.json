@@ -41,6 +41,14 @@
     },
     {
       "type": "image",
+      "src": "assets/cases/anthropic-ceo-xqc-abuse-claude/dario-amodei.webp",
+      "alt": "Anthropic 執行長 Dario Amodei 肖像",
+      "caption": "Dario Amodei，Anthropic 執行長，Claude 就是他公司的產品",
+      "credit": "GW 提供（Anthropic 官方肖像）",
+      "credit_url": "https://www.anthropic.com/company"
+    },
+    {
+      "type": "image",
       "src": "assets/cases/anthropic-ceo-xqc-abuse-claude/dario-timeline.webp",
       "alt": "訪談錄製、發布與 xQc 回嗆的時間線圖",
       "caption": "時間線：訪談錄製在前，xQc 回應的是剪輯片段",
