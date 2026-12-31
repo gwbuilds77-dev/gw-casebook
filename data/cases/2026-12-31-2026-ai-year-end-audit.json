@@ -41,8 +41,9 @@
       "type": "image",
       "src": "assets/cases/2026-ai-year-end-audit/year-end-logos.webp",
       "alt": "2026 AI 年終對帳單主圖：ChatGPT、Claude、Gemini、DeepSeek、Qwen、Kimi、Meta AI、Mistral 八個 AI 標誌兩排排列",
-      "caption": "今年對帳的八位主角。跑分、帳單、交付，三筆帳一起算。",
-      "credit": "GW Casebook 合成（各 AI 標誌取自官方網站圖示）"
+      "caption": "今年對帳的八位主角。跑分、帳單、交付，五筆帳一起算。",
+      "credit": "GW Casebook 合成（各 AI 標誌取自官方網站圖示）",
+      "credit_url": "https://gwbuilds77-dev.github.io/gw-casebook/assets/articles/2026-ai-year-end-audit-full.html"
     },
     {
       "type": "paragraph",
