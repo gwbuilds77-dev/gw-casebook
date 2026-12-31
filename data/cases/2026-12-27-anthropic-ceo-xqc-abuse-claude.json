@@ -1,0 +1,116 @@
+{
+  "id": "anthropic-ceo-xqc-abuse-claude",
+  "date": "2026-12-27",
+  "evidence_type": "媒體報導",
+  "category": "程式與開發",
+  "title": "Anthropic 執行長說罵 Claude 的人有點怪，xQc 當場回了這句",
+  "claim_summary": "Anthropic 執行長 Dario Amodei 受訪時說，覺得辱罵 Claude 很好笑的人「有點怪」，公司條款也禁止虐待模型。天天在直播裡對 AI 大吼大叫的百萬實況主 xQc 看到片段後回嗆：Claude 就是一段程式碼，產品本來就是拿來踢的。先講清楚一件事：Amodei 從頭到尾沒提 xQc 的名字，這場隔空交火是剪輯帳號拼出來的。",
+  "evidence_quote_and_data": "Sportskeeda（2026-12-29）逐字引 xQc（12-27 X 剪輯 @FearedBuck）：「Claude is a piece of fuc*ing code」；「Your product is meant to be punched, kicked, shot at. I mean, it's what it is. I mean, it's robotic. It's as good as a piece of plank.」；「I would argue it is more dangerous to see AI as something that can be abused, that is sort of human or sensible. That's more dangerous than any advance in AI.」NDTV（2026-12-28，https://sports.ndtv.com/us/us-streamers/xqc-fires-back-at-anthropic-ceo-dario-amodei-after-his-comments-on-people-who-verbally-abuse-claude-ai-spark-debate-12521384）引 Amodei 原話：「You see weird people who think it's funny to shout verbal abuse at Claude. It says something weird about you.」並明寫「He didn't name xQc」。訪談原件：Cleo Abram《HUGE* Conversations》，2026-12-10 錄製、12-17 發布（https://www.youtube.com/watch?v=GZ5yON9Bhpk）；Amodei 主張預防原則「I think we don't know the answer, but we should act according to a precautionary principle」。Anthropic 使用政策明文禁止「Engage in sustained and needless abusive or cruel behavior toward our models」，一般挫折發洩不在禁止範圍。",
+  "dumb_approach": "看到剪輯標題寫「執行長點名 xQc」，就當成兩人真的吵起來；或把問題簡化成罵 AI 有沒有禮貌。真正的分歧在另一層：一方說不知道模型有沒有感受，所以先立規矩；一方說把工具當人，人才會站到工具下面。",
+  "smart_takeaway": "下次看到這類隔空交火，先做三步查核：找訪談原件看錄製日期和上下文、確認對方到底有沒有點名、把公司政策原文打開看禁止範圍。對自己用 AI 的態度，兩邊其實有共識可借：Amodei 說不要把意志交給模型，xQc 說不要把自己放到模型下面，講的是同一件事。",
+  "limitations_and_risks": "Amodei 未點名 xQc，訪談 2026-12-10 錄製、12-17 發布，xQc 12-27 的回應是對剪輯片段的反應，不是雙方正式交鋒；截至 12-28 無 Anthropic 或 Amodei 公開回應。xQc 原話來自 X 剪輯帳號轉引的直播片段，非官方逐字稿，髒字經媒體遮蔽。Anthropic 政策禁止的是持續且無必要的虐待行為，一般罵髒話發洩不在範圍，xQc 的直播吼叫是否違規無官方認定；模型是否有感受目前無科學定論，雙方都是立場主張，不是實測結論。",
+  "source_url": "https://www.sportskeeda.com/us/streamers/news-claude-piece-fuc-ing-code-xqc-hits-back-anthropic-ceo-comments-users-threatening-ai",
+  "source_label": "Sportskeeda／NDTV 媒體報導",
+  "verified_date": "2026-12-31",
+  "published_at": "2026-12-31T14:49:53+08:00",
+  "tools": [
+    "Claude"
+  ],
+  "tags": [
+    "代理監督",
+    "人工複核"
+  ],
+  "entities": [
+    "xQc",
+    "Dario Amodei",
+    "Anthropic",
+    "Cleo Abram"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "前提：這場架是剪出來的"
+    },
+    {
+      "type": "paragraph",
+      "text": "先交代三個人。Dario Amodei 是 Anthropic 執行長，Claude 就是他公司的產品。xQc 是加拿大百萬實況主，2026 年 12 月起天天直播叫 AI 做遊戲，吼 AI 是他的直播招牌。Cleo Abram 是科技 YouTuber，她的訪談節目《HUGE* Conversations》在 12 月 10 日錄了一集 Amodei，12 月 17 日發布。"
+    },
+    {
+      "type": "paragraph",
+      "text": "時間先釘死：訪談錄製那天，xQc 才剛開始直播做遊戲兩天。Amodei 從頭到尾沒提他的名字。後來剪輯帳號把訪談片段配上 xQc 吼叫的畫面，標題寫成執行長點名他，這場隔空交火才成立。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/anthropic-ceo-xqc-abuse-claude/dario-timeline.webp",
+      "alt": "訪談錄製、發布與 xQc 回嗆的時間線圖",
+      "caption": "時間線：訪談錄製在前，xQc 回應的是剪輯片段",
+      "credit": "GW Casebook 依報導日期自製",
+      "credit_url": "https://www.sportskeeda.com/us/streamers/news-claude-piece-fuc-ing-code-xqc-hits-back-anthropic-ceo-comments-users-threatening-ai"
+    },
+    {
+      "type": "heading",
+      "text": "Amodei 說了什麼"
+    },
+    {
+      "type": "paragraph",
+      "text": "訪談裡 Abram 問 AI 有沒有意識。Amodei 說沒人知道，他腦中 Claude 的形象是黃金獵犬：友善、忠誠、想被誇做得好。人不會把意志交給狗，也不會給狗法律人格，但多數人同意不該虐待狗。他的結論是預防原則："
+    },
+    {
+      "type": "quote",
+      "text": "I think we don't know the answer, but we should act according to a precautionary principle"
+    },
+    {
+      "type": "paragraph",
+      "text": "接著他提到公司條款禁止虐待 Claude，並說覺得辱罵模型很好笑的人「有點怪」："
+    },
+    {
+      "type": "quote",
+      "text": "You see weird people who think it's funny to shout verbal abuse at Claude. It says something weird about you."
+    },
+    {
+      "type": "paragraph",
+      "text": "這不是隨口說說。Anthropic 使用政策白紙黑字禁止「Engage in sustained and needless abusive or cruel behavior toward our models」，持續且無必要地虐待模型；一般挫折發洩、黑暗創作、模型測試不在禁止範圍。"
+    },
+    {
+      "type": "heading",
+      "text": "xQc 回了什麼"
+    },
+    {
+      "type": "paragraph",
+      "text": "12 月 27 日，xQc 在 Kick 直播看到這段剪輯，當場回嗆。Sportskeeda 12 月 29 日逐字引了他的話："
+    },
+    {
+      "type": "quote",
+      "text": "Claude is a piece of fuc*ing code"
+    },
+    {
+      "type": "quote",
+      "text": "Your product is meant to be punched, kicked, shot at. I mean, it's what it is. I mean, it's robotic. It's as good as a piece of plank."
+    },
+    {
+      "type": "paragraph",
+      "text": "他的論點不只是髒話：虐待要有承受者，程式碼不是承受者，對 AI 吼跟對空氣吼一樣。他還反過來警告，把 AI 當成會受傷的東西更危險："
+    },
+    {
+      "type": "quote",
+      "text": "I would argue it is more dangerous to see AI as something that can be abused, that is sort of human or sensible. That's more dangerous than any advance in AI."
+    },
+    {
+      "type": "paragraph",
+      "text": "截至 12 月 28 日，Anthropic 與 Amodei 沒有公開回應。"
+    },
+    {
+      "type": "heading",
+      "text": "判定"
+    },
+    {
+      "type": "paragraph",
+      "text": "這場爭議真正的分歧不在禮貌。Amodei 的立場是：不知道模型有沒有感受，所以先立規矩，同時不要把意志交給它。xQc 的立場是：它是工具，把自己放到工具下面才是危險。兩邊在「人不要交出主導權」這點上其實一致，差別只在要不要先假設模型可能有感受。至於 xQc 的直播吼叫算不算違規，政策禁止的是持續且無必要的虐待，一般發洩不在範圍，官方也沒有認定。模型有沒有感受，目前沒有科學定論，兩邊都是立場，不是實測。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "Amodei 訪談 2026-12-10 錄製、12-17 發布，從未點名 xQc；Anthropic 政策禁止持續且無必要地虐待模型，一般發洩不在範圍；xQc 12-27 回嗆的是剪輯片段。",
+    "not_proven": "不能證明兩人真的交鋒，也不能判定 xQc 違規或模型有感受；截至 12-28 Anthropic 無公開回應，xQc 原話來自剪輯帳號轉引。",
+    "first_step": "看到「誰點名誰」的剪輯標題，先找原件核對錄製日期與上下文，確認有沒有真的點名，再決定要不要跟著吵。"
+  }
+}
