@@ -1,0 +1,123 @@
+{
+  "id": "justin-astra-game-engine",
+  "date": "2026-12-31",
+  "evidence_type": "當事人自述",
+  "category": "程式與開發",
+  "title": "OpenAI 員工讓 AI 從零刻遊戲引擎，手電筒照到哪、時間才走到哪——但你玩不到",
+  "claim_summary": "海浪凍在半空，救援車懸著，火焰也停了。OpenAI 員工 Justin Ankrom 2026 年 12 月 31 日貼出 53 秒影片，手電筒照到的地方，時間才繼續走。他說 GPT-6.3 Astra 用 C++ 從零寫了遊戲與物理引擎，流體支援最高 1,000 萬水粒子。AI 刻引擎其實不新，別人已有原始碼和可下載版。真正沒現成模組的，是把時鐘下放到每顆粒子。數字仍是自報，你也玩不到。",
+  "evidence_quote_and_data": "Justin Ankrom 2026-12-31 X 原帖（NoFOMO 紀錄全文）：「I built a game where time only moves wherever I shine my flashlight」「It built its own game engine and physics engine from scratch in C++」，規格含 GPU 流體支援最高 1,000 萬水粒子、火焰跨一百多萬格子、自製剛體、沙地變形、硬體光線追蹤；每秒算 120 次光照決定各處時間速度。1,000 萬為支援上限、120 次為光照取樣頻率，皆作者自報，無硬體、幀率、原始碼、下載。對照：Unity 官方文件 VFX Graph 2018.3 已可 GPU 跑數百萬粒子，但明寫不受場景物理影響；Vibe（holoduke）C++20＋Vulkan 開放世界 FPS 有原始碼與下載；3DRS 以 Opus 4.5＋Claude Code 12 天做出可玩第一人稱引擎。UE5 Niagara Fluids／Chaos、Unity PhysX、Godot Jolt 皆現成模組，時間控制停在全域或每物件。",
+  "dumb_approach": "看到千萬粒子就以為是 AI 的功勞，或拿 Unity 2018 就能跑千萬粒子判定整支影片沒什麼；兩邊都只盯粒子數，沒看時間機制。",
+  "smart_takeaway": "拆三層：粒子數是 GPU 老本事，Unity／Unreal 早有；新的是光照當模擬輸入、每顆水滴自己的時鐘；還沒證明的是實跑粒子數、幀率、硬體與能不能玩。看 AI 引擎示範先問這三件事。",
+  "limitations_and_risks": "技術數字為作者自報，未經第三方獨立驗證；無標題、無下載、無原始碼、無硬體規格與幀率；1,000 萬為支援上限、120 次/秒為光照取樣頻率，皆非實跑表現；53 秒片段為單一場景，局部時間在完整關卡的邊界一致性、遊戲目標與失敗狀態未知；作者為 OpenAI 員工，展示自家模型。",
+  "source_url": "https://nofomo.top/story/6355-developer-builds-game-engine-using-astra-6-3",
+  "source_label": "Justin Ankrom X 原帖（自報）",
+  "verified_date": "2026-12-31",
+  "published_at": "2026-12-31T21:58:27+08:00",
+  "tools": [
+    "GPT-6.3 Astra",
+    "C++"
+  ],
+  "tags": [
+    "程式生成",
+    "遊戲開發"
+  ],
+  "entities": [
+    "Justin Ankrom",
+    "OpenAI",
+    "Unity",
+    "Unreal Engine 5",
+    "Godot",
+    "Vibe"
+  ],
+  "story_blocks": [
+    {
+      "type": "heading",
+      "text": "手電筒照到哪，時間才走到哪"
+    },
+    {
+      "type": "paragraph",
+      "text": "海浪正要打下來，停住了。救援車懸在半空，火焰也凍著。玩家拿手電筒掃過去，光照到的那一塊，水滴才開始掉、火才開始燒。光移開，世界又停了。"
+    },
+    {
+      "type": "paragraph",
+      "text": "這是 OpenAI 員工 Justin Ankrom 2026 年 12 月 31 日貼在 X 的 **53 秒**影片。他在 OpenAI 新興產品團隊，之前用 Astra 做過瀏覽器彩彈遊戲，那款能玩。這款不行——沒有標題、沒有下載、沒有原始碼，只有影片。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/justin-astra-game-engine/01-flashlight-frozen-wave.webp",
+      "alt": "第一人稱手握手電筒，光束照進凍結的巨浪，水滴懸浮在光束裡",
+      "caption": "光照到的地方時間才流動。原帖影片截圖，經媒體轉載。",
+      "credit": "Justin Ankrom（@jankrom123）原帖影片截圖，經 GameSlash 轉載",
+      "credit_url": "https://gameslash.app/en/item/flashlight-time-game-gpt-6-3-astra"
+    },
+    {
+      "type": "heading",
+      "text": "規格很兇，證據只有影片"
+    },
+    {
+      "type": "paragraph",
+      "text": "他說遊戲用 GPT-6.3 Astra 做，模型用 C++ 從零寫了遊戲引擎和物理引擎。規格聽起來很兇：GPU 流體模擬支援最高 **1,000 萬**水粒子，火焰模擬跨一百多萬個格子，還有自製剛體動力學、沙地變形、硬體光線追蹤。"
+    },
+    {
+      "type": "paragraph",
+      "text": "他最得意的是局部時間。時間在世界各處獨立運轉，細到單顆水滴和一小團火。引擎每秒算 **120 次**光照到每個位置多少，再決定那裡的時間跑多快。手電筒不是貼在暫停畫面上的特效，光本身是模擬的輸入。"
+    },
+    {
+      "type": "heading",
+      "text": "千萬粒子，八年前就不是天花板"
+    },
+    {
+      "type": "paragraph",
+      "text": "留言馬上有人潑冷水。台灣開發者 ryumo.dev 說，Unity 2018 年理論極限就有千萬粒子了。這話有根據：Unity 官方文件寫，2018.3 的 VFX Graph 靠 GPU 就能跑數百萬粒子。"
+    },
+    {
+      "type": "paragraph",
+      "text": "但 Unity 官方文件下一句也很關鍵：VFX Graph 粒子不受場景物理影響。那些粒子是視覺效果，好看，但不跟世界互動。這支影片宣稱的是另一回事——粒子有物理、還各自有時鐘，時間快慢由光決定。數字可以比，機制比不了。"
+    },
+    {
+      "type": "heading",
+      "text": "AI 刻引擎，其實已經不新"
+    },
+    {
+      "type": "paragraph",
+      "text": "把其他案例攤開看，Justin 這支的證據等級反而是全場最低。Vibe 是 C++20 加 Vulkan 的開放世界 FPS，有硬體光線追蹤、淺水求解器、車輛物理，原始碼和 Windows 下載都公開，廣度超過這支影片，缺的正是局部時間。3DRS 用 Opus 4.5 加 Claude Code 花 12 天，刻出約 1.9 萬行的第一人稱引擎，能玩。還有團隊用 Astra Ultra 自報 28 分鐘重建伯斯 11 萬棟建築，prompt、原始碼、demo 全公開。"
+    },
+    {
+      "type": "image",
+      "src": "assets/cases/justin-astra-game-engine/02-vibe-engine-highway-mountains.webp",
+      "alt": "Vibe 引擎實機截圖，高速公路穿越雪山與綠色山谷",
+      "caption": "Vibe 開放世界 FPS 實機畫面，有原始碼可下載。",
+      "credit": "holoduke／Vibe（GitHub）",
+      "credit_url": "https://github.com/holoduke/Vibe/blob/main/docs/screenshots/highway_mountains.jpg"
+    },
+    {
+      "type": "heading",
+      "text": "跟虛幻 5 比，差在哪一格"
+    },
+    {
+      "type": "paragraph",
+      "text": "拿市面引擎逐項對：流體，虛幻 5 有 Niagara Fluids 模板，Unity 和 Godot 沒有內建真流體。火焰一百多萬格子，換算就是 100 的三次方，在虛幻 5 是常規量級。剛體三家都有現成物理。光追虛幻 5 最成熟。工具鏈和生態更不用比，Justin 連編輯器都沒展示。"
+    },
+    {
+      "type": "paragraph",
+      "text": "真正的新意只有一格：**局部時間的粒度**。三家引擎的時間控制停在全域，或每個物件一個倍率。Justin 下放到每顆粒子，還由光照驅動。這也是他必須自刻引擎的原因——流體壓力、剛體接觸都假設全場共用同一個時間步長，官方管線不給改。難的在整合：相鄰水滴不同時鐘，壓力怎麼算；救援車一半在光裡、一半在暗處，接觸怎麼推。53 秒單一場景證明機制跑得起來，完整關卡撐不撐得住，沒人知道。"
+    },
+    {
+      "type": "heading",
+      "text": "判定"
+    },
+    {
+      "type": "paragraph",
+      "text": "問題在證據。1,000 萬是「支援上限」，不是「跑這麼多還順」。沒給硬體、沒給幀率、沒給原始碼。53 秒片段是作者挑的最好看場景。"
+    },
+    {
+      "type": "paragraph",
+      "text": "所以能下的判定有限：機制是真的新，數字是自報的，遊戲還不存在。這支影片證明的是，AI 寫客製引擎的成本降到一個人就能做機制原型。不是新引擎勝過虛幻 5。等他放出可玩版本或原始碼，那才是從示範變遊戲的那條線。"
+    }
+  ],
+  "reader_takeaways": {
+    "proven": "53 秒影片證明局部時間機制跑得起來：光照決定各處時鐘速度，流體、火焰、剛體在同一場景用不同時鐘運轉。AI 從零刻引擎也有其他公開案例，Vibe 和 3DRS 都有原始碼。",
+    "not_proven": "1,000 萬粒子是支援上限、120 次是光照取樣頻率，都是作者自報，沒有硬體與幀率，不能推成實跑表現，更不能推成勝過虛幻 5 或 Unity。",
+    "first_step": "下次看到 AI 引擎示範，先問三件事：有沒有原始碼或可玩版、數字是上限還是實跑、硬體和幀率是多少。三個都答不出來，就先當機制原型看。"
+  }
+}
